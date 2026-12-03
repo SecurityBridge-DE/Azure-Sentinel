@@ -1,0 +1,32 @@
+{
+    "name": "SBHyperLogFioriActivity_CL",
+    "apiVersion": "2025-02-01",
+    "type": "Microsoft.OperationalInsights/workspaces/tables",
+    "location": "{{location}}",
+    "tags": {},
+    "properties": {
+        "schema": {
+            "name": "SBHyperLogFioriActivity_CL",
+            "description": "SecurityBridge HyperLogging - Fiori Activity Log",
+            "columns": [
+                { "name": "TimeGenerated", "type": "datetime" },
+                { "name": "Mandt", "type": "string" },
+                { "name": "SessionGuid", "type": "string" },
+                { "name": "Guid", "type": "string" },
+                { "name": "Sapsys", "type": "string" },
+                { "name": "TimestampShort", "type": "string" },
+                { "name": "FioriAppId", "type": "string" },
+                { "name": "FioriAppDescription", "type": "string" },
+                { "name": "User", "type": "string" },
+                { "name": "ClientIP", "type": "string" },
+                { "name": "TimestampLong", "type": "string" },
+                { "name": "ResponseCode", "type": "string" },
+                { "name": "RequestObject", "type": "string" },
+                { "name": "RequestMethod", "type": "string" },
+                { "name": "StartDate", "type": "string" },
+                { "name": "StartTime", "type": "string" },
+                { "name": "SessionLink", "type": "string" }
+            ]
+        }
+    }
+}

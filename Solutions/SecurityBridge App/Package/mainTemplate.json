@@ -55,7 +55,7 @@
     "email": "support@securitybridge.com",
     "_email": "[variables('email')]",
     "_solutionName": "SecurityBridge App",
-    "_solutionVersion": "3.2.1",
+    "_solutionVersion": "3.2.2",
     "solutionId": "securitybridge1647511278080.securitybridge-sentinel-app-1",
     "_solutionId": "[variables('solutionId')]",
     "workbookVersion1": "1.0.0",
@@ -72,7 +72,7 @@
       "analyticRuleTemplateSpecName1": "[concat(parameters('workspace'),'/Microsoft.SecurityInsights/',concat(parameters('workspace'),'-ar-',uniquestring('8c5c766a-ce9b-4112-b6ed-1b8fe33733b7')))]",
       "_analyticRulecontentProductId1": "[concat(take(variables('_solutionId'),50),'-','ar','-', uniqueString(concat(variables('_solutionId'),'-','AnalyticsRule','-','8c5c766a-ce9b-4112-b6ed-1b8fe33733b7','-', '1.0.4')))]"
     },
-    "dataConnectorCCPVersion": "1.0.0",
+    "dataConnectorCCPVersion": "3.2.2",
     "_dataConnectorContentIdConnectorDefinition1": "SecurityBridge",
     "dataConnectorTemplateNameConnectorDefinition1": "[concat(parameters('workspace'),'-dc-',uniquestring(variables('_dataConnectorContentIdConnectorDefinition1')))]",
     "_dataConnectorContentIdConnections1": "SecurityBridgeConnections",
@@ -91,7 +91,7 @@
         "[extensionResourceId(resourceId('Microsoft.OperationalInsights/workspaces', parameters('workspace')), 'Microsoft.SecurityInsights/contentPackages', variables('_solutionId'))]"
       ],
       "properties": {
-        "description": "SecurityBridgeThreatDetectionforSAP Workbook with template version 3.2.1",
+        "description": "SecurityBridgeThreatDetectionforSAP Workbook with template version 3.2.2",
         "mainTemplate": {
           "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
           "contentVersion": "[variables('workbookVersion1')]",
@@ -179,7 +179,7 @@
         "[extensionResourceId(resourceId('Microsoft.OperationalInsights/workspaces', parameters('workspace')), 'Microsoft.SecurityInsights/contentPackages', variables('_solutionId'))]"
       ],
       "properties": {
-        "description": "CriticalEventTriggered_AnalyticalRules Analytics Rule with template version 3.2.1",
+        "description": "CriticalEventTriggered_AnalyticalRules Analytics Rule with template version 3.2.2",
         "mainTemplate": {
           "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
           "contentVersion": "[variables('analyticRuleObject1').analyticRuleVersion1]",
@@ -207,10 +207,10 @@
                 "status": "Available",
                 "requiredDataConnectors": [
                   {
+                    "connectorId": "CustomLogsAma",
                     "datatypes": [
                       "SecurityBridgeLogs_CL"
-                    ],
-                    "connectorId": "CustomLogsAma"
+                    ]
                   }
                 ],
                 "tactics": [
@@ -223,8 +223,8 @@
                   {
                     "fieldMappings": [
                       {
-                        "identifier": "Name",
-                        "columnName": "maincontact"
+                        "columnName": "maincontact",
+                        "identifier": "Name"
                       }
                     ],
                     "entityType": "Account"
@@ -232,8 +232,8 @@
                   {
                     "fieldMappings": [
                       {
-                        "identifier": "HostName",
-                        "columnName": "dhost"
+                        "columnName": "dhost",
+                        "identifier": "HostName"
                       }
                     ],
                     "entityType": "Host"
@@ -241,8 +241,8 @@
                   {
                     "fieldMappings": [
                       {
-                        "identifier": "HostName",
-                        "columnName": "dvchost"
+                        "columnName": "dvchost",
+                        "identifier": "HostName"
                       }
                     ],
                     "entityType": "Host"
@@ -329,18 +329,135 @@
                       "metricName": "Total events received",
                       "legend": "SAP_SID",
                       "baseQuery": "{{graphQueriesTableName}} | project TimeGenerated, SAP_SID= SystemUniqueId"
+                    },
+                    {
+                      "metricName": "Total SecurityBridge events received",
+                      "legend": "SecurityBridge_CL",
+                      "baseQuery": "SecurityBridge_CL"
+                    },
+                    {
+                      "metricName": "Total HyperLogging Security Audit Log records received",
+                      "legend": "SBHyperLogSecurityAudit_CL",
+                      "baseQuery": "SBHyperLogSecurityAudit_CL"
+                    },
+                    {
+                      "metricName": "Total HyperLogging System Log records received",
+                      "legend": "SBHyperLogSystemLog_CL",
+                      "baseQuery": "SBHyperLogSystemLog_CL"
+                    },
+                    {
+                      "metricName": "Total HyperLogging Table Log records received",
+                      "legend": "SBHyperLogTableLog_CL",
+                      "baseQuery": "SBHyperLogTableLog_CL"
+                    },
+                    {
+                      "metricName": "Total HyperLogging Change Documents records received",
+                      "legend": "SBHyperLogChangeDocs_CL",
+                      "baseQuery": "SBHyperLogChangeDocs_CL"
+                    },
+                    {
+                      "metricName": "Total HyperLogging Statistics records received",
+                      "legend": "SBHyperLogStatistics_CL",
+                      "baseQuery": "SBHyperLogStatistics_CL"
+                    },
+                    {
+                      "metricName": "Total HyperLogging HANA Audit Log records received",
+                      "legend": "SBHyperLogHanaAudit_CL",
+                      "baseQuery": "SBHyperLogHanaAudit_CL"
+                    },
+                    {
+                      "metricName": "Total HyperLogging Fiori Activity Log records received",
+                      "legend": "SBHyperLogFioriActivity_CL",
+                      "baseQuery": "SBHyperLogFioriActivity_CL"
+                    },
+                    {
+                      "metricName": "Total HyperLogging SecurityBridge Events records received",
+                      "legend": "SBHyperLogEvents_CL",
+                      "baseQuery": "SBHyperLogEvents_CL"
                     }
                   ],
                   "sampleQueries": [
                     {
                       "description": "Get Sample Events",
                       "query": "{{graphQueriesTableName}}\n | take 10"
+                    },
+                    {
+                      "description": "Get Sample SecurityBridge Events",
+                      "query": "SecurityBridge_CL\n | take 10"
+                    },
+                    {
+                      "description": "Get Sample HyperLogging Security Audit Log Records",
+                      "query": "SBHyperLogSecurityAudit_CL\n | take 10"
+                    },
+                    {
+                      "description": "Get Sample HyperLogging System Log Records",
+                      "query": "SBHyperLogSystemLog_CL\n | take 10"
+                    },
+                    {
+                      "description": "Get Sample HyperLogging Table Log Records",
+                      "query": "SBHyperLogTableLog_CL\n | take 10"
+                    },
+                    {
+                      "description": "Get Sample HyperLogging Change Documents Records",
+                      "query": "SBHyperLogChangeDocs_CL\n | take 10"
+                    },
+                    {
+                      "description": "Get Sample HyperLogging Statistics Records",
+                      "query": "SBHyperLogStatistics_CL\n | take 10"
+                    },
+                    {
+                      "description": "Get Sample HyperLogging HANA Audit Log Records",
+                      "query": "SBHyperLogHanaAudit_CL\n | take 10"
+                    },
+                    {
+                      "description": "Get Sample HyperLogging Fiori Activity Log Records",
+                      "query": "SBHyperLogFioriActivity_CL\n | take 10"
+                    },
+                    {
+                      "description": "Get Sample HyperLogging SecurityBridge Events Records",
+                      "query": "SBHyperLogEvents_CL\n | take 10"
                     }
                   ],
                   "dataTypes": [
                     {
                       "name": "{{graphQueriesTableName}}",
                       "lastDataReceivedQuery": "{{graphQueriesTableName}}\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                    },
+                    {
+                      "name": "SecurityBridge_CL",
+                      "lastDataReceivedQuery": "SecurityBridge_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                    },
+                    {
+                      "name": "SBHyperLogSecurityAudit_CL",
+                      "lastDataReceivedQuery": "SBHyperLogSecurityAudit_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                    },
+                    {
+                      "name": "SBHyperLogSystemLog_CL",
+                      "lastDataReceivedQuery": "SBHyperLogSystemLog_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                    },
+                    {
+                      "name": "SBHyperLogTableLog_CL",
+                      "lastDataReceivedQuery": "SBHyperLogTableLog_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                    },
+                    {
+                      "name": "SBHyperLogChangeDocs_CL",
+                      "lastDataReceivedQuery": "SBHyperLogChangeDocs_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                    },
+                    {
+                      "name": "SBHyperLogStatistics_CL",
+                      "lastDataReceivedQuery": "SBHyperLogStatistics_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                    },
+                    {
+                      "name": "SBHyperLogHanaAudit_CL",
+                      "lastDataReceivedQuery": "SBHyperLogHanaAudit_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                    },
+                    {
+                      "name": "SBHyperLogFioriActivity_CL",
+                      "lastDataReceivedQuery": "SBHyperLogFioriActivity_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                    },
+                    {
+                      "name": "SBHyperLogEvents_CL",
+                      "lastDataReceivedQuery": "SBHyperLogEvents_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
                     }
                   ],
                   "connectivityCriteria": [
@@ -349,7 +466,7 @@
                     }
                   ],
                   "availability": {
-                    "isPreview": true
+                    "isPreview": false
                   },
                   "permissions": {
                     "resourceProvider": [
@@ -469,6 +586,62 @@
                           "parameters": {
                             "label": "SecurityBridge_CL Stream ID",
                             "value": "Custom-SecurityBridge_CL"
+                          },
+                          "type": "CopyableLabel"
+                        },
+                        {
+                          "parameters": {
+                            "label": "HyperLogging Security Audit Log Stream ID",
+                            "value": "Custom-SBHyperLogSecurityAudit_CL"
+                          },
+                          "type": "CopyableLabel"
+                        },
+                        {
+                          "parameters": {
+                            "label": "HyperLogging System Log Stream ID",
+                            "value": "Custom-SBHyperLogSystemLog_CL"
+                          },
+                          "type": "CopyableLabel"
+                        },
+                        {
+                          "parameters": {
+                            "label": "HyperLogging Table Log Stream ID",
+                            "value": "Custom-SBHyperLogTableLog_CL"
+                          },
+                          "type": "CopyableLabel"
+                        },
+                        {
+                          "parameters": {
+                            "label": "HyperLogging Change Documents Stream ID",
+                            "value": "Custom-SBHyperLogChangeDocs_CL"
+                          },
+                          "type": "CopyableLabel"
+                        },
+                        {
+                          "parameters": {
+                            "label": "HyperLogging Statistics Stream ID",
+                            "value": "Custom-SBHyperLogStatistics_CL"
+                          },
+                          "type": "CopyableLabel"
+                        },
+                        {
+                          "parameters": {
+                            "label": "HyperLogging HANA Audit Log Stream ID",
+                            "value": "Custom-SBHyperLogHanaAudit_CL"
+                          },
+                          "type": "CopyableLabel"
+                        },
+                        {
+                          "parameters": {
+                            "label": "HyperLogging Fiori Activity Log Stream ID",
+                            "value": "Custom-SBHyperLogFioriActivity_CL"
+                          },
+                          "type": "CopyableLabel"
+                        },
+                        {
+                          "parameters": {
+                            "label": "HyperLogging SecurityBridge Events Stream ID",
+                            "value": "Custom-SBHyperLogEvents_CL"
                           },
                           "type": "CopyableLabel"
                         }
@@ -685,6 +858,1546 @@
                         "type": "string"
                       }
                     ]
+                  },
+                  "Custom-SBHyperLogSecurityAudit_CL": {
+                    "columns": [
+                      {
+                        "name": "TimeGenerated",
+                        "type": "datetime"
+                      },
+                      {
+                        "name": "Mandt",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Guid",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SessionGuid",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Sapsys",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Aedat",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Aezeit",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Aenam",
+                        "type": "string"
+                      },
+                      {
+                        "name": "AlgServerName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "AlgInstance",
+                        "type": "string"
+                      },
+                      {
+                        "name": "AlgDate",
+                        "type": "string"
+                      },
+                      {
+                        "name": "AlgTime",
+                        "type": "string"
+                      },
+                      {
+                        "name": "AlgClient",
+                        "type": "string"
+                      },
+                      {
+                        "name": "AlgUser",
+                        "type": "string"
+                      },
+                      {
+                        "name": "AlgTerminal",
+                        "type": "string"
+                      },
+                      {
+                        "name": "AlgTransactionCode",
+                        "type": "string"
+                      },
+                      {
+                        "name": "AlgProgram",
+                        "type": "string"
+                      },
+                      {
+                        "name": "AlgAreaCode",
+                        "type": "string"
+                      },
+                      {
+                        "name": "AlgSubId",
+                        "type": "string"
+                      },
+                      {
+                        "name": "MessageSubclass",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SeverityText",
+                        "type": "string"
+                      },
+                      {
+                        "name": "AlgMessageTemplate",
+                        "type": "string"
+                      },
+                      {
+                        "name": "AlgFileNumber",
+                        "type": "string"
+                      },
+                      {
+                        "name": "AlgFileOffset",
+                        "type": "string"
+                      },
+                      {
+                        "name": "AlgTaskType",
+                        "type": "string"
+                      },
+                      {
+                        "name": "AlgTaskNumber",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Param1",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Param2",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Param3",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Param4",
+                        "type": "string"
+                      },
+                      {
+                        "name": "RsauSeverity",
+                        "type": "string"
+                      },
+                      {
+                        "name": "AlgTextResolved",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SubClasId",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Timestamp",
+                        "type": "string"
+                      },
+                      {
+                        "name": "AlgTextImproved",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SbSeverity",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SbRiskDescr",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SessionLink",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "Custom-SBHyperLogSystemLog_CL": {
+                    "columns": [
+                      {
+                        "name": "TimeGenerated",
+                        "type": "datetime"
+                      },
+                      {
+                        "name": "Mandt",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Guid",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SessionGuid",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Sapsys",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Timestamp",
+                        "type": "string"
+                      },
+                      {
+                        "name": "FileNo",
+                        "type": "string"
+                      },
+                      {
+                        "name": "FileOffset",
+                        "type": "string"
+                      },
+                      {
+                        "name": "LogDate",
+                        "type": "string"
+                      },
+                      {
+                        "name": "LogTime",
+                        "type": "string"
+                      },
+                      {
+                        "name": "InstanceId",
+                        "type": "string"
+                      },
+                      {
+                        "name": "TaskType",
+                        "type": "string"
+                      },
+                      {
+                        "name": "TaskName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "TaskNumber",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Client",
+                        "type": "string"
+                      },
+                      {
+                        "name": "User",
+                        "type": "string"
+                      },
+                      {
+                        "name": "TransactionCode",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Program",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Terminal",
+                        "type": "string"
+                      },
+                      {
+                        "name": "DevelopmentPackage",
+                        "type": "string"
+                      },
+                      {
+                        "name": "PriorityIcon",
+                        "type": "string"
+                      },
+                      {
+                        "name": "AreaCode",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SubId",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ClassId",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Rating",
+                        "type": "string"
+                      },
+                      {
+                        "name": "MessageText",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SessionLink",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "Custom-SBHyperLogTableLog_CL": {
+                    "columns": [
+                      {
+                        "name": "TimeGenerated",
+                        "type": "datetime"
+                      },
+                      {
+                        "name": "Mandt",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SessionGuid",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Guid",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Sapsys",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Timestamp",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SystemId",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Client",
+                        "type": "string"
+                      },
+                      {
+                        "name": "LogDate",
+                        "type": "string"
+                      },
+                      {
+                        "name": "LogTime",
+                        "type": "string"
+                      },
+                      {
+                        "name": "LogId",
+                        "type": "string"
+                      },
+                      {
+                        "name": "TableName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "LogKey",
+                        "type": "string"
+                      },
+                      {
+                        "name": "User",
+                        "type": "string"
+                      },
+                      {
+                        "name": "TransactionCode",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Program",
+                        "type": "string"
+                      },
+                      {
+                        "name": "OperationType",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Language",
+                        "type": "string"
+                      },
+                      {
+                        "name": "FieldName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "FieldLabel",
+                        "type": "string"
+                      },
+                      {
+                        "name": "OldValue",
+                        "type": "string"
+                      },
+                      {
+                        "name": "NewValue",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SbSeverity",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SbRiskDescr",
+                        "type": "string"
+                      },
+                      {
+                        "name": "TableDescription",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SessionLink",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "Custom-SBHyperLogChangeDocs_CL": {
+                    "columns": [
+                      {
+                        "name": "TimeGenerated",
+                        "type": "datetime"
+                      },
+                      {
+                        "name": "Mandt",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SessionGuid",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Guid",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Sapsys",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Timestamp",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ObjectId",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ChangeDocumentNumber",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ChangedBy",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ChangeDate",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ChangeTime",
+                        "type": "string"
+                      },
+                      {
+                        "name": "TransactionCode",
+                        "type": "string"
+                      },
+                      {
+                        "name": "TableName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "TableKey",
+                        "type": "string"
+                      },
+                      {
+                        "name": "KeyLength",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ChangeIndicator",
+                        "type": "string"
+                      },
+                      {
+                        "name": "FieldName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "FieldLabel",
+                        "type": "string"
+                      },
+                      {
+                        "name": "TextType",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Language",
+                        "type": "string"
+                      },
+                      {
+                        "name": "IsTextChange",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ValueLength",
+                        "type": "string"
+                      },
+                      {
+                        "name": "OldValue",
+                        "type": "string"
+                      },
+                      {
+                        "name": "NewValue",
+                        "type": "string"
+                      },
+                      {
+                        "name": "KeyGuid",
+                        "type": "string"
+                      },
+                      {
+                        "name": "TableKeyExtended",
+                        "type": "string"
+                      },
+                      {
+                        "name": "KeyLengthExtended",
+                        "type": "string"
+                      },
+                      {
+                        "name": "KeyGuidString",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Version",
+                        "type": "string"
+                      },
+                      {
+                        "name": "TableDescription",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SbSeverity",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SbRiskDescr",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SessionLink",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "Custom-SBHyperLogStatistics_CL": {
+                    "columns": [
+                      {
+                        "name": "TimeGenerated",
+                        "type": "datetime"
+                      },
+                      {
+                        "name": "Mandt",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SessionGuid",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Guid",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Sapsys",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Timestamp",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Instance",
+                        "type": "string"
+                      },
+                      {
+                        "name": "StatisticsRecordId",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ContextId",
+                        "type": "string"
+                      },
+                      {
+                        "name": "RootContextId",
+                        "type": "string"
+                      },
+                      {
+                        "name": "DialogStep",
+                        "type": "long"
+                      },
+                      {
+                        "name": "Program",
+                        "type": "string"
+                      },
+                      {
+                        "name": "User",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Client",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Action",
+                        "type": "string"
+                      },
+                      {
+                        "name": "TaskType",
+                        "type": "string"
+                      },
+                      {
+                        "name": "TransactionCode",
+                        "type": "string"
+                      },
+                      {
+                        "name": "StepCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "TransactionType",
+                        "type": "string"
+                      },
+                      {
+                        "name": "StartDate",
+                        "type": "string"
+                      },
+                      {
+                        "name": "StartTime",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Date",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ResponseTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "DatabaseCallCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "EndTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "CpuTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "DispatcherQueueTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "DialogStepKey",
+                        "type": "string"
+                      },
+                      {
+                        "name": "WorkProcessId",
+                        "type": "string"
+                      },
+                      {
+                        "name": "TableLoadTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "TerminalId",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ScreenNumber",
+                        "type": "string"
+                      },
+                      {
+                        "name": "RollMemoryAddress",
+                        "type": "string"
+                      },
+                      {
+                        "name": "InputLength",
+                        "type": "long"
+                      },
+                      {
+                        "name": "OutputLength",
+                        "type": "long"
+                      },
+                      {
+                        "name": "MaxRoll",
+                        "type": "long"
+                      },
+                      {
+                        "name": "MaxPage",
+                        "type": "long"
+                      },
+                      {
+                        "name": "RollInCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "RollInTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "RollOutCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "RollOutTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "RolledOutMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "LockCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "LockTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "DirectReadCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "DirectReadTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "DirectReadRecordCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "DirectReadBufferedCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "SequentialReadCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "SequentialReadTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "SequentialReadRecordCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "SequentialReadBufferedCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "PhysicalReadCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "InsertCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "InsertTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "InsertRecordCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "PhysicalInsertCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "UpdateCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "UpdateTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "UpdateRecordCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "PhysicalUpdateCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "DeleteCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "DeleteTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "DeleteRecordCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "PhysicalDeleteCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "CommitTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "GenerateTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "ReportLoadTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "CuaLoadTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "ScreenLoadTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "DynamicSqlCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "QueueCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "QueueTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "DdicBufferTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "CpicCallCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "CpicCallTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "TablePoint",
+                        "type": "string"
+                      },
+                      {
+                        "name": "BackgroundJobName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "BackgroundJobStepNumber",
+                        "type": "string"
+                      },
+                      {
+                        "name": "FunctionKeyPressed",
+                        "type": "string"
+                      },
+                      {
+                        "name": "UserCommand",
+                        "type": "string"
+                      },
+                      {
+                        "name": "WorkProcessType",
+                        "type": "string"
+                      },
+                      {
+                        "name": "WorkProcessNumber",
+                        "type": "string"
+                      },
+                      {
+                        "name": "MeasurementTime",
+                        "type": "string"
+                      },
+                      {
+                        "name": "MeasurementDate",
+                        "type": "string"
+                      },
+                      {
+                        "name": "HostName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "MainMode",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SubMode",
+                        "type": "string"
+                      },
+                      {
+                        "name": "DispatcherWaitTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "ReadTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "ChangeTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "DatabaseCallTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "RollTimeMsTotal",
+                        "type": "long"
+                      },
+                      {
+                        "name": "ProcessingTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "LoadTimeMsTotal",
+                        "type": "long"
+                      },
+                      {
+                        "name": "SortName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ChangeCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "ReadCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "PhysicalChangeCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "PhysicalDirectReadCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "PhysicalCallCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "BufferedCallCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "RecordCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "AverageDbTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "AverageDirectReadTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "AverageSequentialReadTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "AverageUpdateTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "AverageInsertTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "AverageDeleteTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "ByteCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "AverageByteCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "UpdateKey",
+                        "type": "string"
+                      },
+                      {
+                        "name": "MemorySumBytes",
+                        "type": "long"
+                      },
+                      {
+                        "name": "PrivateMemorySumBytes",
+                        "type": "long"
+                      },
+                      {
+                        "name": "UsedMemoryBytes",
+                        "type": "long"
+                      },
+                      {
+                        "name": "MaxMemoryBytes",
+                        "type": "long"
+                      },
+                      {
+                        "name": "MaxMemoryBytesForDialog",
+                        "type": "long"
+                      },
+                      {
+                        "name": "PrivateMode",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Restart",
+                        "type": "string"
+                      },
+                      {
+                        "name": "MaxMemorySumBytes",
+                        "type": "long"
+                      },
+                      {
+                        "name": "PrivateModeCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "RestartCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "TimeInWorkProcessMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "GuiTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "GuiRoundTripCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "GuiNetTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "DatabaseProcedureTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "DatabaseProcedureCallCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "SLICount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "ConnectionName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "InputKey",
+                        "type": "string"
+                      },
+                      {
+                        "name": "OutputKey",
+                        "type": "string"
+                      },
+                      {
+                        "name": "State",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ApplicationInfo",
+                        "type": "string"
+                      },
+                      {
+                        "name": "VmCpuTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "VmElapsedTimeMs",
+                        "type": "long"
+                      },
+                      {
+                        "name": "VmCallCount",
+                        "type": "long"
+                      },
+                      {
+                        "name": "NoGuiTime",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SessionLink",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "Custom-SBHyperLogHanaAudit_CL": {
+                    "columns": [
+                      {
+                        "name": "TimeGenerated",
+                        "type": "datetime"
+                      },
+                      {
+                        "name": "Mandt",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SessionGuid",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Guid",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Sapsys",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Timestamp",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Host",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Port",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ServiceName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ConnectionId",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ClientHost",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ClientIp",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ClientPid",
+                        "type": "string"
+                      },
+                      {
+                        "name": "UserName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ApplicationUserName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "XsApplicationUserName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "AuditPolicyName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventStatus",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventLevel",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventAction",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SchemaName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ObjectName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "StatementUserName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ApplicationName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "StatementString",
+                        "type": "string"
+                      },
+                      {
+                        "name": "FileName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SectionHDB",
+                        "type": "string"
+                      },
+                      {
+                        "name": "KeyHDB",
+                        "type": "string"
+                      },
+                      {
+                        "name": "PreviousValue",
+                        "type": "string"
+                      },
+                      {
+                        "name": "NewValue",
+                        "type": "string"
+                      },
+                      {
+                        "name": "PrivilegeName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "RoleSchemaName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "RoleName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "GranteeSchemaName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "GranteeName",
+                        "type": "string"
+                      },
+                      {
+                        "name": "IsGrantable",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SessionLink",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "Custom-SBHyperLogFioriActivity_CL": {
+                    "columns": [
+                      {
+                        "name": "TimeGenerated",
+                        "type": "datetime"
+                      },
+                      {
+                        "name": "Mandt",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SessionGuid",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Guid",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Sapsys",
+                        "type": "string"
+                      },
+                      {
+                        "name": "TimestampShort",
+                        "type": "string"
+                      },
+                      {
+                        "name": "FioriAppId",
+                        "type": "string"
+                      },
+                      {
+                        "name": "FioriAppDescription",
+                        "type": "string"
+                      },
+                      {
+                        "name": "User",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ClientIP",
+                        "type": "string"
+                      },
+                      {
+                        "name": "TimestampLong",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ResponseCode",
+                        "type": "string"
+                      },
+                      {
+                        "name": "RequestObject",
+                        "type": "string"
+                      },
+                      {
+                        "name": "RequestMethod",
+                        "type": "string"
+                      },
+                      {
+                        "name": "StartDate",
+                        "type": "string"
+                      },
+                      {
+                        "name": "StartTime",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SessionLink",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "Custom-SBHyperLogEvents_CL": {
+                    "columns": [
+                      {
+                        "name": "TimeGenerated",
+                        "type": "datetime"
+                      },
+                      {
+                        "name": "Guid",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventObject",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventAction",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventSystem",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventDate",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventTime",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventClient",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventSeverity",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventUser",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventTerminal",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventProgram",
+                        "type": "string"
+                      },
+                      {
+                        "name": "MessageId",
+                        "type": "string"
+                      },
+                      {
+                        "name": "MessageNumber",
+                        "type": "string"
+                      },
+                      {
+                        "name": "MessageVariable1",
+                        "type": "string"
+                      },
+                      {
+                        "name": "MessageVariable2",
+                        "type": "string"
+                      },
+                      {
+                        "name": "MessageVariable3",
+                        "type": "string"
+                      },
+                      {
+                        "name": "MessageVariable4",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventStructure",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventRawData",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventSource",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventStatus",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventFtp",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventAgentSystem",
+                        "type": "string"
+                      },
+                      {
+                        "name": "IsReplicated",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ReplicationDate",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ReplicationTime",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ReplicationTargetSystem",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventIpV4",
+                        "type": "string"
+                      },
+                      {
+                        "name": "IsArchived",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ParentEventGuid",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventTransactionCode",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ParentFlag",
+                        "type": "string"
+                      },
+                      {
+                        "name": "CorrelationVariable1",
+                        "type": "string"
+                      },
+                      {
+                        "name": "CorrelationVariable2",
+                        "type": "string"
+                      },
+                      {
+                        "name": "CorrelationVariable3",
+                        "type": "string"
+                      },
+                      {
+                        "name": "CorrelationVariable4",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventMessageText",
+                        "type": "string"
+                      },
+                      {
+                        "name": "IsHealthCheck",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventUserType",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventUserClass",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SortingWeight",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventAttribute05",
+                        "type": "string"
+                      },
+                      {
+                        "name": "IncidentsLink",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SystemType",
+                        "type": "string"
+                      },
+                      {
+                        "name": "RecordingDate",
+                        "type": "string"
+                      },
+                      {
+                        "name": "RecordingTime",
+                        "type": "string"
+                      },
+                      {
+                        "name": "IsRetroactive",
+                        "type": "string"
+                      },
+                      {
+                        "name": "EventTerminalCaseSensitive",
+                        "type": "string"
+                      },
+                      {
+                        "name": "BusinessEvent",
+                        "type": "string"
+                      },
+                      {
+                        "name": "RecordingRule",
+                        "type": "string"
+                      },
+                      {
+                        "name": "RecordingKey",
+                        "type": "string"
+                      },
+                      {
+                        "name": "ReferenceUser",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Instance",
+                        "type": "string"
+                      },
+                      {
+                        "name": "FirefighterMode",
+                        "type": "string"
+                      },
+                      {
+                        "name": "IsRestoredEvent",
+                        "type": "string"
+                      },
+                      {
+                        "name": "HyperLoggingMode",
+                        "type": "string"
+                      },
+                      {
+                        "name": "Fqdn",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SessionGuid",
+                        "type": "string"
+                      },
+                      {
+                        "name": "SessionLink",
+                        "type": "string"
+                      }
+                    ]
                   }
                 },
                 "destinations": {
@@ -715,6 +2428,86 @@
                     ],
                     "transformKql": "source\n| extend TimeGenerated = now()\n| project\n    TimeGenerated,\n    BusinessEvent,\n    action,\n    attribute1,\n    attribute2,\n    attribute3,\n    attribute4,\n    attribute5,\n    client,\n    EventdateISO8601,\n    Eventdatetimestamp,\n    Eventtime,\n    Eventdate,\n    RecdateISO8601,\n    message,\n    Listener,\n    Program,\n    severity,\n    DataSource,\n    RawDatastructure,\n    Agent,\n    triggeringTA,\n    triggeringTerminal,\n    Terminal,\n    User,\n    UserGroup,\n    UserType,\n    User_Full,\n    UPN,\n    IP,\n    FQDN,\n    AppServerName,\n    PGUID,\n    ReferenceUser,\n    StagingLevel,\n    BContact_Mail,\n    BContact_name,\n    PContact_Mail,\n    PContact_name,\n    guid",
                     "outputStream": "Custom-SecurityBridge_CL"
+                  },
+                  {
+                    "streams": [
+                      "Custom-SBHyperLogSecurityAudit_CL"
+                    ],
+                    "destinations": [
+                      "clv2ws1"
+                    ],
+                    "transformKql": "source\n| extend TimeGenerated = iff(isnull(TimeGenerated), now(), TimeGenerated)",
+                    "outputStream": "Custom-SBHyperLogSecurityAudit_CL"
+                  },
+                  {
+                    "streams": [
+                      "Custom-SBHyperLogSystemLog_CL"
+                    ],
+                    "destinations": [
+                      "clv2ws1"
+                    ],
+                    "transformKql": "source\n| extend TimeGenerated = iff(isnull(TimeGenerated), now(), TimeGenerated)",
+                    "outputStream": "Custom-SBHyperLogSystemLog_CL"
+                  },
+                  {
+                    "streams": [
+                      "Custom-SBHyperLogTableLog_CL"
+                    ],
+                    "destinations": [
+                      "clv2ws1"
+                    ],
+                    "transformKql": "source\n| extend TimeGenerated = iff(isnull(TimeGenerated), now(), TimeGenerated)",
+                    "outputStream": "Custom-SBHyperLogTableLog_CL"
+                  },
+                  {
+                    "streams": [
+                      "Custom-SBHyperLogChangeDocs_CL"
+                    ],
+                    "destinations": [
+                      "clv2ws1"
+                    ],
+                    "transformKql": "source\n| extend TimeGenerated = iff(isnull(TimeGenerated), now(), TimeGenerated)",
+                    "outputStream": "Custom-SBHyperLogChangeDocs_CL"
+                  },
+                  {
+                    "streams": [
+                      "Custom-SBHyperLogStatistics_CL"
+                    ],
+                    "destinations": [
+                      "clv2ws1"
+                    ],
+                    "transformKql": "source\n| extend TimeGenerated = iff(isnull(TimeGenerated), now(), TimeGenerated)",
+                    "outputStream": "Custom-SBHyperLogStatistics_CL"
+                  },
+                  {
+                    "streams": [
+                      "Custom-SBHyperLogHanaAudit_CL"
+                    ],
+                    "destinations": [
+                      "clv2ws1"
+                    ],
+                    "transformKql": "source\n| extend TimeGenerated = iff(isnull(TimeGenerated), now(), TimeGenerated)",
+                    "outputStream": "Custom-SBHyperLogHanaAudit_CL"
+                  },
+                  {
+                    "streams": [
+                      "Custom-SBHyperLogFioriActivity_CL"
+                    ],
+                    "destinations": [
+                      "clv2ws1"
+                    ],
+                    "transformKql": "source\n| extend TimeGenerated = iff(isnull(TimeGenerated), now(), TimeGenerated)",
+                    "outputStream": "Custom-SBHyperLogFioriActivity_CL"
+                  },
+                  {
+                    "streams": [
+                      "Custom-SBHyperLogEvents_CL"
+                    ],
+                    "destinations": [
+                      "clv2ws1"
+                    ],
+                    "transformKql": "source\n| extend TimeGenerated = iff(isnull(TimeGenerated), now(), TimeGenerated)",
+                    "outputStream": "Custom-SBHyperLogEvents_CL"
                   }
                 ]
               }
@@ -892,6 +2685,1634 @@
                   ]
                 }
               }
+            },
+            {
+              "name": "SBHyperLogChangeDocs_CL",
+              "apiVersion": "2022-10-01",
+              "type": "Microsoft.OperationalInsights/workspaces/tables",
+              "location": "[parameters('workspace-location')]",
+              "kind": null,
+              "properties": {
+                "schema": {
+                  "name": "SBHyperLogChangeDocs_CL",
+                  "description": "SecurityBridge HyperLogging - Change Documents",
+                  "columns": [
+                    {
+                      "name": "TimeGenerated",
+                      "type": "datetime"
+                    },
+                    {
+                      "name": "Mandt",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SessionGuid",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Guid",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Sapsys",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Timestamp",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ObjectId",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ChangeDocumentNumber",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ChangedBy",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ChangeDate",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ChangeTime",
+                      "type": "string"
+                    },
+                    {
+                      "name": "TransactionCode",
+                      "type": "string"
+                    },
+                    {
+                      "name": "TableName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "TableKey",
+                      "type": "string"
+                    },
+                    {
+                      "name": "KeyLength",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ChangeIndicator",
+                      "type": "string"
+                    },
+                    {
+                      "name": "FieldName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "FieldLabel",
+                      "type": "string"
+                    },
+                    {
+                      "name": "TextType",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Language",
+                      "type": "string"
+                    },
+                    {
+                      "name": "IsTextChange",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ValueLength",
+                      "type": "string"
+                    },
+                    {
+                      "name": "OldValue",
+                      "type": "string"
+                    },
+                    {
+                      "name": "NewValue",
+                      "type": "string"
+                    },
+                    {
+                      "name": "KeyGuid",
+                      "type": "string"
+                    },
+                    {
+                      "name": "TableKeyExtended",
+                      "type": "string"
+                    },
+                    {
+                      "name": "KeyLengthExtended",
+                      "type": "string"
+                    },
+                    {
+                      "name": "KeyGuidString",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Version",
+                      "type": "string"
+                    },
+                    {
+                      "name": "TableDescription",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SbSeverity",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SbRiskDescr",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SessionLink",
+                      "type": "string"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "SBHyperLogEvents_CL",
+              "apiVersion": "2022-10-01",
+              "type": "Microsoft.OperationalInsights/workspaces/tables",
+              "location": "[parameters('workspace-location')]",
+              "kind": null,
+              "properties": {
+                "schema": {
+                  "name": "SBHyperLogEvents_CL",
+                  "description": "SecurityBridge HyperLogging - SecurityBridge Events",
+                  "columns": [
+                    {
+                      "name": "TimeGenerated",
+                      "type": "datetime"
+                    },
+                    {
+                      "name": "Guid",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventObject",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventAction",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventSystem",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventDate",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventTime",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventClient",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventSeverity",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventUser",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventTerminal",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventProgram",
+                      "type": "string"
+                    },
+                    {
+                      "name": "MessageId",
+                      "type": "string"
+                    },
+                    {
+                      "name": "MessageNumber",
+                      "type": "string"
+                    },
+                    {
+                      "name": "MessageVariable1",
+                      "type": "string"
+                    },
+                    {
+                      "name": "MessageVariable2",
+                      "type": "string"
+                    },
+                    {
+                      "name": "MessageVariable3",
+                      "type": "string"
+                    },
+                    {
+                      "name": "MessageVariable4",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventStructure",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventRawData",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventSource",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventStatus",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventFtp",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventAgentSystem",
+                      "type": "string"
+                    },
+                    {
+                      "name": "IsReplicated",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ReplicationDate",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ReplicationTime",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ReplicationTargetSystem",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventIpV4",
+                      "type": "string"
+                    },
+                    {
+                      "name": "IsArchived",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ParentEventGuid",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventTransactionCode",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ParentFlag",
+                      "type": "string"
+                    },
+                    {
+                      "name": "CorrelationVariable1",
+                      "type": "string"
+                    },
+                    {
+                      "name": "CorrelationVariable2",
+                      "type": "string"
+                    },
+                    {
+                      "name": "CorrelationVariable3",
+                      "type": "string"
+                    },
+                    {
+                      "name": "CorrelationVariable4",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventMessageText",
+                      "type": "string"
+                    },
+                    {
+                      "name": "IsHealthCheck",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventUserType",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventUserClass",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SortingWeight",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventAttribute05",
+                      "type": "string"
+                    },
+                    {
+                      "name": "IncidentsLink",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SystemType",
+                      "type": "string"
+                    },
+                    {
+                      "name": "RecordingDate",
+                      "type": "string"
+                    },
+                    {
+                      "name": "RecordingTime",
+                      "type": "string"
+                    },
+                    {
+                      "name": "IsRetroactive",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventTerminalCaseSensitive",
+                      "type": "string"
+                    },
+                    {
+                      "name": "BusinessEvent",
+                      "type": "string"
+                    },
+                    {
+                      "name": "RecordingRule",
+                      "type": "string"
+                    },
+                    {
+                      "name": "RecordingKey",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ReferenceUser",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Instance",
+                      "type": "string"
+                    },
+                    {
+                      "name": "FirefighterMode",
+                      "type": "string"
+                    },
+                    {
+                      "name": "IsRestoredEvent",
+                      "type": "string"
+                    },
+                    {
+                      "name": "HyperLoggingMode",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Fqdn",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SessionGuid",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SessionLink",
+                      "type": "string"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "SBHyperLogFioriActivity_CL",
+              "apiVersion": "2022-10-01",
+              "type": "Microsoft.OperationalInsights/workspaces/tables",
+              "location": "[parameters('workspace-location')]",
+              "kind": null,
+              "properties": {
+                "schema": {
+                  "name": "SBHyperLogFioriActivity_CL",
+                  "description": "SecurityBridge HyperLogging - Fiori Activity Log",
+                  "columns": [
+                    {
+                      "name": "TimeGenerated",
+                      "type": "datetime"
+                    },
+                    {
+                      "name": "Mandt",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SessionGuid",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Guid",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Sapsys",
+                      "type": "string"
+                    },
+                    {
+                      "name": "TimestampShort",
+                      "type": "string"
+                    },
+                    {
+                      "name": "FioriAppId",
+                      "type": "string"
+                    },
+                    {
+                      "name": "FioriAppDescription",
+                      "type": "string"
+                    },
+                    {
+                      "name": "User",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ClientIP",
+                      "type": "string"
+                    },
+                    {
+                      "name": "TimestampLong",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ResponseCode",
+                      "type": "string"
+                    },
+                    {
+                      "name": "RequestObject",
+                      "type": "string"
+                    },
+                    {
+                      "name": "RequestMethod",
+                      "type": "string"
+                    },
+                    {
+                      "name": "StartDate",
+                      "type": "string"
+                    },
+                    {
+                      "name": "StartTime",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SessionLink",
+                      "type": "string"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "SBHyperLogHanaAudit_CL",
+              "apiVersion": "2022-10-01",
+              "type": "Microsoft.OperationalInsights/workspaces/tables",
+              "location": "[parameters('workspace-location')]",
+              "kind": null,
+              "properties": {
+                "schema": {
+                  "name": "SBHyperLogHanaAudit_CL",
+                  "description": "SecurityBridge HyperLogging - HANA Audit Log",
+                  "columns": [
+                    {
+                      "name": "TimeGenerated",
+                      "type": "datetime"
+                    },
+                    {
+                      "name": "Mandt",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SessionGuid",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Guid",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Sapsys",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Timestamp",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Host",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Port",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ServiceName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ConnectionId",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ClientHost",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ClientIp",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ClientPid",
+                      "type": "string"
+                    },
+                    {
+                      "name": "UserName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ApplicationUserName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "XsApplicationUserName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "AuditPolicyName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventStatus",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventLevel",
+                      "type": "string"
+                    },
+                    {
+                      "name": "EventAction",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SchemaName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ObjectName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "StatementUserName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ApplicationName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "StatementString",
+                      "type": "string"
+                    },
+                    {
+                      "name": "FileName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SectionHDB",
+                      "type": "string"
+                    },
+                    {
+                      "name": "KeyHDB",
+                      "type": "string"
+                    },
+                    {
+                      "name": "PreviousValue",
+                      "type": "string"
+                    },
+                    {
+                      "name": "NewValue",
+                      "type": "string"
+                    },
+                    {
+                      "name": "PrivilegeName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "RoleSchemaName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "RoleName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "GranteeSchemaName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "GranteeName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "IsGrantable",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SessionLink",
+                      "type": "string"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "SBHyperLogSecurityAudit_CL",
+              "apiVersion": "2022-10-01",
+              "type": "Microsoft.OperationalInsights/workspaces/tables",
+              "location": "[parameters('workspace-location')]",
+              "kind": null,
+              "properties": {
+                "schema": {
+                  "name": "SBHyperLogSecurityAudit_CL",
+                  "description": "SecurityBridge HyperLogging - Security Audit Log",
+                  "columns": [
+                    {
+                      "name": "TimeGenerated",
+                      "type": "datetime"
+                    },
+                    {
+                      "name": "Mandt",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Guid",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SessionGuid",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Sapsys",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Aedat",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Aezeit",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Aenam",
+                      "type": "string"
+                    },
+                    {
+                      "name": "AlgServerName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "AlgInstance",
+                      "type": "string"
+                    },
+                    {
+                      "name": "AlgDate",
+                      "type": "string"
+                    },
+                    {
+                      "name": "AlgTime",
+                      "type": "string"
+                    },
+                    {
+                      "name": "AlgClient",
+                      "type": "string"
+                    },
+                    {
+                      "name": "AlgUser",
+                      "type": "string"
+                    },
+                    {
+                      "name": "AlgTerminal",
+                      "type": "string"
+                    },
+                    {
+                      "name": "AlgTransactionCode",
+                      "type": "string"
+                    },
+                    {
+                      "name": "AlgProgram",
+                      "type": "string"
+                    },
+                    {
+                      "name": "AlgAreaCode",
+                      "type": "string"
+                    },
+                    {
+                      "name": "AlgSubId",
+                      "type": "string"
+                    },
+                    {
+                      "name": "MessageSubclass",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SeverityText",
+                      "type": "string"
+                    },
+                    {
+                      "name": "AlgMessageTemplate",
+                      "type": "string"
+                    },
+                    {
+                      "name": "AlgFileNumber",
+                      "type": "string"
+                    },
+                    {
+                      "name": "AlgFileOffset",
+                      "type": "string"
+                    },
+                    {
+                      "name": "AlgTaskType",
+                      "type": "string"
+                    },
+                    {
+                      "name": "AlgTaskNumber",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Param1",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Param2",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Param3",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Param4",
+                      "type": "string"
+                    },
+                    {
+                      "name": "RsauSeverity",
+                      "type": "string"
+                    },
+                    {
+                      "name": "AlgTextResolved",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SubClasId",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Timestamp",
+                      "type": "string"
+                    },
+                    {
+                      "name": "AlgTextImproved",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SbSeverity",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SbRiskDescr",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SessionLink",
+                      "type": "string"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "SBHyperLogStatistics_CL",
+              "apiVersion": "2022-10-01",
+              "type": "Microsoft.OperationalInsights/workspaces/tables",
+              "location": "[parameters('workspace-location')]",
+              "kind": null,
+              "properties": {
+                "schema": {
+                  "name": "SBHyperLogStatistics_CL",
+                  "description": "SecurityBridge HyperLogging - Statistics",
+                  "columns": [
+                    {
+                      "name": "TimeGenerated",
+                      "type": "datetime"
+                    },
+                    {
+                      "name": "Mandt",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SessionGuid",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Guid",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Sapsys",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Timestamp",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Instance",
+                      "type": "string"
+                    },
+                    {
+                      "name": "StatisticsRecordId",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ContextId",
+                      "type": "string"
+                    },
+                    {
+                      "name": "RootContextId",
+                      "type": "string"
+                    },
+                    {
+                      "name": "DialogStep",
+                      "type": "long"
+                    },
+                    {
+                      "name": "Program",
+                      "type": "string"
+                    },
+                    {
+                      "name": "User",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Client",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Action",
+                      "type": "string"
+                    },
+                    {
+                      "name": "TaskType",
+                      "type": "string"
+                    },
+                    {
+                      "name": "TransactionCode",
+                      "type": "string"
+                    },
+                    {
+                      "name": "StepCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "TransactionType",
+                      "type": "string"
+                    },
+                    {
+                      "name": "StartDate",
+                      "type": "string"
+                    },
+                    {
+                      "name": "StartTime",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Date",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ResponseTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "DatabaseCallCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "EndTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "CpuTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "DispatcherQueueTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "DialogStepKey",
+                      "type": "string"
+                    },
+                    {
+                      "name": "WorkProcessId",
+                      "type": "string"
+                    },
+                    {
+                      "name": "TableLoadTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "TerminalId",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ScreenNumber",
+                      "type": "string"
+                    },
+                    {
+                      "name": "RollMemoryAddress",
+                      "type": "string"
+                    },
+                    {
+                      "name": "InputLength",
+                      "type": "long"
+                    },
+                    {
+                      "name": "OutputLength",
+                      "type": "long"
+                    },
+                    {
+                      "name": "MaxRoll",
+                      "type": "long"
+                    },
+                    {
+                      "name": "MaxPage",
+                      "type": "long"
+                    },
+                    {
+                      "name": "RollInCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "RollInTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "RollOutCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "RollOutTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "RolledOutMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "LockCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "LockTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "DirectReadCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "DirectReadTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "DirectReadRecordCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "DirectReadBufferedCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "SequentialReadCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "SequentialReadTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "SequentialReadRecordCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "SequentialReadBufferedCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "PhysicalReadCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "InsertCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "InsertTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "InsertRecordCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "PhysicalInsertCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "UpdateCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "UpdateTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "UpdateRecordCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "PhysicalUpdateCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "DeleteCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "DeleteTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "DeleteRecordCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "PhysicalDeleteCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "CommitTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "GenerateTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "ReportLoadTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "CuaLoadTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "ScreenLoadTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "DynamicSqlCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "QueueCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "QueueTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "DdicBufferTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "CpicCallCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "CpicCallTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "TablePoint",
+                      "type": "string"
+                    },
+                    {
+                      "name": "BackgroundJobName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "BackgroundJobStepNumber",
+                      "type": "string"
+                    },
+                    {
+                      "name": "FunctionKeyPressed",
+                      "type": "string"
+                    },
+                    {
+                      "name": "UserCommand",
+                      "type": "string"
+                    },
+                    {
+                      "name": "WorkProcessType",
+                      "type": "string"
+                    },
+                    {
+                      "name": "WorkProcessNumber",
+                      "type": "string"
+                    },
+                    {
+                      "name": "MeasurementTime",
+                      "type": "string"
+                    },
+                    {
+                      "name": "MeasurementDate",
+                      "type": "string"
+                    },
+                    {
+                      "name": "HostName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "MainMode",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SubMode",
+                      "type": "string"
+                    },
+                    {
+                      "name": "DispatcherWaitTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "ReadTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "ChangeTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "DatabaseCallTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "RollTimeMsTotal",
+                      "type": "long"
+                    },
+                    {
+                      "name": "ProcessingTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "LoadTimeMsTotal",
+                      "type": "long"
+                    },
+                    {
+                      "name": "SortName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ChangeCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "ReadCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "PhysicalChangeCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "PhysicalDirectReadCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "PhysicalCallCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "BufferedCallCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "RecordCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "AverageDbTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "AverageDirectReadTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "AverageSequentialReadTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "AverageUpdateTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "AverageInsertTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "AverageDeleteTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "ByteCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "AverageByteCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "UpdateKey",
+                      "type": "string"
+                    },
+                    {
+                      "name": "MemorySumBytes",
+                      "type": "long"
+                    },
+                    {
+                      "name": "PrivateMemorySumBytes",
+                      "type": "long"
+                    },
+                    {
+                      "name": "UsedMemoryBytes",
+                      "type": "long"
+                    },
+                    {
+                      "name": "MaxMemoryBytes",
+                      "type": "long"
+                    },
+                    {
+                      "name": "MaxMemoryBytesForDialog",
+                      "type": "long"
+                    },
+                    {
+                      "name": "PrivateMode",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Restart",
+                      "type": "string"
+                    },
+                    {
+                      "name": "MaxMemorySumBytes",
+                      "type": "long"
+                    },
+                    {
+                      "name": "PrivateModeCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "RestartCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "TimeInWorkProcessMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "GuiTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "GuiRoundTripCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "GuiNetTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "DatabaseProcedureTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "DatabaseProcedureCallCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "SLICount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "ConnectionName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "InputKey",
+                      "type": "string"
+                    },
+                    {
+                      "name": "OutputKey",
+                      "type": "string"
+                    },
+                    {
+                      "name": "State",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ApplicationInfo",
+                      "type": "string"
+                    },
+                    {
+                      "name": "VmCpuTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "VmElapsedTimeMs",
+                      "type": "long"
+                    },
+                    {
+                      "name": "VmCallCount",
+                      "type": "long"
+                    },
+                    {
+                      "name": "NoGuiTime",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SessionLink",
+                      "type": "string"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "SBHyperLogSystemLog_CL",
+              "apiVersion": "2022-10-01",
+              "type": "Microsoft.OperationalInsights/workspaces/tables",
+              "location": "[parameters('workspace-location')]",
+              "kind": null,
+              "properties": {
+                "schema": {
+                  "name": "SBHyperLogSystemLog_CL",
+                  "description": "SecurityBridge HyperLogging - System Log",
+                  "columns": [
+                    {
+                      "name": "TimeGenerated",
+                      "type": "datetime"
+                    },
+                    {
+                      "name": "Mandt",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Guid",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SessionGuid",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Sapsys",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Timestamp",
+                      "type": "string"
+                    },
+                    {
+                      "name": "FileNo",
+                      "type": "string"
+                    },
+                    {
+                      "name": "FileOffset",
+                      "type": "string"
+                    },
+                    {
+                      "name": "LogDate",
+                      "type": "string"
+                    },
+                    {
+                      "name": "LogTime",
+                      "type": "string"
+                    },
+                    {
+                      "name": "InstanceId",
+                      "type": "string"
+                    },
+                    {
+                      "name": "TaskType",
+                      "type": "string"
+                    },
+                    {
+                      "name": "TaskName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "TaskNumber",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Client",
+                      "type": "string"
+                    },
+                    {
+                      "name": "User",
+                      "type": "string"
+                    },
+                    {
+                      "name": "TransactionCode",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Program",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Terminal",
+                      "type": "string"
+                    },
+                    {
+                      "name": "DevelopmentPackage",
+                      "type": "string"
+                    },
+                    {
+                      "name": "PriorityIcon",
+                      "type": "string"
+                    },
+                    {
+                      "name": "AreaCode",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SubId",
+                      "type": "string"
+                    },
+                    {
+                      "name": "ClassId",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Rating",
+                      "type": "string"
+                    },
+                    {
+                      "name": "MessageText",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SessionLink",
+                      "type": "string"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "SBHyperLogTableLog_CL",
+              "apiVersion": "2022-10-01",
+              "type": "Microsoft.OperationalInsights/workspaces/tables",
+              "location": "[parameters('workspace-location')]",
+              "kind": null,
+              "properties": {
+                "schema": {
+                  "name": "SBHyperLogTableLog_CL",
+                  "description": "SecurityBridge HyperLogging - Table Log",
+                  "columns": [
+                    {
+                      "name": "TimeGenerated",
+                      "type": "datetime"
+                    },
+                    {
+                      "name": "Mandt",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SessionGuid",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Guid",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Sapsys",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Timestamp",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SystemId",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Client",
+                      "type": "string"
+                    },
+                    {
+                      "name": "LogDate",
+                      "type": "string"
+                    },
+                    {
+                      "name": "LogTime",
+                      "type": "string"
+                    },
+                    {
+                      "name": "LogId",
+                      "type": "string"
+                    },
+                    {
+                      "name": "TableName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "LogKey",
+                      "type": "string"
+                    },
+                    {
+                      "name": "User",
+                      "type": "string"
+                    },
+                    {
+                      "name": "TransactionCode",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Program",
+                      "type": "string"
+                    },
+                    {
+                      "name": "OperationType",
+                      "type": "string"
+                    },
+                    {
+                      "name": "Language",
+                      "type": "string"
+                    },
+                    {
+                      "name": "FieldName",
+                      "type": "string"
+                    },
+                    {
+                      "name": "FieldLabel",
+                      "type": "string"
+                    },
+                    {
+                      "name": "OldValue",
+                      "type": "string"
+                    },
+                    {
+                      "name": "NewValue",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SbSeverity",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SbRiskDescr",
+                      "type": "string"
+                    },
+                    {
+                      "name": "TableDescription",
+                      "type": "string"
+                    },
+                    {
+                      "name": "SessionLink",
+                      "type": "string"
+                    }
+                  ]
+                }
+              }
             }
           ]
         },
@@ -923,18 +4344,135 @@
               "metricName": "Total events received",
               "legend": "SAP_SID",
               "baseQuery": "{{graphQueriesTableName}} | project TimeGenerated, SAP_SID= SystemUniqueId"
+            },
+            {
+              "metricName": "Total SecurityBridge events received",
+              "legend": "SecurityBridge_CL",
+              "baseQuery": "SecurityBridge_CL"
+            },
+            {
+              "metricName": "Total HyperLogging Security Audit Log records received",
+              "legend": "SBHyperLogSecurityAudit_CL",
+              "baseQuery": "SBHyperLogSecurityAudit_CL"
+            },
+            {
+              "metricName": "Total HyperLogging System Log records received",
+              "legend": "SBHyperLogSystemLog_CL",
+              "baseQuery": "SBHyperLogSystemLog_CL"
+            },
+            {
+              "metricName": "Total HyperLogging Table Log records received",
+              "legend": "SBHyperLogTableLog_CL",
+              "baseQuery": "SBHyperLogTableLog_CL"
+            },
+            {
+              "metricName": "Total HyperLogging Change Documents records received",
+              "legend": "SBHyperLogChangeDocs_CL",
+              "baseQuery": "SBHyperLogChangeDocs_CL"
+            },
+            {
+              "metricName": "Total HyperLogging Statistics records received",
+              "legend": "SBHyperLogStatistics_CL",
+              "baseQuery": "SBHyperLogStatistics_CL"
+            },
+            {
+              "metricName": "Total HyperLogging HANA Audit Log records received",
+              "legend": "SBHyperLogHanaAudit_CL",
+              "baseQuery": "SBHyperLogHanaAudit_CL"
+            },
+            {
+              "metricName": "Total HyperLogging Fiori Activity Log records received",
+              "legend": "SBHyperLogFioriActivity_CL",
+              "baseQuery": "SBHyperLogFioriActivity_CL"
+            },
+            {
+              "metricName": "Total HyperLogging SecurityBridge Events records received",
+              "legend": "SBHyperLogEvents_CL",
+              "baseQuery": "SBHyperLogEvents_CL"
             }
           ],
           "sampleQueries": [
             {
               "description": "Get Sample Events",
               "query": "{{graphQueriesTableName}}\n | take 10"
+            },
+            {
+              "description": "Get Sample SecurityBridge Events",
+              "query": "SecurityBridge_CL\n | take 10"
+            },
+            {
+              "description": "Get Sample HyperLogging Security Audit Log Records",
+              "query": "SBHyperLogSecurityAudit_CL\n | take 10"
+            },
+            {
+              "description": "Get Sample HyperLogging System Log Records",
+              "query": "SBHyperLogSystemLog_CL\n | take 10"
+            },
+            {
+              "description": "Get Sample HyperLogging Table Log Records",
+              "query": "SBHyperLogTableLog_CL\n | take 10"
+            },
+            {
+              "description": "Get Sample HyperLogging Change Documents Records",
+              "query": "SBHyperLogChangeDocs_CL\n | take 10"
+            },
+            {
+              "description": "Get Sample HyperLogging Statistics Records",
+              "query": "SBHyperLogStatistics_CL\n | take 10"
+            },
+            {
+              "description": "Get Sample HyperLogging HANA Audit Log Records",
+              "query": "SBHyperLogHanaAudit_CL\n | take 10"
+            },
+            {
+              "description": "Get Sample HyperLogging Fiori Activity Log Records",
+              "query": "SBHyperLogFioriActivity_CL\n | take 10"
+            },
+            {
+              "description": "Get Sample HyperLogging SecurityBridge Events Records",
+              "query": "SBHyperLogEvents_CL\n | take 10"
             }
           ],
           "dataTypes": [
             {
               "name": "{{graphQueriesTableName}}",
               "lastDataReceivedQuery": "{{graphQueriesTableName}}\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+            },
+            {
+              "name": "SecurityBridge_CL",
+              "lastDataReceivedQuery": "SecurityBridge_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+            },
+            {
+              "name": "SBHyperLogSecurityAudit_CL",
+              "lastDataReceivedQuery": "SBHyperLogSecurityAudit_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+            },
+            {
+              "name": "SBHyperLogSystemLog_CL",
+              "lastDataReceivedQuery": "SBHyperLogSystemLog_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+            },
+            {
+              "name": "SBHyperLogTableLog_CL",
+              "lastDataReceivedQuery": "SBHyperLogTableLog_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+            },
+            {
+              "name": "SBHyperLogChangeDocs_CL",
+              "lastDataReceivedQuery": "SBHyperLogChangeDocs_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+            },
+            {
+              "name": "SBHyperLogStatistics_CL",
+              "lastDataReceivedQuery": "SBHyperLogStatistics_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+            },
+            {
+              "name": "SBHyperLogHanaAudit_CL",
+              "lastDataReceivedQuery": "SBHyperLogHanaAudit_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+            },
+            {
+              "name": "SBHyperLogFioriActivity_CL",
+              "lastDataReceivedQuery": "SBHyperLogFioriActivity_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+            },
+            {
+              "name": "SBHyperLogEvents_CL",
+              "lastDataReceivedQuery": "SBHyperLogEvents_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
             }
           ],
           "connectivityCriteria": [
@@ -943,7 +4481,7 @@
             }
           ],
           "availability": {
-            "isPreview": true
+            "isPreview": false
           },
           "permissions": {
             "resourceProvider": [
@@ -1063,6 +4601,62 @@
                   "parameters": {
                     "label": "SecurityBridge_CL Stream ID",
                     "value": "Custom-SecurityBridge_CL"
+                  },
+                  "type": "CopyableLabel"
+                },
+                {
+                  "parameters": {
+                    "label": "HyperLogging Security Audit Log Stream ID",
+                    "value": "Custom-SBHyperLogSecurityAudit_CL"
+                  },
+                  "type": "CopyableLabel"
+                },
+                {
+                  "parameters": {
+                    "label": "HyperLogging System Log Stream ID",
+                    "value": "Custom-SBHyperLogSystemLog_CL"
+                  },
+                  "type": "CopyableLabel"
+                },
+                {
+                  "parameters": {
+                    "label": "HyperLogging Table Log Stream ID",
+                    "value": "Custom-SBHyperLogTableLog_CL"
+                  },
+                  "type": "CopyableLabel"
+                },
+                {
+                  "parameters": {
+                    "label": "HyperLogging Change Documents Stream ID",
+                    "value": "Custom-SBHyperLogChangeDocs_CL"
+                  },
+                  "type": "CopyableLabel"
+                },
+                {
+                  "parameters": {
+                    "label": "HyperLogging Statistics Stream ID",
+                    "value": "Custom-SBHyperLogStatistics_CL"
+                  },
+                  "type": "CopyableLabel"
+                },
+                {
+                  "parameters": {
+                    "label": "HyperLogging HANA Audit Log Stream ID",
+                    "value": "Custom-SBHyperLogHanaAudit_CL"
+                  },
+                  "type": "CopyableLabel"
+                },
+                {
+                  "parameters": {
+                    "label": "HyperLogging Fiori Activity Log Stream ID",
+                    "value": "Custom-SBHyperLogFioriActivity_CL"
+                  },
+                  "type": "CopyableLabel"
+                },
+                {
+                  "parameters": {
+                    "label": "HyperLogging SecurityBridge Events Stream ID",
+                    "value": "Custom-SBHyperLogEvents_CL"
                   },
                   "type": "CopyableLabel"
                 }
@@ -1230,7 +4824,7 @@
       "apiVersion": "2023-04-01-preview",
       "location": "[parameters('workspace-location')]",
       "properties": {
-        "version": "3.2.1",
+        "version": "3.2.2",
         "kind": "Solution",
         "contentSchemaVersion": "3.0.0",
         "displayName": "SecurityBridge App",

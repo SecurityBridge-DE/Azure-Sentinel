@@ -1,0 +1,52 @@
+{
+    "name": "SBHyperLogHanaAudit_CL",
+    "apiVersion": "2025-02-01",
+    "type": "Microsoft.OperationalInsights/workspaces/tables",
+    "location": "{{location}}",
+    "tags": {},
+    "properties": {
+        "schema": {
+            "name": "SBHyperLogHanaAudit_CL",
+            "description": "SecurityBridge HyperLogging - HANA Audit Log",
+            "columns": [
+                { "name": "TimeGenerated", "type": "datetime" },
+                { "name": "Mandt", "type": "string" },
+                { "name": "SessionGuid", "type": "string" },
+                { "name": "Guid", "type": "string" },
+                { "name": "Sapsys", "type": "string" },
+                { "name": "Timestamp", "type": "string" },
+                { "name": "Host", "type": "string" },
+                { "name": "Port", "type": "string" },
+                { "name": "ServiceName", "type": "string" },
+                { "name": "ConnectionId", "type": "string" },
+                { "name": "ClientHost", "type": "string" },
+                { "name": "ClientIp", "type": "string" },
+                { "name": "ClientPid", "type": "string" },
+                { "name": "UserName", "type": "string" },
+                { "name": "ApplicationUserName", "type": "string" },
+                { "name": "XsApplicationUserName", "type": "string" },
+                { "name": "AuditPolicyName", "type": "string" },
+                { "name": "EventStatus", "type": "string" },
+                { "name": "EventLevel", "type": "string" },
+                { "name": "EventAction", "type": "string" },
+                { "name": "SchemaName", "type": "string" },
+                { "name": "ObjectName", "type": "string" },
+                { "name": "StatementUserName", "type": "string" },
+                { "name": "ApplicationName", "type": "string" },
+                { "name": "StatementString", "type": "string" },
+                { "name": "FileName", "type": "string" },
+                { "name": "SectionHDB", "type": "string" },
+                { "name": "KeyHDB", "type": "string" },
+                { "name": "PreviousValue", "type": "string" },
+                { "name": "NewValue", "type": "string" },
+                { "name": "PrivilegeName", "type": "string" },
+                { "name": "RoleSchemaName", "type": "string" },
+                { "name": "RoleName", "type": "string" },
+                { "name": "GranteeSchemaName", "type": "string" },
+                { "name": "GranteeName", "type": "string" },
+                { "name": "IsGrantable", "type": "string" },
+                { "name": "SessionLink", "type": "string" }
+            ]
+        }
+    }
+}

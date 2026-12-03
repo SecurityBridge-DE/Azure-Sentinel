@@ -1,0 +1,41 @@
+{
+    "name": "SBHyperLogTableLog_CL",
+    "apiVersion": "2025-02-01",
+    "type": "Microsoft.OperationalInsights/workspaces/tables",
+    "location": "{{location}}",
+    "tags": {},
+    "properties": {
+        "schema": {
+            "name": "SBHyperLogTableLog_CL",
+            "description": "SecurityBridge HyperLogging - Table Log",
+            "columns": [
+                { "name": "TimeGenerated", "type": "datetime" },
+                { "name": "Mandt", "type": "string" },
+                { "name": "SessionGuid", "type": "string" },
+                { "name": "Guid", "type": "string" },
+                { "name": "Sapsys", "type": "string" },
+                { "name": "Timestamp", "type": "string" },
+                { "name": "SystemId", "type": "string" },
+                { "name": "Client", "type": "string" },
+                { "name": "LogDate", "type": "string" },
+                { "name": "LogTime", "type": "string" },
+                { "name": "LogId", "type": "string" },
+                { "name": "TableName", "type": "string" },
+                { "name": "LogKey", "type": "string" },
+                { "name": "User", "type": "string" },
+                { "name": "TransactionCode", "type": "string" },
+                { "name": "Program", "type": "string" },
+                { "name": "OperationType", "type": "string" },
+                { "name": "Language", "type": "string" },
+                { "name": "FieldName", "type": "string" },
+                { "name": "FieldLabel", "type": "string" },
+                { "name": "OldValue", "type": "string" },
+                { "name": "NewValue", "type": "string" },
+                { "name": "SbSeverity", "type": "string" },
+                { "name": "SbRiskDescr", "type": "string" },
+                { "name": "TableDescription", "type": "string" },
+                { "name": "SessionLink", "type": "string" }
+            ]
+        }
+    }
+}

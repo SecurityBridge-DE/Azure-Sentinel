@@ -1,0 +1,42 @@
+{
+    "name": "SBHyperLogSystemLog_CL",
+    "apiVersion": "2025-02-01",
+    "type": "Microsoft.OperationalInsights/workspaces/tables",
+    "location": "{{location}}",
+    "tags": {},
+    "properties": {
+        "schema": {
+            "name": "SBHyperLogSystemLog_CL",
+            "description": "SecurityBridge HyperLogging - System Log",
+            "columns": [
+                { "name": "TimeGenerated", "type": "datetime" },
+                { "name": "Mandt", "type": "string" },
+                { "name": "Guid", "type": "string" },
+                { "name": "SessionGuid", "type": "string" },
+                { "name": "Sapsys", "type": "string" },
+                { "name": "Timestamp", "type": "string" },
+                { "name": "FileNo", "type": "string" },
+                { "name": "FileOffset", "type": "string" },
+                { "name": "LogDate", "type": "string" },
+                { "name": "LogTime", "type": "string" },
+                { "name": "InstanceId", "type": "string" },
+                { "name": "TaskType", "type": "string" },
+                { "name": "TaskName", "type": "string" },
+                { "name": "TaskNumber", "type": "string" },
+                { "name": "Client", "type": "string" },
+                { "name": "User", "type": "string" },
+                { "name": "TransactionCode", "type": "string" },
+                { "name": "Program", "type": "string" },
+                { "name": "Terminal", "type": "string" },
+                { "name": "DevelopmentPackage", "type": "string" },
+                { "name": "PriorityIcon", "type": "string" },
+                { "name": "AreaCode", "type": "string" },
+                { "name": "SubId", "type": "string" },
+                { "name": "ClassId", "type": "string" },
+                { "name": "Rating", "type": "string" },
+                { "name": "MessageText", "type": "string" },
+                { "name": "SessionLink", "type": "string" }
+            ]
+        }
+    }
+}

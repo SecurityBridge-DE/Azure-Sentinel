@@ -1,5 +1,6 @@
 | **Version** | **Date Modified (DD-MM-YYYY)** | **Change History**                      |
 |-------------|--------------------------------|-----------------------------------------|
+| 3.2.2       | 11-11-2026                     | Added SecurityBridge_CL to data connector graph, sample queries and data types; connector GA; added 8 HyperLogging tables (SBHyperLog*_CL) with DCR streams |
 | 3.2.1       | 22-09-2025                     | adding SecurityBridge_CL table          |
 | 3.2.0       | 15-07-2025                     | adding push API data connector          |
 | 3.1.0       | 12-02-2025                     | Adjusted contact and support            |

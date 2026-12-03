@@ -17,18 +17,135 @@
                     "metricName": "Total events received",
                     "legend": "SAP_SID",
                     "baseQuery": "{{graphQueriesTableName}} | project TimeGenerated, SAP_SID= SystemUniqueId"
+                },
+                {
+                    "metricName": "Total SecurityBridge events received",
+                    "legend": "SecurityBridge_CL",
+                    "baseQuery": "SecurityBridge_CL"
+                },
+                {
+                    "metricName": "Total HyperLogging Security Audit Log records received",
+                    "legend": "SBHyperLogSecurityAudit_CL",
+                    "baseQuery": "SBHyperLogSecurityAudit_CL"
+                },
+                {
+                    "metricName": "Total HyperLogging System Log records received",
+                    "legend": "SBHyperLogSystemLog_CL",
+                    "baseQuery": "SBHyperLogSystemLog_CL"
+                },
+                {
+                    "metricName": "Total HyperLogging Table Log records received",
+                    "legend": "SBHyperLogTableLog_CL",
+                    "baseQuery": "SBHyperLogTableLog_CL"
+                },
+                {
+                    "metricName": "Total HyperLogging Change Documents records received",
+                    "legend": "SBHyperLogChangeDocs_CL",
+                    "baseQuery": "SBHyperLogChangeDocs_CL"
+                },
+                {
+                    "metricName": "Total HyperLogging Statistics records received",
+                    "legend": "SBHyperLogStatistics_CL",
+                    "baseQuery": "SBHyperLogStatistics_CL"
+                },
+                {
+                    "metricName": "Total HyperLogging HANA Audit Log records received",
+                    "legend": "SBHyperLogHanaAudit_CL",
+                    "baseQuery": "SBHyperLogHanaAudit_CL"
+                },
+                {
+                    "metricName": "Total HyperLogging Fiori Activity Log records received",
+                    "legend": "SBHyperLogFioriActivity_CL",
+                    "baseQuery": "SBHyperLogFioriActivity_CL"
+                },
+                {
+                    "metricName": "Total HyperLogging SecurityBridge Events records received",
+                    "legend": "SBHyperLogEvents_CL",
+                    "baseQuery": "SBHyperLogEvents_CL"
                 }
             ],
             "sampleQueries": [
                 {
                     "description": "Get Sample Events",
                     "query": "{{graphQueriesTableName}}\n | take 10"
+                },
+                {
+                    "description": "Get Sample SecurityBridge Events",
+                    "query": "SecurityBridge_CL\n | take 10"
+                },
+                {
+                    "description": "Get Sample HyperLogging Security Audit Log Records",
+                    "query": "SBHyperLogSecurityAudit_CL\n | take 10"
+                },
+                {
+                    "description": "Get Sample HyperLogging System Log Records",
+                    "query": "SBHyperLogSystemLog_CL\n | take 10"
+                },
+                {
+                    "description": "Get Sample HyperLogging Table Log Records",
+                    "query": "SBHyperLogTableLog_CL\n | take 10"
+                },
+                {
+                    "description": "Get Sample HyperLogging Change Documents Records",
+                    "query": "SBHyperLogChangeDocs_CL\n | take 10"
+                },
+                {
+                    "description": "Get Sample HyperLogging Statistics Records",
+                    "query": "SBHyperLogStatistics_CL\n | take 10"
+                },
+                {
+                    "description": "Get Sample HyperLogging HANA Audit Log Records",
+                    "query": "SBHyperLogHanaAudit_CL\n | take 10"
+                },
+                {
+                    "description": "Get Sample HyperLogging Fiori Activity Log Records",
+                    "query": "SBHyperLogFioriActivity_CL\n | take 10"
+                },
+                {
+                    "description": "Get Sample HyperLogging SecurityBridge Events Records",
+                    "query": "SBHyperLogEvents_CL\n | take 10"
                 }
             ],
             "dataTypes": [
                 {
                     "name": "{{graphQueriesTableName}}",
                     "lastDataReceivedQuery": "{{graphQueriesTableName}}\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                },
+                {
+                    "name": "SecurityBridge_CL",
+                    "lastDataReceivedQuery": "SecurityBridge_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                },
+                {
+                    "name": "SBHyperLogSecurityAudit_CL",
+                    "lastDataReceivedQuery": "SBHyperLogSecurityAudit_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                },
+                {
+                    "name": "SBHyperLogSystemLog_CL",
+                    "lastDataReceivedQuery": "SBHyperLogSystemLog_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                },
+                {
+                    "name": "SBHyperLogTableLog_CL",
+                    "lastDataReceivedQuery": "SBHyperLogTableLog_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                },
+                {
+                    "name": "SBHyperLogChangeDocs_CL",
+                    "lastDataReceivedQuery": "SBHyperLogChangeDocs_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                },
+                {
+                    "name": "SBHyperLogStatistics_CL",
+                    "lastDataReceivedQuery": "SBHyperLogStatistics_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                },
+                {
+                    "name": "SBHyperLogHanaAudit_CL",
+                    "lastDataReceivedQuery": "SBHyperLogHanaAudit_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                },
+                {
+                    "name": "SBHyperLogFioriActivity_CL",
+                    "lastDataReceivedQuery": "SBHyperLogFioriActivity_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                },
+                {
+                    "name": "SBHyperLogEvents_CL",
+                    "lastDataReceivedQuery": "SBHyperLogEvents_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
                 }
             ],
             "connectivityCriteria": [
@@ -159,7 +276,63 @@
                                                       "value": "Custom-SecurityBridge_CL"
                                                   },
                                                   "type": "CopyableLabel"
-                                              }
+                                              },
+                                        {
+                                            "parameters": {
+                                                "label": "HyperLogging Security Audit Log Stream ID",
+                                                "value": "Custom-SBHyperLogSecurityAudit_CL"
+                                            },
+                                            "type": "CopyableLabel"
+                                        },
+                                        {
+                                            "parameters": {
+                                                "label": "HyperLogging System Log Stream ID",
+                                                "value": "Custom-SBHyperLogSystemLog_CL"
+                                            },
+                                            "type": "CopyableLabel"
+                                        },
+                                        {
+                                            "parameters": {
+                                                "label": "HyperLogging Table Log Stream ID",
+                                                "value": "Custom-SBHyperLogTableLog_CL"
+                                            },
+                                            "type": "CopyableLabel"
+                                        },
+                                        {
+                                            "parameters": {
+                                                "label": "HyperLogging Change Documents Stream ID",
+                                                "value": "Custom-SBHyperLogChangeDocs_CL"
+                                            },
+                                            "type": "CopyableLabel"
+                                        },
+                                        {
+                                            "parameters": {
+                                                "label": "HyperLogging Statistics Stream ID",
+                                                "value": "Custom-SBHyperLogStatistics_CL"
+                                            },
+                                            "type": "CopyableLabel"
+                                        },
+                                        {
+                                            "parameters": {
+                                                "label": "HyperLogging HANA Audit Log Stream ID",
+                                                "value": "Custom-SBHyperLogHanaAudit_CL"
+                                            },
+                                            "type": "CopyableLabel"
+                                        },
+                                        {
+                                            "parameters": {
+                                                "label": "HyperLogging Fiori Activity Log Stream ID",
+                                                "value": "Custom-SBHyperLogFioriActivity_CL"
+                                            },
+                                            "type": "CopyableLabel"
+                                        },
+                                        {
+                                            "parameters": {
+                                                "label": "HyperLogging SecurityBridge Events Stream ID",
+                                                "value": "Custom-SBHyperLogEvents_CL"
+                                            },
+                                            "type": "CopyableLabel"
+                                        }
                                     ]
                                 }
                             ]

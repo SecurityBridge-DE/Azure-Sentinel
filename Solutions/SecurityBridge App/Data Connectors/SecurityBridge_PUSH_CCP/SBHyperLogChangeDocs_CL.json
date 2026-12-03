@@ -1,0 +1,48 @@
+{
+    "name": "SBHyperLogChangeDocs_CL",
+    "apiVersion": "2025-02-01",
+    "type": "Microsoft.OperationalInsights/workspaces/tables",
+    "location": "{{location}}",
+    "tags": {},
+    "properties": {
+        "schema": {
+            "name": "SBHyperLogChangeDocs_CL",
+            "description": "SecurityBridge HyperLogging - Change Documents",
+            "columns": [
+                { "name": "TimeGenerated", "type": "datetime" },
+                { "name": "Mandt", "type": "string" },
+                { "name": "SessionGuid", "type": "string" },
+                { "name": "Guid", "type": "string" },
+                { "name": "Sapsys", "type": "string" },
+                { "name": "Timestamp", "type": "string" },
+                { "name": "ObjectId", "type": "string" },
+                { "name": "ChangeDocumentNumber", "type": "string" },
+                { "name": "ChangedBy", "type": "string" },
+                { "name": "ChangeDate", "type": "string" },
+                { "name": "ChangeTime", "type": "string" },
+                { "name": "TransactionCode", "type": "string" },
+                { "name": "TableName", "type": "string" },
+                { "name": "TableKey", "type": "string" },
+                { "name": "KeyLength", "type": "string" },
+                { "name": "ChangeIndicator", "type": "string" },
+                { "name": "FieldName", "type": "string" },
+                { "name": "FieldLabel", "type": "string" },
+                { "name": "TextType", "type": "string" },
+                { "name": "Language", "type": "string" },
+                { "name": "IsTextChange", "type": "string" },
+                { "name": "ValueLength", "type": "string" },
+                { "name": "OldValue", "type": "string" },
+                { "name": "NewValue", "type": "string" },
+                { "name": "KeyGuid", "type": "string" },
+                { "name": "TableKeyExtended", "type": "string" },
+                { "name": "KeyLengthExtended", "type": "string" },
+                { "name": "KeyGuidString", "type": "string" },
+                { "name": "Version", "type": "string" },
+                { "name": "TableDescription", "type": "string" },
+                { "name": "SbSeverity", "type": "string" },
+                { "name": "SbRiskDescr", "type": "string" },
+                { "name": "SessionLink", "type": "string" }
+            ]
+        }
+    }
+}
