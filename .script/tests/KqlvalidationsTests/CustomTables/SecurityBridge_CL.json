@@ -1,0 +1,177 @@
+{
+  "Name": "SecurityBridge_CL",
+  "Properties": [
+    {
+      "Name": "TenantId",
+      "Type": "string"
+    },
+    {
+      "Name": "Type",
+      "Type": "string"
+    },
+    {
+      "Name": "TimeGenerated",
+      "Type": "datetime"
+    },
+    {
+      "Name": "BusinessEvent",
+      "Type": "string"
+    },
+    {
+      "Name": "action",
+      "Type": "string"
+    },
+    {
+      "Name": "attribute1",
+      "Type": "string"
+    },
+    {
+      "Name": "attribute2",
+      "Type": "string"
+    },
+    {
+      "Name": "attribute3",
+      "Type": "string"
+    },
+    {
+      "Name": "attribute4",
+      "Type": "string"
+    },
+    {
+      "Name": "attribute5",
+      "Type": "string"
+    },
+    {
+      "Name": "client",
+      "Type": "string"
+    },
+    {
+      "Name": "EventdateISO8601",
+      "Type": "datetime"
+    },
+    {
+      "Name": "Eventdatetimestamp",
+      "Type": "string"
+    },
+    {
+      "Name": "Eventtime",
+      "Type": "string"
+    },
+    {
+      "Name": "Eventdate",
+      "Type": "string"
+    },
+    {
+      "Name": "RecdateISO8601",
+      "Type": "datetime"
+    },
+    {
+      "Name": "message",
+      "Type": "string"
+    },
+    {
+      "Name": "Listener",
+      "Type": "string"
+    },
+    {
+      "Name": "Program",
+      "Type": "string"
+    },
+    {
+      "Name": "severity",
+      "Type": "string"
+    },
+    {
+      "Name": "DataSource",
+      "Type": "string"
+    },
+    {
+      "Name": "RawDatastructure",
+      "Type": "string"
+    },
+    {
+      "Name": "Agent",
+      "Type": "string"
+    },
+    {
+      "Name": "triggeringTA",
+      "Type": "string"
+    },
+    {
+      "Name": "triggeringTerminal",
+      "Type": "string"
+    },
+    {
+      "Name": "Terminal",
+      "Type": "string"
+    },
+    {
+      "Name": "User",
+      "Type": "string"
+    },
+    {
+      "Name": "UserGroup",
+      "Type": "string"
+    },
+    {
+      "Name": "UserType",
+      "Type": "string"
+    },
+    {
+      "Name": "User_Full",
+      "Type": "string"
+    },
+    {
+      "Name": "UPN",
+      "Type": "string"
+    },
+    {
+      "Name": "IP",
+      "Type": "string"
+    },
+    {
+      "Name": "FQDN",
+      "Type": "string"
+    },
+    {
+      "Name": "AppServerName",
+      "Type": "string"
+    },
+    {
+      "Name": "PGUID",
+      "Type": "string"
+    },
+    {
+      "Name": "ReferenceUser",
+      "Type": "string"
+    },
+    {
+      "Name": "StagingLevel",
+      "Type": "string"
+    },
+    {
+      "Name": "BContact_Mail",
+      "Type": "string"
+    },
+    {
+      "Name": "BContact_name",
+      "Type": "string"
+    },
+    {
+      "Name": "PContact_Mail",
+      "Type": "string"
+    },
+    {
+      "Name": "PContact_name",
+      "Type": "string"
+    },
+    {
+      "Name": "guid",
+      "Type": "string"
+    },
+    {
+      "Name": "_ResourceId",
+      "Type": "string"
+    }
+  ]
+}

@@ -1,36 +1,52 @@
 id: 8c5c766a-ce9b-4112-b6ed-1b8fe33733b7
-name: 'SecurityBridge: A critical event occured'
+name: 'SecurityBridge: A critical event occurred'
 description: |
-  'This rule alerts if there is any critical event occured in the SAP system'
+  'This rule alerts if a critical SecurityBridge event (severity 9 or higher) occurred in an SAP system.'
 severity: Medium
 requiredDataConnectors:
-  - connectorId: CustomLogsAma
-    datatypes:
-      - SecurityBridgeLogs_CL
+  - connectorId: SecurityBridge
+    dataTypes:
+      - SecurityBridge_CL
 queryFrequency: 5m
-queryPeriod: 5m
+queryPeriod: 1d
 triggerOperator: gt
 triggerThreshold: 0
 status: Available
 tactics:
-  - InitialAccess
+  - PrivilegeEscalation
+  - LateralMovement
 relevantTechniques:
-  - T1189
+  - T1078
+  - T1021
 query: |
-  SecurityBridgeLogs
-  | where Severity contains "Critical"
+  // Events can arrive late (retroactive SAP log processing), so filter on ingestion time
+  // instead of the event time stored in TimeGenerated.
+  SecurityBridge_CL
+  | where ingestion_time() > ago(5m)
+  | where toint(severity) >= 9
+  | extend UPN = iff(UPN in ("", "NO_MAIL"), "", UPN)
+  | project TimeGenerated, EventName = action, Message = message, Severity = toint(severity), SAPSID = Agent, Client = client,
+      Listener, Program, User, UserFullName = User_Full, UPN, Terminal, IP, FQDN, AppServerName, StagingLevel, EventGuid = guid
 entityMappings:
   - entityType: Account
     fieldMappings:
       - identifier: Name
-        columnName: maincontact
+        columnName: User
   - entityType: Host
     fieldMappings:
       - identifier: HostName
-        columnName: dhost
-  - entityType: Host
+        columnName: Terminal
+  - entityType: IP
     fieldMappings:
-      - identifier: HostName
-        columnName: dvchost
-version: 1.0.4
+      - identifier: Address
+        columnName: IP
+customDetails:
+  SAPSID: SAPSID
+  SAPClient: Client
+  Listener: Listener
+  EventGuid: EventGuid
+alertDetailsOverride:
+  alertDisplayNameFormat: 'SecurityBridge: {{EventName}} on {{SAPSID}}'
+  alertDescriptionFormat: '{{Message}}'
+version: 2.0.0
 kind: Scheduled

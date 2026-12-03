@@ -4,7 +4,7 @@
     {
       "type": 1,
       "content": {
-        "json": "## Gain insights into SecurityBridge logs.\n---\n\nSecurityBridge is the first and only holistic, natively integrated security platform, addressing all aspects needed to protect organizations running SAP from internal and external threats against their core business applications. The SecurityBridge platform is an SAP-certified add-on, used by organizations around the globe, and addresses the clients’ need for advanced cybersecurity, real-time monitoring, compliance, code security, and patching to protect against internal and external threats.This Microsoft Sentinel Solution allows you to integrate SecurityBridge Threat Detection events from all your on-premise and cloud based SAP instances into your security monitoring.Use this Microsoft Sentinel Solution to receive normalized and speaking security events, pre-built dashboards and out-of-the-box templates for your SAP security monitoring.\nThis data connector depends on a parser based on a Kusto Function to work as expected. [Follow these steps](https://aka.ms/sentinel-SecurityBridgeLogs-parser) to create the Kusto Functions alias, SecurityBridgeLogs"
+        "json": "## Gain insights into SecurityBridge logs.\n---\n\nSecurityBridge is the first and only holistic, natively integrated security platform, addressing all aspects needed to protect organizations running SAP from internal and external threats against their core business applications. The SecurityBridge platform is an SAP-certified add-on, used by organizations around the globe, and addresses the clients’ need for advanced cybersecurity, real-time monitoring, compliance, code security, and patching to protect against internal and external threats.This Microsoft Sentinel Solution allows you to integrate SecurityBridge Threat Detection events from all your on-premise and cloud based SAP instances into your security monitoring.Use this Microsoft Sentinel Solution to receive normalized and speaking security events, pre-built dashboards and out-of-the-box templates for your SAP security monitoring.\nThis workbook uses the SecurityBridge_CL table, which is populated by the SecurityBridge Solution for SAP data connector."
       },
       "name": "text - 2"
     },
@@ -96,9 +96,9 @@
             "name": "urlprefix",
             "label": "URL Prefix",
             "type": 1,
-            "description": "Add the url prefix of the system to view the links for events",
+            "description": "URL prefix of the SecurityBridge event details page in quotes, e.g. \"https://<host>:<port>/sap/bc/ui5_ui5/abex/sefwmd/#/events/details/\"",
             "isRequired": true,
-            "value": "\"http://abex3.abap-experts.com:8003/sap/bc/ui5_ui5/abex/sefwmd/#/events/details/\""
+            "value": "\"\""
           }
         ],
         "style": "above",
@@ -143,7 +143,7 @@
             "type": 3,
             "content": {
               "version": "KqlItem/1.0",
-              "query": "SecurityBridgeLogs\r\n| extend Severity = tostring(Severity)\r\n| summarize Count = count() by Severity\r\n| extend SeverityNumber = case(Severity == \"Low\", 3, Severity == \"Medium\", 7, Severity == \"High\", 9, Severity == \"Critical\", 10, 0)\r\n| sort by SeverityNumber",
+              "query": "let SecurityBridgeLogs = SecurityBridge_CL\r\n| extend SeverityValue = toint(severity)\r\n| extend Severity = case(isnull(SeverityValue), \"None\", SeverityValue < 3, \"Low\", SeverityValue < 7, \"Medium\", SeverityValue < 9, \"High\", \"Critical\")\r\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\r\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\r\nSecurityBridgeLogs\r\n| extend Severity = tostring(Severity)\r\n| summarize Count = count() by Severity\r\n| extend SeverityNumber = case(Severity == \"Low\", 3, Severity == \"Medium\", 7, Severity == \"High\", 9, Severity == \"Critical\", 10, 0)\r\n| sort by SeverityNumber",
               "size": 4,
               "title": "Events by Severity",
               "timeContextFromParameter": "TimeRange",
@@ -243,7 +243,7 @@
                   "multiSelect": true,
                   "quote": "'",
                   "delimiter": ",",
-                  "query": "SecurityBridgeLogs\r\n| extend Severity = tostring(Severity)\r\n| distinct Severity",
+                  "query": "let SecurityBridgeLogs = SecurityBridge_CL\r\n| extend SeverityValue = toint(severity)\r\n| extend Severity = case(isnull(SeverityValue), \"None\", SeverityValue < 3, \"Low\", SeverityValue < 7, \"Medium\", SeverityValue < 9, \"High\", \"Critical\")\r\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\r\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\r\nSecurityBridgeLogs\r\n| extend Severity = tostring(Severity)\r\n| distinct Severity",
                   "typeSettings": {
                     "additionalResourceOptions": [
                       "value::all"
@@ -267,7 +267,7 @@
                   "multiSelect": true,
                   "quote": "'",
                   "delimiter": ",",
-                  "query": "SecurityBridgeLogs\r\n| where Severity in ({Severity})\r\n| distinct duser",
+                  "query": "let SecurityBridgeLogs = SecurityBridge_CL\r\n| extend SeverityValue = toint(severity)\r\n| extend Severity = case(isnull(SeverityValue), \"None\", SeverityValue < 3, \"Low\", SeverityValue < 7, \"Medium\", SeverityValue < 9, \"High\", \"Critical\")\r\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\r\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\r\nSecurityBridgeLogs\r\n| where Severity in ({Severity})\r\n| distinct duser",
                   "typeSettings": {
                     "additionalResourceOptions": [
                       "value::all"
@@ -292,7 +292,7 @@
                   "multiSelect": true,
                   "quote": "'",
                   "delimiter": ",",
-                  "query": "SecurityBridgeLogs\r\n| where Severity in ({Severity})\r\n| distinct SAPsid",
+                  "query": "let SecurityBridgeLogs = SecurityBridge_CL\r\n| extend SeverityValue = toint(severity)\r\n| extend Severity = case(isnull(SeverityValue), \"None\", SeverityValue < 3, \"Low\", SeverityValue < 7, \"Medium\", SeverityValue < 9, \"High\", \"Critical\")\r\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\r\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\r\nSecurityBridgeLogs\r\n| where Severity in ({Severity})\r\n| distinct SAPsid",
                   "typeSettings": {
                     "additionalResourceOptions": [
                       "value::all"
@@ -316,7 +316,7 @@
                   "multiSelect": true,
                   "quote": "'",
                   "delimiter": ",",
-                  "query": "SecurityBridgeLogs\r\n| where Severity in ({Severity})\r\n| distinct shost",
+                  "query": "let SecurityBridgeLogs = SecurityBridge_CL\r\n| extend SeverityValue = toint(severity)\r\n| extend Severity = case(isnull(SeverityValue), \"None\", SeverityValue < 3, \"Low\", SeverityValue < 7, \"Medium\", SeverityValue < 9, \"High\", \"Critical\")\r\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\r\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\r\nSecurityBridgeLogs\r\n| where Severity in ({Severity})\r\n| distinct shost",
                   "typeSettings": {
                     "additionalResourceOptions": [
                       "value::all"
@@ -340,7 +340,7 @@
                   "multiSelect": true,
                   "quote": "'",
                   "delimiter": ",",
-                  "query": "SecurityBridgeLogs\r\n| where Severity in ({Severity})\r\n| distinct DeviceEventClassID",
+                  "query": "let SecurityBridgeLogs = SecurityBridge_CL\r\n| extend SeverityValue = toint(severity)\r\n| extend Severity = case(isnull(SeverityValue), \"None\", SeverityValue < 3, \"Low\", SeverityValue < 7, \"Medium\", SeverityValue < 9, \"High\", \"Critical\")\r\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\r\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\r\nSecurityBridgeLogs\r\n| where Severity in ({Severity})\r\n| distinct DeviceEventClassID",
                   "typeSettings": {
                     "additionalResourceOptions": [
                       "value::all"
@@ -364,7 +364,7 @@
                   "multiSelect": true,
                   "quote": "'",
                   "delimiter": ",",
-                  "query": "SecurityBridgeLogs\r\n| where Severity in ({Severity})\r\n| distinct Name",
+                  "query": "let SecurityBridgeLogs = SecurityBridge_CL\r\n| extend SeverityValue = toint(severity)\r\n| extend Severity = case(isnull(SeverityValue), \"None\", SeverityValue < 3, \"Low\", SeverityValue < 7, \"Medium\", SeverityValue < 9, \"High\", \"Critical\")\r\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\r\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\r\nSecurityBridgeLogs\r\n| where Severity in ({Severity})\r\n| distinct Name",
                   "typeSettings": {
                     "additionalResourceOptions": [
                       "value::all"
@@ -390,7 +390,7 @@
             "type": 3,
             "content": {
               "version": "KqlItem/1.0",
-              "query": "SecurityBridgeLogs\r\n| where Severity in ({Severity})\r\n| where duser in ({User}) or \"*\" in ({User})\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| where shost in ({Terminal}) or \"*\" in ({Terminal})\r\n| where DeviceEventClassID in ({Listener}) or \"*\" in ({Listener})\r\n| where Name in ({Action}) or \"*\" in ({Action})\r\n| project TimeGenerated, Severity, DeviceEventClassID, Name, msg, [\"Link to Event\"]= strcat(({urlprefix}), externalid), shost, duser, SAPsid, SAPclient\r\n| sort by TimeGenerated",
+              "query": "let SecurityBridgeLogs = SecurityBridge_CL\r\n| extend SeverityValue = toint(severity)\r\n| extend Severity = case(isnull(SeverityValue), \"None\", SeverityValue < 3, \"Low\", SeverityValue < 7, \"Medium\", SeverityValue < 9, \"High\", \"Critical\")\r\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\r\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\r\nSecurityBridgeLogs\r\n| where Severity in ({Severity})\r\n| where duser in ({User}) or \"*\" in ({User})\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| where shost in ({Terminal}) or \"*\" in ({Terminal})\r\n| where DeviceEventClassID in ({Listener}) or \"*\" in ({Listener})\r\n| where Name in ({Action}) or \"*\" in ({Action})\r\n| project TimeGenerated, Severity, DeviceEventClassID, Name, msg, [\"Link to Event\"]= strcat(({urlprefix}), externalid), shost, duser, SAPsid, SAPclient\r\n| sort by TimeGenerated",
               "size": 0,
               "title": "Event by Selected Filters",
               "timeContextFromParameter": "TimeRange",
@@ -466,7 +466,7 @@
                   "multiSelect": true,
                   "quote": "'",
                   "delimiter": ",",
-                  "query": "SecurityBridgeLogs\r\n| distinct SAPsid",
+                  "query": "let SecurityBridgeLogs = SecurityBridge_CL\r\n| extend SeverityValue = toint(severity)\r\n| extend Severity = case(isnull(SeverityValue), \"None\", SeverityValue < 3, \"Low\", SeverityValue < 7, \"Medium\", SeverityValue < 9, \"High\", \"Critical\")\r\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\r\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\r\nSecurityBridgeLogs\r\n| distinct SAPsid",
                   "typeSettings": {
                     "additionalResourceOptions": [
                       "value::all"
@@ -505,7 +505,7 @@
             "type": 3,
             "content": {
               "version": "KqlItem/1.0",
-              "query": "SecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| summarize count() by Name",
+              "query": "let SecurityBridgeLogs = SecurityBridge_CL\r\n| extend SeverityValue = toint(severity)\r\n| extend Severity = case(isnull(SeverityValue), \"None\", SeverityValue < 3, \"Low\", SeverityValue < 7, \"Medium\", SeverityValue < 9, \"High\", \"Critical\")\r\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\r\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\r\nSecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| summarize count() by Name",
               "size": 0,
               "title": "Events by Event Name",
               "timeContextFromParameter": "TimeRange",
@@ -543,7 +543,7 @@
                   "type": 3,
                   "content": {
                     "version": "KqlItem/1.0",
-                    "query": "SecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| summarize [\"Number of Events\"] = count() by bin(todatetime(rt), 1d)",
+                    "query": "let SecurityBridgeLogs = SecurityBridge_CL\r\n| extend SeverityValue = toint(severity)\r\n| extend Severity = case(isnull(SeverityValue), \"None\", SeverityValue < 3, \"Low\", SeverityValue < 7, \"Medium\", SeverityValue < 9, \"High\", \"Critical\")\r\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\r\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\r\nSecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| summarize [\"Number of Events\"] = count() by bin(todatetime(rt), 1d)",
                     "size": 1,
                     "title": "Events Ingestion by Time",
                     "timeContextFromParameter": "TimeRange",
@@ -586,7 +586,7 @@
                   "type": 3,
                   "content": {
                     "version": "KqlItem/1.0",
-                    "query": "SecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| summarize count() by bin(todatetime(rt), 1h), Severity",
+                    "query": "let SecurityBridgeLogs = SecurityBridge_CL\r\n| extend SeverityValue = toint(severity)\r\n| extend Severity = case(isnull(SeverityValue), \"None\", SeverityValue < 3, \"Low\", SeverityValue < 7, \"Medium\", SeverityValue < 9, \"High\", \"Critical\")\r\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\r\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\r\nSecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| summarize count() by bin(todatetime(rt), 1h), Severity",
                     "size": 1,
                     "title": "Events by Time with respect to Severity",
                     "timeContextFromParameter": "TimeRange",
@@ -648,7 +648,7 @@
                   "type": 3,
                   "content": {
                     "version": "KqlItem/1.0",
-                    "query": "SecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| summarize count() by SAPsid",
+                    "query": "let SecurityBridgeLogs = SecurityBridge_CL\r\n| extend SeverityValue = toint(severity)\r\n| extend Severity = case(isnull(SeverityValue), \"None\", SeverityValue < 3, \"Low\", SeverityValue < 7, \"Medium\", SeverityValue < 9, \"High\", \"Critical\")\r\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\r\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\r\nSecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| summarize count() by SAPsid",
                     "size": 1,
                     "title": "Events Ingestion by Time",
                     "timeContextFromParameter": "TimeRange",
@@ -671,7 +671,7 @@
             "type": 3,
             "content": {
               "version": "KqlItem/1.0",
-              "query": "SecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| summarize count() by Severity",
+              "query": "let SecurityBridgeLogs = SecurityBridge_CL\r\n| extend SeverityValue = toint(severity)\r\n| extend Severity = case(isnull(SeverityValue), \"None\", SeverityValue < 3, \"Low\", SeverityValue < 7, \"Medium\", SeverityValue < 9, \"High\", \"Critical\")\r\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\r\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\r\nSecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| summarize count() by Severity",
               "size": 0,
               "title": "Events by Severity",
               "timeContextFromParameter": "TimeRange",
@@ -690,7 +690,7 @@
             "type": 3,
             "content": {
               "version": "KqlItem/1.0",
-              "query": "SecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| summarize count() by duser\r\n| sort by count_\r\n| take 5",
+              "query": "let SecurityBridgeLogs = SecurityBridge_CL\r\n| extend SeverityValue = toint(severity)\r\n| extend Severity = case(isnull(SeverityValue), \"None\", SeverityValue < 3, \"Low\", SeverityValue < 7, \"Medium\", SeverityValue < 9, \"High\", \"Critical\")\r\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\r\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\r\nSecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| summarize count() by duser\r\n| sort by count_\r\n| take 5",
               "size": 0,
               "title": "Top 5 Users",
               "timeContextFromParameter": "TimeRange",
@@ -709,7 +709,7 @@
             "type": 3,
             "content": {
               "version": "KqlItem/1.0",
-              "query": "SecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| summarize count() by dhost\r\n| sort by count_\r\n| take 5",
+              "query": "let SecurityBridgeLogs = SecurityBridge_CL\r\n| extend SeverityValue = toint(severity)\r\n| extend Severity = case(isnull(SeverityValue), \"None\", SeverityValue < 3, \"Low\", SeverityValue < 7, \"Medium\", SeverityValue < 9, \"High\", \"Critical\")\r\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\r\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\r\nSecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| summarize count() by dhost\r\n| sort by count_\r\n| take 5",
               "size": 0,
               "title": "Top 5 Workstations",
               "timeContextFromParameter": "TimeRange",
@@ -728,7 +728,7 @@
             "type": 3,
             "content": {
               "version": "KqlItem/1.0",
-              "query": "SecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| summarize count() by duser\r\n| join (\r\nSecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| extend user = duser\r\n| make-series TrendList = count() on todatetime(rt) in range({TimeRange:start}, {TimeRange:end}, {TimeRange:grain}) by duser ) on duser\r\n| project duser, [\"Total events\"] = count_, TrendLine = TrendList\r\n| top 10 by [\"Total events\"] desc",
+              "query": "let SecurityBridgeLogs = SecurityBridge_CL\r\n| extend SeverityValue = toint(severity)\r\n| extend Severity = case(isnull(SeverityValue), \"None\", SeverityValue < 3, \"Low\", SeverityValue < 7, \"Medium\", SeverityValue < 9, \"High\", \"Critical\")\r\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\r\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\r\nSecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| summarize count() by duser\r\n| join (\r\nSecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| extend user = duser\r\n| make-series TrendList = count() on todatetime(rt) in range({TimeRange:start}, {TimeRange:end}, {TimeRange:grain}) by duser ) on duser\r\n| project duser, [\"Total events\"] = count_, TrendLine = TrendList\r\n| top 10 by [\"Total events\"] desc",
               "size": 0,
               "title": "Event Stats by Users",
               "timeContextFromParameter": "TimeRange",
@@ -758,7 +758,7 @@
             "type": 3,
             "content": {
               "version": "KqlItem/1.0",
-              "query": "SecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| summarize count() by dhost\r\n| join (\r\nSecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| extend user = dhost\r\n| make-series TrendList = count() on todatetime(rt) in range({TimeRange:start}, {TimeRange:end}, {TimeRange:grain}) by dhost ) on dhost\r\n| project dhost, [\"Total events\"] = count_, TrendLine = TrendList\r\n| top 10 by [\"Total events\"] desc",
+              "query": "let SecurityBridgeLogs = SecurityBridge_CL\r\n| extend SeverityValue = toint(severity)\r\n| extend Severity = case(isnull(SeverityValue), \"None\", SeverityValue < 3, \"Low\", SeverityValue < 7, \"Medium\", SeverityValue < 9, \"High\", \"Critical\")\r\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\r\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\r\nSecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| summarize count() by dhost\r\n| join (\r\nSecurityBridgeLogs\r\n| where SAPsid in ({SAPSID}) or \"*\" in ({SAPSID})\r\n| extend user = dhost\r\n| make-series TrendList = count() on todatetime(rt) in range({TimeRange:start}, {TimeRange:end}, {TimeRange:grain}) by dhost ) on dhost\r\n| project dhost, [\"Total events\"] = count_, TrendLine = TrendList\r\n| top 10 by [\"Total events\"] desc",
               "size": 0,
               "title": "Event Stats by Host",
               "timeContextFromParameter": "TimeRange",

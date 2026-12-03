@@ -4821,17 +4821,17 @@
   {
     "workbookKey": "SecurityBridgeWorkbook",
     "logoFileName": "SecurityBridgeLogo-Vector-TM_75x75.svg",
-    "description": "Sets the time name for analysis",
+    "description": "Monitor and analyze SecurityBridge Threat Detection events from your SAP systems by severity, system, user and listener.",
     "dataTypesDependencies": [
-      "SecurityBridgeLogs"
+      "SecurityBridge_CL"
     ],
     "dataConnectorsDependencies": [
-      "CustomLogsAma"
+      "SecurityBridge"
     ],
     "previewImagesFileNames": [
       ""
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "title": "SecurityBridge App",
     "templateRelativePath": "SecurityBridgeThreatDetectionforSAP.json",
     "subtitle": "",

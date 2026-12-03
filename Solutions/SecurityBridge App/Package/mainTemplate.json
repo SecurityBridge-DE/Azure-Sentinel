@@ -58,7 +58,7 @@
     "_solutionVersion": "3.2.2",
     "solutionId": "securitybridge1647511278080.securitybridge-sentinel-app-1",
     "_solutionId": "[variables('solutionId')]",
-    "workbookVersion1": "1.0.0",
+    "workbookVersion1": "1.1.0",
     "workbookContentId1": "SecurityBridgeWorkbook",
     "workbookId1": "[resourceId('Microsoft.Insights/workbooks', variables('workbookContentId1'))]",
     "workbookTemplateSpecName1": "[concat(parameters('workspace'),'/Microsoft.SecurityInsights/',concat(parameters('workspace'),'-wb-',uniquestring(variables('_workbookContentId1'))))]",
@@ -66,11 +66,11 @@
     "workspaceResourceId": "[resourceId('microsoft.OperationalInsights/Workspaces', parameters('workspace'))]",
     "_workbookcontentProductId1": "[concat(take(variables('_solutionId'),50),'-','wb','-', uniqueString(concat(variables('_solutionId'),'-','Workbook','-',variables('_workbookContentId1'),'-', variables('workbookVersion1'))))]",
     "analyticRuleObject1": {
-      "analyticRuleVersion1": "1.0.4",
+      "analyticRuleVersion1": "2.0.0",
       "_analyticRulecontentId1": "8c5c766a-ce9b-4112-b6ed-1b8fe33733b7",
       "analyticRuleId1": "[resourceId('Microsoft.SecurityInsights/AlertRuleTemplates', '8c5c766a-ce9b-4112-b6ed-1b8fe33733b7')]",
       "analyticRuleTemplateSpecName1": "[concat(parameters('workspace'),'/Microsoft.SecurityInsights/',concat(parameters('workspace'),'-ar-',uniquestring('8c5c766a-ce9b-4112-b6ed-1b8fe33733b7')))]",
-      "_analyticRulecontentProductId1": "[concat(take(variables('_solutionId'),50),'-','ar','-', uniqueString(concat(variables('_solutionId'),'-','AnalyticsRule','-','8c5c766a-ce9b-4112-b6ed-1b8fe33733b7','-', '1.0.4')))]"
+      "_analyticRulecontentProductId1": "[concat(take(variables('_solutionId'),50),'-','ar','-', uniqueString(concat(variables('_solutionId'),'-','AnalyticsRule','-','8c5c766a-ce9b-4112-b6ed-1b8fe33733b7','-', '2.0.0')))]"
     },
     "dataConnectorCCPVersion": "3.2.2",
     "_dataConnectorContentIdConnectorDefinition1": "SecurityBridge",
@@ -105,11 +105,11 @@
               "kind": "shared",
               "apiVersion": "2021-08-01",
               "metadata": {
-                "description": "Sets the time name for analysis"
+                "description": "Monitor and analyze SecurityBridge Threat Detection events from your SAP systems by severity, system, user and listener."
               },
               "properties": {
                 "displayName": "[parameters('workbook1-name')]",
-                "serializedData": "{\"version\":\"Notebook/1.0\",\"items\":[{\"type\":1,\"content\":{\"json\":\"## Gain insights into SecurityBridge logs.\\n---\\n\\nSecurityBridge is the first and only holistic, natively integrated security platform, addressing all aspects needed to protect organizations running SAP from internal and external threats against their core business applications. The SecurityBridge platform is an SAP-certified add-on, used by organizations around the globe, and addresses the clients’ need for advanced cybersecurity, real-time monitoring, compliance, code security, and patching to protect against internal and external threats.This Microsoft Sentinel Solution allows you to integrate SecurityBridge Threat Detection events from all your on-premise and cloud based SAP instances into your security monitoring.Use this Microsoft Sentinel Solution to receive normalized and speaking security events, pre-built dashboards and out-of-the-box templates for your SAP security monitoring.\\nThis data connector depends on a parser based on a Kusto Function to work as expected. [Follow these steps](https://aka.ms/sentinel-SecurityBridgeLogs-parser) to create the Kusto Functions alias, SecurityBridgeLogs\"},\"name\":\"text - 2\"},{\"type\":9,\"content\":{\"version\":\"KqlParameterItem/1.0\",\"parameters\":[{\"id\":\"961f51be-788f-4f9a-b2a0-0a596216d59f\",\"version\":\"KqlParameterItem/1.0\",\"name\":\"TimeRange\",\"type\":4,\"isRequired\":true,\"value\":{\"durationMs\":5184000000},\"typeSettings\":{\"selectableValues\":[{\"durationMs\":300000},{\"durationMs\":900000},{\"durationMs\":1800000},{\"durationMs\":3600000},{\"durationMs\":14400000},{\"durationMs\":43200000},{\"durationMs\":86400000},{\"durationMs\":172800000},{\"durationMs\":259200000},{\"durationMs\":604800000},{\"durationMs\":1209600000},{\"durationMs\":2419200000},{\"durationMs\":2592000000},{\"durationMs\":5184000000},{\"durationMs\":7776000000}],\"allowCustom\":true},\"timeContext\":{\"durationMs\":86400000}},{\"id\":\"e49c1a95-361b-4a51-8207-1dda7041d855\",\"version\":\"KqlParameterItem/1.0\",\"name\":\"Help\",\"label\":\"Show Help\",\"type\":10,\"isRequired\":true,\"typeSettings\":{\"showDefault\":false},\"jsonData\":\"[{ \\\"value\\\": \\\"Yes\\\", \\\"label\\\": \\\"Yes\\\"},\\r\\n {\\\"value\\\": \\\"No\\\", \\\"label\\\": \\\"No\\\", \\\"selected\\\":true }]\",\"value\":\"Yes\"},{\"id\":\"51cb8cb1-3d50-47f4-9485-2519a992c735\",\"version\":\"KqlParameterItem/1.0\",\"name\":\"urlprefix\",\"label\":\"URL Prefix\",\"type\":1,\"description\":\"Add the url prefix of the system to view the links for events\",\"isRequired\":true,\"value\":\"\\\"http://abex3.abap-experts.com:8003/sap/bc/ui5_ui5/abex/sefwmd/#/events/details/\\\"\"}],\"style\":\"above\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\"},\"name\":\"parameters - 2\"},{\"type\":11,\"content\":{\"version\":\"LinkItem/1.0\",\"style\":\"tabs\",\"links\":[{\"id\":\"38cf22e5-8dc6-477e-8e6c-c8107de22596\",\"cellValue\":\"Tab\",\"linkTarget\":\"parameter\",\"linkLabel\":\"Events Monitor\",\"subTarget\":\"monitor\",\"style\":\"link\"},{\"id\":\"2e2baa8d-3b34-4818-a3c7-df5c179f6385\",\"cellValue\":\"Tab\",\"linkTarget\":\"parameter\",\"linkLabel\":\"Events Analyze\",\"subTarget\":\"analyze\",\"style\":\"link\"}]},\"name\":\"links - 22\"},{\"type\":12,\"content\":{\"version\":\"NotebookGroup/1.0\",\"groupType\":\"editable\",\"items\":[{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"SecurityBridgeLogs\\r\\n| extend Severity = tostring(Severity)\\r\\n| summarize Count = count() by Severity\\r\\n| extend SeverityNumber = case(Severity == \\\"Low\\\", 3, Severity == \\\"Medium\\\", 7, Severity == \\\"High\\\", 9, Severity == \\\"Critical\\\", 10, 0)\\r\\n| sort by SeverityNumber\",\"size\":4,\"title\":\"Events by Severity\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"visualization\":\"tiles\",\"tileSettings\":{\"titleContent\":{\"columnMatch\":\"Severity\",\"formatter\":18,\"formatOptions\":{\"thresholdsOptions\":\"icons\",\"thresholdsGrid\":[{\"operator\":\"==\",\"thresholdValue\":\"Low\",\"representation\":\"Sev3\",\"text\":\"{0}{1}\"},{\"operator\":\"==\",\"thresholdValue\":\"Medium\",\"representation\":\"Sev2\",\"text\":\"{0}{1}\"},{\"operator\":\"==\",\"thresholdValue\":\"High\",\"representation\":\"Sev1\",\"text\":\"{0}{1}\"},{\"operator\":\"==\",\"thresholdValue\":\"Critical\",\"representation\":\"Sev0\",\"text\":\"{0}{1}\"},{\"operator\":\"Default\",\"representation\":\"Sev4\",\"text\":\"{0}{1}\"}]}},\"leftContent\":{\"columnMatch\":\"Count\",\"formatter\":1},\"showBorder\":false},\"graphSettings\":{\"type\":0,\"topContent\":{\"columnMatch\":\"Severity\",\"formatter\":1},\"centerContent\":{\"columnMatch\":\"count_\",\"formatter\":1,\"numberFormat\":{\"unit\":17,\"options\":{\"maximumSignificantDigits\":3,\"maximumFractionDigits\":2}}}}},\"name\":\"query - 3\"},{\"type\":1,\"content\":{\"json\":\"Select the filters below to display relevant events\",\"style\":\"info\"},\"conditionalVisibility\":{\"parameterName\":\"Help\",\"comparison\":\"isEqualTo\",\"value\":\"Yes\"},\"name\":\"text - 3\"},{\"type\":9,\"content\":{\"version\":\"KqlParameterItem/1.0\",\"parameters\":[{\"id\":\"63aff516-725f-4c6c-bb0a-b2bb484176d1\",\"version\":\"KqlParameterItem/1.0\",\"name\":\"Severity\",\"type\":2,\"multiSelect\":true,\"quote\":\"'\",\"delimiter\":\",\",\"query\":\"SecurityBridgeLogs\\r\\n| extend Severity = tostring(Severity)\\r\\n| distinct Severity\",\"typeSettings\":{\"additionalResourceOptions\":[\"value::all\"],\"showDefault\":false},\"timeContext\":{\"durationMs\":7776000000},\"timeContextFromParameter\":\"TimeRange\",\"defaultValue\":\"value::all\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\"},{\"id\":\"afb7a9f8-5e29-411e-8d9e-99f4bc855b0b\",\"version\":\"KqlParameterItem/1.0\",\"name\":\"User\",\"type\":2,\"isRequired\":true,\"multiSelect\":true,\"quote\":\"'\",\"delimiter\":\",\",\"query\":\"SecurityBridgeLogs\\r\\n| where Severity in ({Severity})\\r\\n| distinct duser\",\"typeSettings\":{\"additionalResourceOptions\":[\"value::all\"],\"showDefault\":false},\"timeContext\":{\"durationMs\":7776000000},\"timeContextFromParameter\":\"TimeRange\",\"defaultValue\":\"value::all\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\"},{\"id\":\"57735ba8-7c80-477c-899c-b0507bacb946\",\"version\":\"KqlParameterItem/1.0\",\"name\":\"SAPSID\",\"label\":\"SAP SID\",\"type\":2,\"isRequired\":true,\"multiSelect\":true,\"quote\":\"'\",\"delimiter\":\",\",\"query\":\"SecurityBridgeLogs\\r\\n| where Severity in ({Severity})\\r\\n| distinct SAPsid\",\"typeSettings\":{\"additionalResourceOptions\":[\"value::all\"],\"showDefault\":false},\"timeContext\":{\"durationMs\":0},\"timeContextFromParameter\":\"TimeRange\",\"defaultValue\":\"value::all\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\"},{\"id\":\"b6d548e0-6685-4bac-9419-25d74a4972d7\",\"version\":\"KqlParameterItem/1.0\",\"name\":\"Terminal\",\"type\":2,\"isRequired\":true,\"multiSelect\":true,\"quote\":\"'\",\"delimiter\":\",\",\"query\":\"SecurityBridgeLogs\\r\\n| where Severity in ({Severity})\\r\\n| distinct shost\",\"typeSettings\":{\"additionalResourceOptions\":[\"value::all\"],\"showDefault\":false},\"timeContext\":{\"durationMs\":0},\"timeContextFromParameter\":\"TimeRange\",\"defaultValue\":\"value::all\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\"},{\"id\":\"60ff9487-e9a9-4c08-9207-8d7c8b186f91\",\"version\":\"KqlParameterItem/1.0\",\"name\":\"Listener\",\"type\":2,\"isRequired\":true,\"multiSelect\":true,\"quote\":\"'\",\"delimiter\":\",\",\"query\":\"SecurityBridgeLogs\\r\\n| where Severity in ({Severity})\\r\\n| distinct DeviceEventClassID\",\"typeSettings\":{\"additionalResourceOptions\":[\"value::all\"],\"showDefault\":false},\"timeContext\":{\"durationMs\":0},\"timeContextFromParameter\":\"TimeRange\",\"defaultValue\":\"value::all\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\"},{\"id\":\"1521e9a7-53ea-4737-8e8e-819599655b13\",\"version\":\"KqlParameterItem/1.0\",\"name\":\"Action\",\"type\":2,\"isRequired\":true,\"multiSelect\":true,\"quote\":\"'\",\"delimiter\":\",\",\"query\":\"SecurityBridgeLogs\\r\\n| where Severity in ({Severity})\\r\\n| distinct Name\",\"typeSettings\":{\"additionalResourceOptions\":[\"value::all\"],\"showDefault\":false},\"timeContext\":{\"durationMs\":0},\"timeContextFromParameter\":\"TimeRange\",\"defaultValue\":\"value::all\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\"}],\"style\":\"pills\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\"},\"name\":\"parameters - 2\"},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"SecurityBridgeLogs\\r\\n| where Severity in ({Severity})\\r\\n| where duser in ({User}) or \\\"*\\\" in ({User})\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| where shost in ({Terminal}) or \\\"*\\\" in ({Terminal})\\r\\n| where DeviceEventClassID in ({Listener}) or \\\"*\\\" in ({Listener})\\r\\n| where Name in ({Action}) or \\\"*\\\" in ({Action})\\r\\n| project TimeGenerated, Severity, DeviceEventClassID, Name, msg, [\\\"Link to Event\\\"]= strcat(({urlprefix}), externalid), shost, duser, SAPsid, SAPclient\\r\\n| sort by TimeGenerated\",\"size\":0,\"title\":\"Event by Selected Filters\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"gridSettings\":{\"formatters\":[{\"columnMatch\":\"Link to Event\",\"formatter\":7,\"formatOptions\":{\"linkTarget\":\"Url\",\"linkLabel\":\"Link to the Event\"}}],\"sortBy\":[{\"itemKey\":\"shost\",\"sortOrder\":2}]},\"sortBy\":[{\"itemKey\":\"shost\",\"sortOrder\":2}]},\"name\":\"query - 1\"}]},\"conditionalVisibility\":{\"parameterName\":\"Tab\",\"comparison\":\"isEqualTo\",\"value\":\"analyze\"},\"name\":\"group - 23\"},{\"type\":12,\"content\":{\"version\":\"NotebookGroup/1.0\",\"groupType\":\"editable\",\"items\":[{\"type\":1,\"content\":{\"json\":\"This tab helps in analyzing events.\",\"style\":\"info\"},\"conditionalVisibility\":{\"parameterName\":\"Help\",\"comparison\":\"isEqualTo\",\"value\":\"Yes\"},\"name\":\"text - 10\"},{\"type\":9,\"content\":{\"version\":\"KqlParameterItem/1.0\",\"parameters\":[{\"id\":\"a0a31cee-67ce-43c1-b0e5-a4f744edf81e\",\"version\":\"KqlParameterItem/1.0\",\"name\":\"SAPSID\",\"label\":\"SAP SID\",\"type\":2,\"isRequired\":true,\"multiSelect\":true,\"quote\":\"'\",\"delimiter\":\",\",\"query\":\"SecurityBridgeLogs\\r\\n| distinct SAPsid\",\"typeSettings\":{\"additionalResourceOptions\":[\"value::all\"],\"showDefault\":false},\"timeContext\":{\"durationMs\":0},\"timeContextFromParameter\":\"TimeRange\",\"defaultValue\":\"value::all\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\"}],\"style\":\"pills\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\"},\"name\":\"parameters - 0\"},{\"type\":1,\"content\":{\"json\":\"This bar chart shows the events by event name.\",\"style\":\"info\"},\"conditionalVisibility\":{\"parameterName\":\"Help\",\"comparison\":\"isEqualTo\",\"value\":\"Yes\"},\"name\":\"text - 11\"},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"SecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| summarize count() by Name\",\"size\":0,\"title\":\"Events by Event Name\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"visualization\":\"barchart\",\"chartSettings\":{\"showMetrics\":false,\"showLegend\":true}},\"name\":\"query - 1\"},{\"type\":12,\"content\":{\"version\":\"NotebookGroup/1.0\",\"groupType\":\"editable\",\"items\":[{\"type\":1,\"content\":{\"json\":\"This barchart shows the events ingestion with respect to time\",\"style\":\"info\"},\"customWidth\":\"100\",\"conditionalVisibility\":{\"parameterName\":\"Help\",\"comparison\":\"isEqualTo\",\"value\":\"Yes\"},\"name\":\"text - 12\"},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"SecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| summarize [\\\"Number of Events\\\"] = count() by bin(todatetime(rt), 1d)\",\"size\":1,\"title\":\"Events Ingestion by Time\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"visualization\":\"barchart\",\"chartSettings\":{\"showLegend\":true}},\"customWidth\":\"100\",\"name\":\"query - 1 - Copy - Copy\"}]},\"customWidth\":\"50\",\"name\":\"group - 13\"},{\"type\":12,\"content\":{\"version\":\"NotebookGroup/1.0\",\"groupType\":\"editable\",\"items\":[{\"type\":1,\"content\":{\"json\":\"This barchart shows the events ingestion with respect to severity and time\",\"style\":\"info\"},\"customWidth\":\"100\",\"conditionalVisibility\":{\"parameterName\":\"Help\",\"comparison\":\"isEqualTo\",\"value\":\"Yes\"},\"name\":\"text - 12\"},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"SecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| summarize count() by bin(todatetime(rt), 1h), Severity\",\"size\":1,\"title\":\"Events by Time with respect to Severity\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"visualization\":\"barchart\",\"chartSettings\":{\"showMetrics\":false,\"showLegend\":true,\"seriesLabelSettings\":[{\"seriesName\":\"Medium\",\"color\":\"yellow\"},{\"seriesName\":\"High\",\"color\":\"redBright\"},{\"seriesName\":\"Critical\",\"color\":\"red\"},{\"seriesName\":\"Low\",\"color\":\"blueDark\"}]}},\"customWidth\":\"100\",\"name\":\"query - 1 - Copy\"}]},\"customWidth\":\"50\",\"name\":\"group - 13 - Copy\"},{\"type\":12,\"content\":{\"version\":\"NotebookGroup/1.0\",\"groupType\":\"editable\",\"items\":[{\"type\":1,\"content\":{\"json\":\"This barchart shows the events ingestion with respect to SAPsid\",\"style\":\"info\"},\"customWidth\":\"100\",\"conditionalVisibility\":{\"parameterName\":\"Help\",\"comparison\":\"isEqualTo\",\"value\":\"Yes\"},\"name\":\"text - 12\"},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"SecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| summarize count() by SAPsid\",\"size\":1,\"title\":\"Events Ingestion by Time\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"visualization\":\"barchart\",\"chartSettings\":{\"showLegend\":true}},\"customWidth\":\"100\",\"name\":\"query - 1 - Copy - Copy\"}]},\"customWidth\":\"50\",\"name\":\"group - 13 - Copy\"},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"SecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| summarize count() by Severity\",\"size\":0,\"title\":\"Events by Severity\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"visualization\":\"piechart\",\"chartSettings\":{\"showMetrics\":false,\"showLegend\":true}},\"customWidth\":\"30\",\"name\":\"query - 1 - Copy - Copy - Copy\"},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"SecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| summarize count() by duser\\r\\n| sort by count_\\r\\n| take 5\",\"size\":0,\"title\":\"Top 5 Users\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"visualization\":\"piechart\",\"chartSettings\":{\"showMetrics\":false,\"showLegend\":true}},\"customWidth\":\"30\",\"name\":\"query - 1 - Copy - Copy - Copy - Copy\"},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"SecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| summarize count() by dhost\\r\\n| sort by count_\\r\\n| take 5\",\"size\":0,\"title\":\"Top 5 Workstations\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"visualization\":\"piechart\",\"chartSettings\":{\"showMetrics\":false,\"showLegend\":true}},\"customWidth\":\"30\",\"name\":\"query - 1 - Copy - Copy - Copy - Copy - Copy\"},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"SecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| summarize count() by duser\\r\\n| join (\\r\\nSecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| extend user = duser\\r\\n| make-series TrendList = count() on todatetime(rt) in range({TimeRange:start}, {TimeRange:end}, {TimeRange:grain}) by duser ) on duser\\r\\n| project duser, [\\\"Total events\\\"] = count_, TrendLine = TrendList\\r\\n| top 10 by [\\\"Total events\\\"] desc\",\"size\":0,\"title\":\"Event Stats by Users\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"visualization\":\"table\",\"gridSettings\":{\"formatters\":[{\"columnMatch\":\"TrendLine\",\"formatter\":9,\"formatOptions\":{\"palette\":\"green\"}}]},\"chartSettings\":{\"showMetrics\":false,\"showLegend\":true}},\"customWidth\":\"50\",\"name\":\"query - 1 - Copy - Copy - Copy - Copy - Copy - Copy\"},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"SecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| summarize count() by dhost\\r\\n| join (\\r\\nSecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| extend user = dhost\\r\\n| make-series TrendList = count() on todatetime(rt) in range({TimeRange:start}, {TimeRange:end}, {TimeRange:grain}) by dhost ) on dhost\\r\\n| project dhost, [\\\"Total events\\\"] = count_, TrendLine = TrendList\\r\\n| top 10 by [\\\"Total events\\\"] desc\",\"size\":0,\"title\":\"Event Stats by Host\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"visualization\":\"table\",\"gridSettings\":{\"formatters\":[{\"columnMatch\":\"TrendLine\",\"formatter\":9,\"formatOptions\":{\"palette\":\"green\"}}]},\"chartSettings\":{\"showMetrics\":false,\"showLegend\":true}},\"customWidth\":\"50\",\"name\":\"query - 1 - Copy - Copy - Copy - Copy - Copy - Copy - Copy\"}]},\"conditionalVisibility\":{\"parameterName\":\"Tab\",\"comparison\":\"isEqualTo\",\"value\":\"monitor\"},\"name\":\"group - 24\"}],\"fromTemplateId\":\"sentinel-SecurityBridge\",\"$schema\":\"https://github.com/Microsoft/Application-Insights-Workbooks/blob/master/schema/workbook.json\"}\r\n",
+                "serializedData": "{\"version\":\"Notebook/1.0\",\"items\":[{\"type\":1,\"content\":{\"json\":\"## Gain insights into SecurityBridge logs.\\n---\\n\\nSecurityBridge is the first and only holistic, natively integrated security platform, addressing all aspects needed to protect organizations running SAP from internal and external threats against their core business applications. The SecurityBridge platform is an SAP-certified add-on, used by organizations around the globe, and addresses the clients’ need for advanced cybersecurity, real-time monitoring, compliance, code security, and patching to protect against internal and external threats.This Microsoft Sentinel Solution allows you to integrate SecurityBridge Threat Detection events from all your on-premise and cloud based SAP instances into your security monitoring.Use this Microsoft Sentinel Solution to receive normalized and speaking security events, pre-built dashboards and out-of-the-box templates for your SAP security monitoring.\\nThis workbook uses the SecurityBridge_CL table, which is populated by the SecurityBridge Solution for SAP data connector.\"},\"name\":\"text - 2\"},{\"type\":9,\"content\":{\"version\":\"KqlParameterItem/1.0\",\"parameters\":[{\"id\":\"961f51be-788f-4f9a-b2a0-0a596216d59f\",\"version\":\"KqlParameterItem/1.0\",\"name\":\"TimeRange\",\"type\":4,\"isRequired\":true,\"value\":{\"durationMs\":5184000000},\"typeSettings\":{\"selectableValues\":[{\"durationMs\":300000},{\"durationMs\":900000},{\"durationMs\":1800000},{\"durationMs\":3600000},{\"durationMs\":14400000},{\"durationMs\":43200000},{\"durationMs\":86400000},{\"durationMs\":172800000},{\"durationMs\":259200000},{\"durationMs\":604800000},{\"durationMs\":1209600000},{\"durationMs\":2419200000},{\"durationMs\":2592000000},{\"durationMs\":5184000000},{\"durationMs\":7776000000}],\"allowCustom\":true},\"timeContext\":{\"durationMs\":86400000}},{\"id\":\"e49c1a95-361b-4a51-8207-1dda7041d855\",\"version\":\"KqlParameterItem/1.0\",\"name\":\"Help\",\"label\":\"Show Help\",\"type\":10,\"isRequired\":true,\"typeSettings\":{\"showDefault\":false},\"jsonData\":\"[{ \\\"value\\\": \\\"Yes\\\", \\\"label\\\": \\\"Yes\\\"},\\r\\n {\\\"value\\\": \\\"No\\\", \\\"label\\\": \\\"No\\\", \\\"selected\\\":true }]\",\"value\":\"Yes\"},{\"id\":\"51cb8cb1-3d50-47f4-9485-2519a992c735\",\"version\":\"KqlParameterItem/1.0\",\"name\":\"urlprefix\",\"label\":\"URL Prefix\",\"type\":1,\"description\":\"URL prefix of the SecurityBridge event details page in quotes, e.g. \\\"https://<host>:<port>/sap/bc/ui5_ui5/abex/sefwmd/#/events/details/\\\"\",\"isRequired\":true,\"value\":\"\\\"\\\"\"}],\"style\":\"above\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\"},\"name\":\"parameters - 2\"},{\"type\":11,\"content\":{\"version\":\"LinkItem/1.0\",\"style\":\"tabs\",\"links\":[{\"id\":\"38cf22e5-8dc6-477e-8e6c-c8107de22596\",\"cellValue\":\"Tab\",\"linkTarget\":\"parameter\",\"linkLabel\":\"Events Monitor\",\"subTarget\":\"monitor\",\"style\":\"link\"},{\"id\":\"2e2baa8d-3b34-4818-a3c7-df5c179f6385\",\"cellValue\":\"Tab\",\"linkTarget\":\"parameter\",\"linkLabel\":\"Events Analyze\",\"subTarget\":\"analyze\",\"style\":\"link\"}]},\"name\":\"links - 22\"},{\"type\":12,\"content\":{\"version\":\"NotebookGroup/1.0\",\"groupType\":\"editable\",\"items\":[{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"let SecurityBridgeLogs = SecurityBridge_CL\\r\\n| extend SeverityValue = toint(severity)\\r\\n| extend Severity = case(isnull(SeverityValue), \\\"None\\\", SeverityValue < 3, \\\"Low\\\", SeverityValue < 7, \\\"Medium\\\", SeverityValue < 9, \\\"High\\\", \\\"Critical\\\")\\r\\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\\r\\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\\r\\nSecurityBridgeLogs\\r\\n| extend Severity = tostring(Severity)\\r\\n| summarize Count = count() by Severity\\r\\n| extend SeverityNumber = case(Severity == \\\"Low\\\", 3, Severity == \\\"Medium\\\", 7, Severity == \\\"High\\\", 9, Severity == \\\"Critical\\\", 10, 0)\\r\\n| sort by SeverityNumber\",\"size\":4,\"title\":\"Events by Severity\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"visualization\":\"tiles\",\"tileSettings\":{\"titleContent\":{\"columnMatch\":\"Severity\",\"formatter\":18,\"formatOptions\":{\"thresholdsOptions\":\"icons\",\"thresholdsGrid\":[{\"operator\":\"==\",\"thresholdValue\":\"Low\",\"representation\":\"Sev3\",\"text\":\"{0}{1}\"},{\"operator\":\"==\",\"thresholdValue\":\"Medium\",\"representation\":\"Sev2\",\"text\":\"{0}{1}\"},{\"operator\":\"==\",\"thresholdValue\":\"High\",\"representation\":\"Sev1\",\"text\":\"{0}{1}\"},{\"operator\":\"==\",\"thresholdValue\":\"Critical\",\"representation\":\"Sev0\",\"text\":\"{0}{1}\"},{\"operator\":\"Default\",\"representation\":\"Sev4\",\"text\":\"{0}{1}\"}]}},\"leftContent\":{\"columnMatch\":\"Count\",\"formatter\":1},\"showBorder\":false},\"graphSettings\":{\"type\":0,\"topContent\":{\"columnMatch\":\"Severity\",\"formatter\":1},\"centerContent\":{\"columnMatch\":\"count_\",\"formatter\":1,\"numberFormat\":{\"unit\":17,\"options\":{\"maximumSignificantDigits\":3,\"maximumFractionDigits\":2}}}}},\"name\":\"query - 3\"},{\"type\":1,\"content\":{\"json\":\"Select the filters below to display relevant events\",\"style\":\"info\"},\"conditionalVisibility\":{\"parameterName\":\"Help\",\"comparison\":\"isEqualTo\",\"value\":\"Yes\"},\"name\":\"text - 3\"},{\"type\":9,\"content\":{\"version\":\"KqlParameterItem/1.0\",\"parameters\":[{\"id\":\"63aff516-725f-4c6c-bb0a-b2bb484176d1\",\"version\":\"KqlParameterItem/1.0\",\"name\":\"Severity\",\"type\":2,\"multiSelect\":true,\"quote\":\"'\",\"delimiter\":\",\",\"query\":\"let SecurityBridgeLogs = SecurityBridge_CL\\r\\n| extend SeverityValue = toint(severity)\\r\\n| extend Severity = case(isnull(SeverityValue), \\\"None\\\", SeverityValue < 3, \\\"Low\\\", SeverityValue < 7, \\\"Medium\\\", SeverityValue < 9, \\\"High\\\", \\\"Critical\\\")\\r\\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\\r\\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\\r\\nSecurityBridgeLogs\\r\\n| extend Severity = tostring(Severity)\\r\\n| distinct Severity\",\"typeSettings\":{\"additionalResourceOptions\":[\"value::all\"],\"showDefault\":false},\"timeContext\":{\"durationMs\":7776000000},\"timeContextFromParameter\":\"TimeRange\",\"defaultValue\":\"value::all\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\"},{\"id\":\"afb7a9f8-5e29-411e-8d9e-99f4bc855b0b\",\"version\":\"KqlParameterItem/1.0\",\"name\":\"User\",\"type\":2,\"isRequired\":true,\"multiSelect\":true,\"quote\":\"'\",\"delimiter\":\",\",\"query\":\"let SecurityBridgeLogs = SecurityBridge_CL\\r\\n| extend SeverityValue = toint(severity)\\r\\n| extend Severity = case(isnull(SeverityValue), \\\"None\\\", SeverityValue < 3, \\\"Low\\\", SeverityValue < 7, \\\"Medium\\\", SeverityValue < 9, \\\"High\\\", \\\"Critical\\\")\\r\\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\\r\\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\\r\\nSecurityBridgeLogs\\r\\n| where Severity in ({Severity})\\r\\n| distinct duser\",\"typeSettings\":{\"additionalResourceOptions\":[\"value::all\"],\"showDefault\":false},\"timeContext\":{\"durationMs\":7776000000},\"timeContextFromParameter\":\"TimeRange\",\"defaultValue\":\"value::all\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\"},{\"id\":\"57735ba8-7c80-477c-899c-b0507bacb946\",\"version\":\"KqlParameterItem/1.0\",\"name\":\"SAPSID\",\"label\":\"SAP SID\",\"type\":2,\"isRequired\":true,\"multiSelect\":true,\"quote\":\"'\",\"delimiter\":\",\",\"query\":\"let SecurityBridgeLogs = SecurityBridge_CL\\r\\n| extend SeverityValue = toint(severity)\\r\\n| extend Severity = case(isnull(SeverityValue), \\\"None\\\", SeverityValue < 3, \\\"Low\\\", SeverityValue < 7, \\\"Medium\\\", SeverityValue < 9, \\\"High\\\", \\\"Critical\\\")\\r\\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\\r\\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\\r\\nSecurityBridgeLogs\\r\\n| where Severity in ({Severity})\\r\\n| distinct SAPsid\",\"typeSettings\":{\"additionalResourceOptions\":[\"value::all\"],\"showDefault\":false},\"timeContext\":{\"durationMs\":0},\"timeContextFromParameter\":\"TimeRange\",\"defaultValue\":\"value::all\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\"},{\"id\":\"b6d548e0-6685-4bac-9419-25d74a4972d7\",\"version\":\"KqlParameterItem/1.0\",\"name\":\"Terminal\",\"type\":2,\"isRequired\":true,\"multiSelect\":true,\"quote\":\"'\",\"delimiter\":\",\",\"query\":\"let SecurityBridgeLogs = SecurityBridge_CL\\r\\n| extend SeverityValue = toint(severity)\\r\\n| extend Severity = case(isnull(SeverityValue), \\\"None\\\", SeverityValue < 3, \\\"Low\\\", SeverityValue < 7, \\\"Medium\\\", SeverityValue < 9, \\\"High\\\", \\\"Critical\\\")\\r\\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\\r\\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\\r\\nSecurityBridgeLogs\\r\\n| where Severity in ({Severity})\\r\\n| distinct shost\",\"typeSettings\":{\"additionalResourceOptions\":[\"value::all\"],\"showDefault\":false},\"timeContext\":{\"durationMs\":0},\"timeContextFromParameter\":\"TimeRange\",\"defaultValue\":\"value::all\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\"},{\"id\":\"60ff9487-e9a9-4c08-9207-8d7c8b186f91\",\"version\":\"KqlParameterItem/1.0\",\"name\":\"Listener\",\"type\":2,\"isRequired\":true,\"multiSelect\":true,\"quote\":\"'\",\"delimiter\":\",\",\"query\":\"let SecurityBridgeLogs = SecurityBridge_CL\\r\\n| extend SeverityValue = toint(severity)\\r\\n| extend Severity = case(isnull(SeverityValue), \\\"None\\\", SeverityValue < 3, \\\"Low\\\", SeverityValue < 7, \\\"Medium\\\", SeverityValue < 9, \\\"High\\\", \\\"Critical\\\")\\r\\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\\r\\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\\r\\nSecurityBridgeLogs\\r\\n| where Severity in ({Severity})\\r\\n| distinct DeviceEventClassID\",\"typeSettings\":{\"additionalResourceOptions\":[\"value::all\"],\"showDefault\":false},\"timeContext\":{\"durationMs\":0},\"timeContextFromParameter\":\"TimeRange\",\"defaultValue\":\"value::all\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\"},{\"id\":\"1521e9a7-53ea-4737-8e8e-819599655b13\",\"version\":\"KqlParameterItem/1.0\",\"name\":\"Action\",\"type\":2,\"isRequired\":true,\"multiSelect\":true,\"quote\":\"'\",\"delimiter\":\",\",\"query\":\"let SecurityBridgeLogs = SecurityBridge_CL\\r\\n| extend SeverityValue = toint(severity)\\r\\n| extend Severity = case(isnull(SeverityValue), \\\"None\\\", SeverityValue < 3, \\\"Low\\\", SeverityValue < 7, \\\"Medium\\\", SeverityValue < 9, \\\"High\\\", \\\"Critical\\\")\\r\\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\\r\\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\\r\\nSecurityBridgeLogs\\r\\n| where Severity in ({Severity})\\r\\n| distinct Name\",\"typeSettings\":{\"additionalResourceOptions\":[\"value::all\"],\"showDefault\":false},\"timeContext\":{\"durationMs\":0},\"timeContextFromParameter\":\"TimeRange\",\"defaultValue\":\"value::all\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\"}],\"style\":\"pills\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\"},\"name\":\"parameters - 2\"},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"let SecurityBridgeLogs = SecurityBridge_CL\\r\\n| extend SeverityValue = toint(severity)\\r\\n| extend Severity = case(isnull(SeverityValue), \\\"None\\\", SeverityValue < 3, \\\"Low\\\", SeverityValue < 7, \\\"Medium\\\", SeverityValue < 9, \\\"High\\\", \\\"Critical\\\")\\r\\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\\r\\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\\r\\nSecurityBridgeLogs\\r\\n| where Severity in ({Severity})\\r\\n| where duser in ({User}) or \\\"*\\\" in ({User})\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| where shost in ({Terminal}) or \\\"*\\\" in ({Terminal})\\r\\n| where DeviceEventClassID in ({Listener}) or \\\"*\\\" in ({Listener})\\r\\n| where Name in ({Action}) or \\\"*\\\" in ({Action})\\r\\n| project TimeGenerated, Severity, DeviceEventClassID, Name, msg, [\\\"Link to Event\\\"]= strcat(({urlprefix}), externalid), shost, duser, SAPsid, SAPclient\\r\\n| sort by TimeGenerated\",\"size\":0,\"title\":\"Event by Selected Filters\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"gridSettings\":{\"formatters\":[{\"columnMatch\":\"Link to Event\",\"formatter\":7,\"formatOptions\":{\"linkTarget\":\"Url\",\"linkLabel\":\"Link to the Event\"}}],\"sortBy\":[{\"itemKey\":\"shost\",\"sortOrder\":2}]},\"sortBy\":[{\"itemKey\":\"shost\",\"sortOrder\":2}]},\"name\":\"query - 1\"}]},\"conditionalVisibility\":{\"parameterName\":\"Tab\",\"comparison\":\"isEqualTo\",\"value\":\"analyze\"},\"name\":\"group - 23\"},{\"type\":12,\"content\":{\"version\":\"NotebookGroup/1.0\",\"groupType\":\"editable\",\"items\":[{\"type\":1,\"content\":{\"json\":\"This tab helps in analyzing events.\",\"style\":\"info\"},\"conditionalVisibility\":{\"parameterName\":\"Help\",\"comparison\":\"isEqualTo\",\"value\":\"Yes\"},\"name\":\"text - 10\"},{\"type\":9,\"content\":{\"version\":\"KqlParameterItem/1.0\",\"parameters\":[{\"id\":\"a0a31cee-67ce-43c1-b0e5-a4f744edf81e\",\"version\":\"KqlParameterItem/1.0\",\"name\":\"SAPSID\",\"label\":\"SAP SID\",\"type\":2,\"isRequired\":true,\"multiSelect\":true,\"quote\":\"'\",\"delimiter\":\",\",\"query\":\"let SecurityBridgeLogs = SecurityBridge_CL\\r\\n| extend SeverityValue = toint(severity)\\r\\n| extend Severity = case(isnull(SeverityValue), \\\"None\\\", SeverityValue < 3, \\\"Low\\\", SeverityValue < 7, \\\"Medium\\\", SeverityValue < 9, \\\"High\\\", \\\"Critical\\\")\\r\\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\\r\\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\\r\\nSecurityBridgeLogs\\r\\n| distinct SAPsid\",\"typeSettings\":{\"additionalResourceOptions\":[\"value::all\"],\"showDefault\":false},\"timeContext\":{\"durationMs\":0},\"timeContextFromParameter\":\"TimeRange\",\"defaultValue\":\"value::all\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\"}],\"style\":\"pills\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\"},\"name\":\"parameters - 0\"},{\"type\":1,\"content\":{\"json\":\"This bar chart shows the events by event name.\",\"style\":\"info\"},\"conditionalVisibility\":{\"parameterName\":\"Help\",\"comparison\":\"isEqualTo\",\"value\":\"Yes\"},\"name\":\"text - 11\"},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"let SecurityBridgeLogs = SecurityBridge_CL\\r\\n| extend SeverityValue = toint(severity)\\r\\n| extend Severity = case(isnull(SeverityValue), \\\"None\\\", SeverityValue < 3, \\\"Low\\\", SeverityValue < 7, \\\"Medium\\\", SeverityValue < 9, \\\"High\\\", \\\"Critical\\\")\\r\\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\\r\\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\\r\\nSecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| summarize count() by Name\",\"size\":0,\"title\":\"Events by Event Name\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"visualization\":\"barchart\",\"chartSettings\":{\"showMetrics\":false,\"showLegend\":true}},\"name\":\"query - 1\"},{\"type\":12,\"content\":{\"version\":\"NotebookGroup/1.0\",\"groupType\":\"editable\",\"items\":[{\"type\":1,\"content\":{\"json\":\"This barchart shows the events ingestion with respect to time\",\"style\":\"info\"},\"customWidth\":\"100\",\"conditionalVisibility\":{\"parameterName\":\"Help\",\"comparison\":\"isEqualTo\",\"value\":\"Yes\"},\"name\":\"text - 12\"},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"let SecurityBridgeLogs = SecurityBridge_CL\\r\\n| extend SeverityValue = toint(severity)\\r\\n| extend Severity = case(isnull(SeverityValue), \\\"None\\\", SeverityValue < 3, \\\"Low\\\", SeverityValue < 7, \\\"Medium\\\", SeverityValue < 9, \\\"High\\\", \\\"Critical\\\")\\r\\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\\r\\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\\r\\nSecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| summarize [\\\"Number of Events\\\"] = count() by bin(todatetime(rt), 1d)\",\"size\":1,\"title\":\"Events Ingestion by Time\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"visualization\":\"barchart\",\"chartSettings\":{\"showLegend\":true}},\"customWidth\":\"100\",\"name\":\"query - 1 - Copy - Copy\"}]},\"customWidth\":\"50\",\"name\":\"group - 13\"},{\"type\":12,\"content\":{\"version\":\"NotebookGroup/1.0\",\"groupType\":\"editable\",\"items\":[{\"type\":1,\"content\":{\"json\":\"This barchart shows the events ingestion with respect to severity and time\",\"style\":\"info\"},\"customWidth\":\"100\",\"conditionalVisibility\":{\"parameterName\":\"Help\",\"comparison\":\"isEqualTo\",\"value\":\"Yes\"},\"name\":\"text - 12\"},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"let SecurityBridgeLogs = SecurityBridge_CL\\r\\n| extend SeverityValue = toint(severity)\\r\\n| extend Severity = case(isnull(SeverityValue), \\\"None\\\", SeverityValue < 3, \\\"Low\\\", SeverityValue < 7, \\\"Medium\\\", SeverityValue < 9, \\\"High\\\", \\\"Critical\\\")\\r\\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\\r\\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\\r\\nSecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| summarize count() by bin(todatetime(rt), 1h), Severity\",\"size\":1,\"title\":\"Events by Time with respect to Severity\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"visualization\":\"barchart\",\"chartSettings\":{\"showMetrics\":false,\"showLegend\":true,\"seriesLabelSettings\":[{\"seriesName\":\"Medium\",\"color\":\"yellow\"},{\"seriesName\":\"High\",\"color\":\"redBright\"},{\"seriesName\":\"Critical\",\"color\":\"red\"},{\"seriesName\":\"Low\",\"color\":\"blueDark\"}]}},\"customWidth\":\"100\",\"name\":\"query - 1 - Copy\"}]},\"customWidth\":\"50\",\"name\":\"group - 13 - Copy\"},{\"type\":12,\"content\":{\"version\":\"NotebookGroup/1.0\",\"groupType\":\"editable\",\"items\":[{\"type\":1,\"content\":{\"json\":\"This barchart shows the events ingestion with respect to SAPsid\",\"style\":\"info\"},\"customWidth\":\"100\",\"conditionalVisibility\":{\"parameterName\":\"Help\",\"comparison\":\"isEqualTo\",\"value\":\"Yes\"},\"name\":\"text - 12\"},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"let SecurityBridgeLogs = SecurityBridge_CL\\r\\n| extend SeverityValue = toint(severity)\\r\\n| extend Severity = case(isnull(SeverityValue), \\\"None\\\", SeverityValue < 3, \\\"Low\\\", SeverityValue < 7, \\\"Medium\\\", SeverityValue < 9, \\\"High\\\", \\\"Critical\\\")\\r\\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\\r\\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\\r\\nSecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| summarize count() by SAPsid\",\"size\":1,\"title\":\"Events Ingestion by Time\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"visualization\":\"barchart\",\"chartSettings\":{\"showLegend\":true}},\"customWidth\":\"100\",\"name\":\"query - 1 - Copy - Copy\"}]},\"customWidth\":\"50\",\"name\":\"group - 13 - Copy\"},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"let SecurityBridgeLogs = SecurityBridge_CL\\r\\n| extend SeverityValue = toint(severity)\\r\\n| extend Severity = case(isnull(SeverityValue), \\\"None\\\", SeverityValue < 3, \\\"Low\\\", SeverityValue < 7, \\\"Medium\\\", SeverityValue < 9, \\\"High\\\", \\\"Critical\\\")\\r\\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\\r\\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\\r\\nSecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| summarize count() by Severity\",\"size\":0,\"title\":\"Events by Severity\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"visualization\":\"piechart\",\"chartSettings\":{\"showMetrics\":false,\"showLegend\":true}},\"customWidth\":\"30\",\"name\":\"query - 1 - Copy - Copy - Copy\"},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"let SecurityBridgeLogs = SecurityBridge_CL\\r\\n| extend SeverityValue = toint(severity)\\r\\n| extend Severity = case(isnull(SeverityValue), \\\"None\\\", SeverityValue < 3, \\\"Low\\\", SeverityValue < 7, \\\"Medium\\\", SeverityValue < 9, \\\"High\\\", \\\"Critical\\\")\\r\\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\\r\\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\\r\\nSecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| summarize count() by duser\\r\\n| sort by count_\\r\\n| take 5\",\"size\":0,\"title\":\"Top 5 Users\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"visualization\":\"piechart\",\"chartSettings\":{\"showMetrics\":false,\"showLegend\":true}},\"customWidth\":\"30\",\"name\":\"query - 1 - Copy - Copy - Copy - Copy\"},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"let SecurityBridgeLogs = SecurityBridge_CL\\r\\n| extend SeverityValue = toint(severity)\\r\\n| extend Severity = case(isnull(SeverityValue), \\\"None\\\", SeverityValue < 3, \\\"Low\\\", SeverityValue < 7, \\\"Medium\\\", SeverityValue < 9, \\\"High\\\", \\\"Critical\\\")\\r\\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\\r\\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\\r\\nSecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| summarize count() by dhost\\r\\n| sort by count_\\r\\n| take 5\",\"size\":0,\"title\":\"Top 5 Workstations\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"visualization\":\"piechart\",\"chartSettings\":{\"showMetrics\":false,\"showLegend\":true}},\"customWidth\":\"30\",\"name\":\"query - 1 - Copy - Copy - Copy - Copy - Copy\"},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"let SecurityBridgeLogs = SecurityBridge_CL\\r\\n| extend SeverityValue = toint(severity)\\r\\n| extend Severity = case(isnull(SeverityValue), \\\"None\\\", SeverityValue < 3, \\\"Low\\\", SeverityValue < 7, \\\"Medium\\\", SeverityValue < 9, \\\"High\\\", \\\"Critical\\\")\\r\\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\\r\\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\\r\\nSecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| summarize count() by duser\\r\\n| join (\\r\\nSecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| extend user = duser\\r\\n| make-series TrendList = count() on todatetime(rt) in range({TimeRange:start}, {TimeRange:end}, {TimeRange:grain}) by duser ) on duser\\r\\n| project duser, [\\\"Total events\\\"] = count_, TrendLine = TrendList\\r\\n| top 10 by [\\\"Total events\\\"] desc\",\"size\":0,\"title\":\"Event Stats by Users\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"visualization\":\"table\",\"gridSettings\":{\"formatters\":[{\"columnMatch\":\"TrendLine\",\"formatter\":9,\"formatOptions\":{\"palette\":\"green\"}}]},\"chartSettings\":{\"showMetrics\":false,\"showLegend\":true}},\"customWidth\":\"50\",\"name\":\"query - 1 - Copy - Copy - Copy - Copy - Copy - Copy\"},{\"type\":3,\"content\":{\"version\":\"KqlItem/1.0\",\"query\":\"let SecurityBridgeLogs = SecurityBridge_CL\\r\\n| extend SeverityValue = toint(severity)\\r\\n| extend Severity = case(isnull(SeverityValue), \\\"None\\\", SeverityValue < 3, \\\"Low\\\", SeverityValue < 7, \\\"Medium\\\", SeverityValue < 9, \\\"High\\\", \\\"Critical\\\")\\r\\n| extend Name = action, msg = message, DeviceEventClassID = Listener, SAPsid = Agent, SAPclient = client,\\r\\n    duser = User, shost = Terminal, dhost = AppServerName, rt = EventdateISO8601, externalid = guid;\\r\\nSecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| summarize count() by dhost\\r\\n| join (\\r\\nSecurityBridgeLogs\\r\\n| where SAPsid in ({SAPSID}) or \\\"*\\\" in ({SAPSID})\\r\\n| extend user = dhost\\r\\n| make-series TrendList = count() on todatetime(rt) in range({TimeRange:start}, {TimeRange:end}, {TimeRange:grain}) by dhost ) on dhost\\r\\n| project dhost, [\\\"Total events\\\"] = count_, TrendLine = TrendList\\r\\n| top 10 by [\\\"Total events\\\"] desc\",\"size\":0,\"title\":\"Event Stats by Host\",\"timeContextFromParameter\":\"TimeRange\",\"queryType\":0,\"resourceType\":\"microsoft.operationalinsights/workspaces\",\"visualization\":\"table\",\"gridSettings\":{\"formatters\":[{\"columnMatch\":\"TrendLine\",\"formatter\":9,\"formatOptions\":{\"palette\":\"green\"}}]},\"chartSettings\":{\"showMetrics\":false,\"showLegend\":true}},\"customWidth\":\"50\",\"name\":\"query - 1 - Copy - Copy - Copy - Copy - Copy - Copy - Copy\"}]},\"conditionalVisibility\":{\"parameterName\":\"Tab\",\"comparison\":\"isEqualTo\",\"value\":\"monitor\"},\"name\":\"group - 24\"}],\"fromTemplateId\":\"sentinel-SecurityBridge\",\"$schema\":\"https://github.com/Microsoft/Application-Insights-Workbooks/blob/master/schema/workbook.json\"}\r\n",
                 "version": "1.0",
                 "sourceId": "[variables('workspaceResourceId')]",
                 "category": "sentinel"
@@ -120,7 +120,7 @@
               "apiVersion": "2022-01-01-preview",
               "name": "[concat(parameters('workspace'),'/Microsoft.SecurityInsights/',concat('Workbook-', last(split(variables('workbookId1'),'/'))))]",
               "properties": {
-                "description": "@{workbookKey=SecurityBridgeWorkbook; logoFileName=SecurityBridgeLogo-Vector-TM_75x75.svg; description=Sets the time name for analysis; dataTypesDependencies=System.Object[]; dataConnectorsDependencies=System.Object[]; previewImagesFileNames=System.Object[]; version=1.0.0; title=SecurityBridge App; templateRelativePath=SecurityBridgeThreatDetectionforSAP.json; subtitle=; provider=SecurityBridge}.description",
+                "description": "@{workbookKey=SecurityBridgeWorkbook; logoFileName=SecurityBridgeLogo-Vector-TM_75x75.svg; description=Monitor and analyze SecurityBridge Threat Detection events from your SAP systems by severity, system, user and listener.; dataTypesDependencies=System.Object[]; dataConnectorsDependencies=System.Object[]; previewImagesFileNames=System.Object[]; version=1.1.0; title=SecurityBridge App; templateRelativePath=SecurityBridgeThreatDetectionforSAP.json; subtitle=; provider=SecurityBridge}.description",
                 "parentId": "[variables('workbookId1')]",
                 "contentId": "[variables('_workbookContentId1')]",
                 "kind": "Workbook",
@@ -144,11 +144,11 @@
                   "operator": "AND",
                   "criteria": [
                     {
-                      "contentId": "SecurityBridgeLogs",
+                      "contentId": "SecurityBridge_CL",
                       "kind": "DataType"
                     },
                     {
-                      "contentId": "CustomLogsAma",
+                      "contentId": "SecurityBridge",
                       "kind": "DataConnector"
                     }
                   ]
@@ -193,12 +193,12 @@
               "kind": "Scheduled",
               "location": "[parameters('workspace-location')]",
               "properties": {
-                "description": "This rule alerts if there is any critical event occured in the SAP system",
-                "displayName": "SecurityBridge: A critical event occured",
+                "description": "This rule alerts if a critical SecurityBridge event (severity 9 or higher) occurred in an SAP system.",
+                "displayName": "SecurityBridge: A critical event occurred",
                 "enabled": false,
-                "query": "SecurityBridgeLogs\n| where Severity contains \"Critical\"\n",
+                "query": "// Events can arrive late (retroactive SAP log processing), so filter on ingestion time\n// instead of the event time stored in TimeGenerated.\nSecurityBridge_CL\n| where ingestion_time() > ago(5m)\n| where toint(severity) >= 9\n| extend UPN = iff(UPN in (\"\", \"NO_MAIL\"), \"\", UPN)\n| project TimeGenerated, EventName = action, Message = message, Severity = toint(severity), SAPSID = Agent, Client = client,\n    Listener, Program, User, UserFullName = User_Full, UPN, Terminal, IP, FQDN, AppServerName, StagingLevel, EventGuid = guid\n",
                 "queryFrequency": "PT5M",
-                "queryPeriod": "PT5M",
+                "queryPeriod": "P1D",
                 "severity": "Medium",
                 "suppressionDuration": "PT1H",
                 "suppressionEnabled": false,
@@ -207,47 +207,59 @@
                 "status": "Available",
                 "requiredDataConnectors": [
                   {
-                    "connectorId": "CustomLogsAma",
-                    "datatypes": [
-                      "SecurityBridgeLogs_CL"
-                    ]
+                    "dataTypes": [
+                      "SecurityBridge_CL"
+                    ],
+                    "connectorId": "SecurityBridge"
                   }
                 ],
                 "tactics": [
-                  "InitialAccess"
+                  "PrivilegeEscalation",
+                  "LateralMovement"
                 ],
                 "techniques": [
-                  "T1189"
+                  "T1078",
+                  "T1021"
                 ],
                 "entityMappings": [
                   {
+                    "entityType": "Account",
                     "fieldMappings": [
                       {
-                        "columnName": "maincontact",
-                        "identifier": "Name"
+                        "identifier": "Name",
+                        "columnName": "User"
                       }
-                    ],
-                    "entityType": "Account"
+                    ]
                   },
                   {
+                    "entityType": "Host",
                     "fieldMappings": [
                       {
-                        "columnName": "dhost",
-                        "identifier": "HostName"
+                        "identifier": "HostName",
+                        "columnName": "Terminal"
                       }
-                    ],
-                    "entityType": "Host"
+                    ]
                   },
                   {
+                    "entityType": "IP",
                     "fieldMappings": [
                       {
-                        "columnName": "dvchost",
-                        "identifier": "HostName"
+                        "identifier": "Address",
+                        "columnName": "IP"
                       }
-                    ],
-                    "entityType": "Host"
+                    ]
                   }
-                ]
+                ],
+                "customDetails": {
+                  "EventGuid": "[if(true(), 'EventGuid', 'EventGuid')]",
+                  "SAPSID": "[if(true(), 'SAPSID', 'SAPSID')]",
+                  "Listener": "Listener",
+                  "SAPClient": "Client"
+                },
+                "alertDetailsOverride": {
+                  "alertDescriptionFormat": "{{Message}}",
+                  "alertDisplayNameFormat": "SecurityBridge: {{EventName}} on {{SAPSID}}"
+                }
               }
             },
             {
@@ -286,7 +298,7 @@
         "contentSchemaVersion": "3.0.0",
         "contentId": "[variables('analyticRuleObject1')._analyticRulecontentId1]",
         "contentKind": "AnalyticsRule",
-        "displayName": "SecurityBridge: A critical event occured",
+        "displayName": "SecurityBridge: A critical event occurred",
         "contentProductId": "[variables('analyticRuleObject1')._analyticRulecontentProductId1]",
         "id": "[variables('analyticRuleObject1')._analyticRulecontentProductId1]",
         "version": "[variables('analyticRuleObject1').analyticRuleVersion1]"
@@ -326,68 +338,64 @@
                   "graphQueriesTableName": "ABAPAuditLog",
                   "graphQueries": [
                     {
-                      "metricName": "Total events received",
-                      "legend": "SAP_SID",
-                      "baseQuery": "{{graphQueriesTableName}} | project TimeGenerated, SAP_SID= SystemUniqueId"
+                      "metricName": "ABAPAuditLog records received",
+                      "legend": "ABAPAuditLog",
+                      "baseQuery": "ABAPAuditLog | where SourceSystem != \"SecurityBridge HyperLogging\" | project TimeGenerated = ingestion_time()"
                     },
                     {
-                      "metricName": "Total SecurityBridge events received",
+                      "metricName": "ABAPAuditLog (HyperLogging) records received",
+                      "legend": "ABAPAuditLog (HyperLogging)",
+                      "baseQuery": "ABAPAuditLog | where SourceSystem == \"SecurityBridge HyperLogging\" | project TimeGenerated = ingestion_time()"
+                    },
+                    {
+                      "metricName": "SecurityBridge_CL records received",
                       "legend": "SecurityBridge_CL",
-                      "baseQuery": "SecurityBridge_CL"
+                      "baseQuery": "SecurityBridge_CL | project TimeGenerated = ingestion_time()"
                     },
                     {
-                      "metricName": "Total HyperLogging Security Audit Log records received",
-                      "legend": "SBHyperLogSecurityAudit_CL",
-                      "baseQuery": "SBHyperLogSecurityAudit_CL"
+                      "metricName": "HyperLogging System Log records received",
+                      "legend": "HyperLogging System Log",
+                      "baseQuery": "SBHyperLogSystemLog_CL | project TimeGenerated = ingestion_time()"
                     },
                     {
-                      "metricName": "Total HyperLogging System Log records received",
-                      "legend": "SBHyperLogSystemLog_CL",
-                      "baseQuery": "SBHyperLogSystemLog_CL"
+                      "metricName": "HyperLogging Table Log records received",
+                      "legend": "HyperLogging Table Log",
+                      "baseQuery": "SBHyperLogTableLog_CL | project TimeGenerated = ingestion_time()"
                     },
                     {
-                      "metricName": "Total HyperLogging Table Log records received",
-                      "legend": "SBHyperLogTableLog_CL",
-                      "baseQuery": "SBHyperLogTableLog_CL"
+                      "metricName": "HyperLogging Change Documents records received",
+                      "legend": "HyperLogging Change Documents",
+                      "baseQuery": "SBHyperLogChangeDocs_CL | project TimeGenerated = ingestion_time()"
                     },
                     {
-                      "metricName": "Total HyperLogging Change Documents records received",
-                      "legend": "SBHyperLogChangeDocs_CL",
-                      "baseQuery": "SBHyperLogChangeDocs_CL"
+                      "metricName": "HyperLogging Statistics records received",
+                      "legend": "HyperLogging Statistics",
+                      "baseQuery": "SBHyperLogStatistics_CL | project TimeGenerated = ingestion_time()"
                     },
                     {
-                      "metricName": "Total HyperLogging Statistics records received",
-                      "legend": "SBHyperLogStatistics_CL",
-                      "baseQuery": "SBHyperLogStatistics_CL"
+                      "metricName": "HyperLogging HANA Audit Log records received",
+                      "legend": "HyperLogging HANA Audit Log",
+                      "baseQuery": "SBHyperLogHanaAudit_CL | project TimeGenerated = ingestion_time()"
                     },
                     {
-                      "metricName": "Total HyperLogging HANA Audit Log records received",
-                      "legend": "SBHyperLogHanaAudit_CL",
-                      "baseQuery": "SBHyperLogHanaAudit_CL"
+                      "metricName": "HyperLogging Fiori Activity Log records received",
+                      "legend": "HyperLogging Fiori Activity Log",
+                      "baseQuery": "SBHyperLogFioriActivity_CL | project TimeGenerated = ingestion_time()"
                     },
                     {
-                      "metricName": "Total HyperLogging Fiori Activity Log records received",
-                      "legend": "SBHyperLogFioriActivity_CL",
-                      "baseQuery": "SBHyperLogFioriActivity_CL"
-                    },
-                    {
-                      "metricName": "Total HyperLogging SecurityBridge Events records received",
-                      "legend": "SBHyperLogEvents_CL",
-                      "baseQuery": "SBHyperLogEvents_CL"
+                      "metricName": "HyperLogging SecurityBridge Events records received",
+                      "legend": "HyperLogging SecurityBridge Events",
+                      "baseQuery": "SBHyperLogEvents_CL | project TimeGenerated = ingestion_time()"
                     }
                   ],
                   "sampleQueries": [
                     {
                       "description": "Get Sample Events",
-                      "query": "{{graphQueriesTableName}}\n | take 10"
+                      "query": "ABAPAuditLog\n | take 10"
                     },
                     {
                       "description": "Get Sample SecurityBridge Events",
                       "query": "SecurityBridge_CL\n | take 10"
-                    },
-                    {
-                      "description": "Get Sample HyperLogging Security Audit Log Records",
-                      "query": "SBHyperLogSecurityAudit_CL\n | take 10"
                     },
                     {
                       "description": "Get Sample HyperLogging System Log Records",
@@ -420,44 +428,44 @@
                   ],
                   "dataTypes": [
                     {
-                      "name": "{{graphQueriesTableName}}",
-                      "lastDataReceivedQuery": "{{graphQueriesTableName}}\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                      "name": "ABAPAuditLog",
+                      "lastDataReceivedQuery": "ABAPAuditLog | where SourceSystem != \"SecurityBridge HyperLogging\"\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
+                    },
+                    {
+                      "name": "ABAPAuditLog (HyperLogging Security Audit Log)",
+                      "lastDataReceivedQuery": "ABAPAuditLog | where SourceSystem == \"SecurityBridge HyperLogging\"\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
                     },
                     {
                       "name": "SecurityBridge_CL",
-                      "lastDataReceivedQuery": "SecurityBridge_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
-                    },
-                    {
-                      "name": "SBHyperLogSecurityAudit_CL",
-                      "lastDataReceivedQuery": "SBHyperLogSecurityAudit_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                      "lastDataReceivedQuery": "SecurityBridge_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
                     },
                     {
                       "name": "SBHyperLogSystemLog_CL",
-                      "lastDataReceivedQuery": "SBHyperLogSystemLog_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                      "lastDataReceivedQuery": "SBHyperLogSystemLog_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
                     },
                     {
                       "name": "SBHyperLogTableLog_CL",
-                      "lastDataReceivedQuery": "SBHyperLogTableLog_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                      "lastDataReceivedQuery": "SBHyperLogTableLog_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
                     },
                     {
                       "name": "SBHyperLogChangeDocs_CL",
-                      "lastDataReceivedQuery": "SBHyperLogChangeDocs_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                      "lastDataReceivedQuery": "SBHyperLogChangeDocs_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
                     },
                     {
                       "name": "SBHyperLogStatistics_CL",
-                      "lastDataReceivedQuery": "SBHyperLogStatistics_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                      "lastDataReceivedQuery": "SBHyperLogStatistics_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
                     },
                     {
                       "name": "SBHyperLogHanaAudit_CL",
-                      "lastDataReceivedQuery": "SBHyperLogHanaAudit_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                      "lastDataReceivedQuery": "SBHyperLogHanaAudit_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
                     },
                     {
                       "name": "SBHyperLogFioriActivity_CL",
-                      "lastDataReceivedQuery": "SBHyperLogFioriActivity_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                      "lastDataReceivedQuery": "SBHyperLogFioriActivity_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
                     },
                     {
                       "name": "SBHyperLogEvents_CL",
-                      "lastDataReceivedQuery": "SBHyperLogEvents_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                      "lastDataReceivedQuery": "SBHyperLogEvents_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
                     }
                   ],
                   "connectivityCriteria": [
@@ -479,15 +487,6 @@
                           "write": true,
                           "read": true,
                           "delete": true
-                        }
-                      },
-                      {
-                        "provider": "Microsoft.OperationalInsights/workspaces/sharedKeys",
-                        "permissionsDisplayText": "Read permissions to shared keys for the workspace are required. [See the documentation to learn more about workspace keys](https://docs.microsoft.com/azure/azure-monitor/platform/agent-windows#obtain-workspace-id-and-key)",
-                        "providerDisplayName": "Keys",
-                        "scope": "Workspace",
-                        "requiredPermissions": {
-                          "action": true
                         }
                       }
                     ],
@@ -523,127 +522,209 @@
                       ]
                     },
                     {
-                      "title": "2. Maintain the data collection endpoint details and authentication info in SecurityBridge",
-                      "description": "Share the data collection endpoint URL and authentication info with the SecurityBridge administrator to configure the Securitybridge to send data to the data collection endpoint.\n\nLearn more from our KB Page https://abap-experts.atlassian.net/wiki/spaces/SB/pages/4099309579/REST+Push+Interface",
+                      "title": "2. Configure the authentication in SecurityBridge",
+                      "description": "Use the same authentication settings for the SIEM-REST channel (events) and for the HyperLogging output channel. Copy each value into the field of the same name in the SecurityBridge REST Push configuration.\n\nLearn more: [SecurityBridge REST Push Interface](https://abap-experts.atlassian.net/wiki/spaces/SB/pages/4099309579/REST+Push+Interface)",
                       "instructions": [
                         {
+                          "type": "Markdown",
                           "parameters": {
-                            "label": "Use this value to configure as Tenant ID in the LogIngestionAPI credential.",
-                            "fillWith": [
-                              "TenantId"
-                            ]
-                          },
-                          "type": "CopyableLabel"
+                            "content": "#### Request\n| Field | Value |\n|---|---|\n| Method | `POST` |\n| URL | see steps 3 and 4 |\n\n#### Authentication\n| Field | Value |\n|---|---|\n| Auth Type | `Bearer Token` |\n| Response JSON token field | `access_token` |\n| Token request Body Type | `x-www-form-urlencoded` |\n\nToken request Headers: none. Main request Headers: `Content-Type` = `application/json`."
+                          }
                         },
                         {
+                          "type": "CopyableLabel",
                           "parameters": {
-                            "label": "Entra Application ID",
+                            "label": "Authorization URL",
+                            "fillWith": [
+                              "TenantId"
+                            ],
+                            "value": "[concat(environment().authentication.loginEndpoint, '{0}/oauth2/v2.0/token')]"
+                          }
+                        },
+                        {
+                          "type": "Markdown",
+                          "parameters": {
+                            "content": "#### Token request Body"
+                          }
+                        },
+                        {
+                          "type": "CopyableLabel",
+                          "parameters": {
+                            "label": "grant_type",
+                            "value": "client_credentials"
+                          }
+                        },
+                        {
+                          "type": "CopyableLabel",
+                          "parameters": {
+                            "label": "client_id",
                             "fillWith": [
                               "ApplicationId"
                             ],
-                            "placeholder": "Deploy push connector to get the Application ID"
-                          },
-                          "type": "CopyableLabel"
+                            "placeholder": "Deploy push connector resources (step 1) to get the Application ID"
+                          }
                         },
                         {
+                          "type": "CopyableLabel",
                           "parameters": {
-                            "label": "Entra Application Secret",
+                            "label": "client_secret",
                             "fillWith": [
                               "ApplicationSecret"
                             ],
-                            "placeholder": "Deploy push connector to get the Application Secret"
-                          },
-                          "type": "CopyableLabel"
+                            "placeholder": "Deploy push connector resources (step 1) to get the Application Secret"
+                          }
                         },
                         {
+                          "type": "CopyableLabel",
                           "parameters": {
-                            "label": "Use this value to configure the LogsIngestionURL parameter when deploying the IFlow.",
-                            "fillWith": [
-                              "DataCollectionEndpoint"
-                            ],
-                            "placeholder": "Deploy push connector to get the DCE URI"
-                          },
-                          "type": "CopyableLabel"
+                            "label": "scope",
+                            "value": "https://monitor.azure.com/.default"
+                          }
                         },
                         {
+                          "type": "Markdown",
                           "parameters": {
-                            "label": "DCR Immutable ID",
+                            "content": "#### Main request Headers"
+                          }
+                        },
+                        {
+                          "type": "CopyableLabel",
+                          "parameters": {
+                            "label": "Content-Type",
+                            "value": "application/json"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "title": "3. Configure the SIEM-REST channel for SecurityBridge events",
+                      "description": "Copy the URL that matches the target table into the **URL** field of the channel.",
+                      "instructions": [
+                        {
+                          "type": "CopyableLabel",
+                          "parameters": {
+                            "label": "URL for Microsoft Sentinel for SAP (ABAPAuditLog)",
                             "fillWith": [
+                              "DataCollectionEndpoint",
                               "DataCollectionRuleId"
                             ],
-                            "placeholder": "Deploy push connector to get the DCR ID"
-                          },
-                          "type": "CopyableLabel"
+                            "value": "{0}/dataCollectionRules/{1}/streams/SAP_ABAPAUDITLOG?api-version=2023-01-01",
+                            "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                          }
                         },
                         {
+                          "type": "CopyableLabel",
                           "parameters": {
-                            "label": "Sentinel for SAP Stream ID",
-                            "value": "SAP_ABAPAUDITLOG"
-                          },
-                          "type": "CopyableLabel"
+                            "label": "URL for SecurityBridge events (SecurityBridge_CL)",
+                            "fillWith": [
+                              "DataCollectionEndpoint",
+                              "DataCollectionRuleId"
+                            ],
+                            "value": "{0}/dataCollectionRules/{1}/streams/Custom-SecurityBridge_CL?api-version=2023-01-01",
+                            "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "title": "4. Configure the HyperLogging output channel",
+                      "description": "In the HyperLogging output channel (REST PUSH > Data Sources), copy each URL into the **API URL** of the data source with the same name.",
+                      "instructions": [
+                        {
+                          "type": "CopyableLabel",
+                          "parameters": {
+                            "label": "Security Audit Log (stored in ABAPAuditLog)",
+                            "fillWith": [
+                              "DataCollectionEndpoint",
+                              "DataCollectionRuleId"
+                            ],
+                            "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogSecurityAudit_CL?api-version=2023-01-01",
+                            "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                          }
                         },
                         {
+                          "type": "CopyableLabel",
                           "parameters": {
-                            "label": "SecurityBridge_CL Stream ID",
-                            "value": "Custom-SecurityBridge_CL"
-                          },
-                          "type": "CopyableLabel"
+                            "label": "System Log",
+                            "fillWith": [
+                              "DataCollectionEndpoint",
+                              "DataCollectionRuleId"
+                            ],
+                            "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogSystemLog_CL?api-version=2023-01-01",
+                            "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                          }
                         },
                         {
+                          "type": "CopyableLabel",
                           "parameters": {
-                            "label": "HyperLogging Security Audit Log Stream ID",
-                            "value": "Custom-SBHyperLogSecurityAudit_CL"
-                          },
-                          "type": "CopyableLabel"
+                            "label": "Table Log",
+                            "fillWith": [
+                              "DataCollectionEndpoint",
+                              "DataCollectionRuleId"
+                            ],
+                            "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogTableLog_CL?api-version=2023-01-01",
+                            "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                          }
                         },
                         {
+                          "type": "CopyableLabel",
                           "parameters": {
-                            "label": "HyperLogging System Log Stream ID",
-                            "value": "Custom-SBHyperLogSystemLog_CL"
-                          },
-                          "type": "CopyableLabel"
+                            "label": "Change Documents",
+                            "fillWith": [
+                              "DataCollectionEndpoint",
+                              "DataCollectionRuleId"
+                            ],
+                            "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogChangeDocs_CL?api-version=2023-01-01",
+                            "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                          }
                         },
                         {
+                          "type": "CopyableLabel",
                           "parameters": {
-                            "label": "HyperLogging Table Log Stream ID",
-                            "value": "Custom-SBHyperLogTableLog_CL"
-                          },
-                          "type": "CopyableLabel"
+                            "label": "Statistics",
+                            "fillWith": [
+                              "DataCollectionEndpoint",
+                              "DataCollectionRuleId"
+                            ],
+                            "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogStatistics_CL?api-version=2023-01-01",
+                            "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                          }
                         },
                         {
+                          "type": "CopyableLabel",
                           "parameters": {
-                            "label": "HyperLogging Change Documents Stream ID",
-                            "value": "Custom-SBHyperLogChangeDocs_CL"
-                          },
-                          "type": "CopyableLabel"
+                            "label": "HANA Audit Log",
+                            "fillWith": [
+                              "DataCollectionEndpoint",
+                              "DataCollectionRuleId"
+                            ],
+                            "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogHanaAudit_CL?api-version=2023-01-01",
+                            "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                          }
                         },
                         {
+                          "type": "CopyableLabel",
                           "parameters": {
-                            "label": "HyperLogging Statistics Stream ID",
-                            "value": "Custom-SBHyperLogStatistics_CL"
-                          },
-                          "type": "CopyableLabel"
+                            "label": "SecurityBridge Events",
+                            "fillWith": [
+                              "DataCollectionEndpoint",
+                              "DataCollectionRuleId"
+                            ],
+                            "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogEvents_CL?api-version=2023-01-01",
+                            "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                          }
                         },
                         {
+                          "type": "CopyableLabel",
                           "parameters": {
-                            "label": "HyperLogging HANA Audit Log Stream ID",
-                            "value": "Custom-SBHyperLogHanaAudit_CL"
-                          },
-                          "type": "CopyableLabel"
-                        },
-                        {
-                          "parameters": {
-                            "label": "HyperLogging Fiori Activity Log Stream ID",
-                            "value": "Custom-SBHyperLogFioriActivity_CL"
-                          },
-                          "type": "CopyableLabel"
-                        },
-                        {
-                          "parameters": {
-                            "label": "HyperLogging SecurityBridge Events Stream ID",
-                            "value": "Custom-SBHyperLogEvents_CL"
-                          },
-                          "type": "CopyableLabel"
+                            "label": "Fiori Activity Log",
+                            "fillWith": [
+                              "DataCollectionEndpoint",
+                              "DataCollectionRuleId"
+                            ],
+                            "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogFioriActivity_CL?api-version=2023-01-01",
+                            "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                          }
                         }
                       ]
                     }
@@ -1415,7 +1496,7 @@
                       },
                       {
                         "name": "DialogStep",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "Program",
@@ -1443,7 +1524,7 @@
                       },
                       {
                         "name": "StepCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "TransactionType",
@@ -1463,23 +1544,23 @@
                       },
                       {
                         "name": "ResponseTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "DatabaseCallCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "EndTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "CpuTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "DispatcherQueueTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "DialogStepKey",
@@ -1491,7 +1572,7 @@
                       },
                       {
                         "name": "TableLoadTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "TerminalId",
@@ -1507,175 +1588,175 @@
                       },
                       {
                         "name": "InputLength",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "OutputLength",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "MaxRoll",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "MaxPage",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "RollInCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "RollInTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "RollOutCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "RollOutTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "RolledOutMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "LockCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "LockTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "DirectReadCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "DirectReadTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "DirectReadRecordCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "DirectReadBufferedCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "SequentialReadCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "SequentialReadTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "SequentialReadRecordCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "SequentialReadBufferedCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "PhysicalReadCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "InsertCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "InsertTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "InsertRecordCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "PhysicalInsertCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "UpdateCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "UpdateTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "UpdateRecordCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "PhysicalUpdateCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "DeleteCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "DeleteTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "DeleteRecordCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "PhysicalDeleteCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "CommitTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "GenerateTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "ReportLoadTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "CuaLoadTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "ScreenLoadTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "DynamicSqlCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "QueueCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "QueueTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "DdicBufferTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "CpicCallCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "CpicCallTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "TablePoint",
@@ -1727,31 +1808,31 @@
                       },
                       {
                         "name": "DispatcherWaitTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "ReadTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "ChangeTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "DatabaseCallTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "RollTimeMsTotal",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "ProcessingTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "LoadTimeMsTotal",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "SortName",
@@ -1759,63 +1840,63 @@
                       },
                       {
                         "name": "ChangeCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "ReadCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "PhysicalChangeCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "PhysicalDirectReadCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "PhysicalCallCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "BufferedCallCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "RecordCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "AverageDbTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "AverageDirectReadTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "AverageSequentialReadTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "AverageUpdateTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "AverageInsertTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "AverageDeleteTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "ByteCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "AverageByteCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "UpdateKey",
@@ -1823,23 +1904,23 @@
                       },
                       {
                         "name": "MemorySumBytes",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "PrivateMemorySumBytes",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "UsedMemoryBytes",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "MaxMemoryBytes",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "MaxMemoryBytesForDialog",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "PrivateMode",
@@ -1851,43 +1932,43 @@
                       },
                       {
                         "name": "MaxMemorySumBytes",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "PrivateModeCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "RestartCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "TimeInWorkProcessMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "GuiTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "GuiRoundTripCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "GuiNetTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "DatabaseProcedureTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "DatabaseProcedureCallCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "SLICount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "ConnectionName",
@@ -1911,15 +1992,15 @@
                       },
                       {
                         "name": "VmCpuTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "VmElapsedTimeMs",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "VmCallCount",
-                        "type": "long"
+                        "type": "string"
                       },
                       {
                         "name": "NoGuiTime",
@@ -2426,7 +2507,7 @@
                     "destinations": [
                       "clv2ws1"
                     ],
-                    "transformKql": "source\n| extend TimeGenerated = now()\n| project\n    TimeGenerated,\n    BusinessEvent,\n    action,\n    attribute1,\n    attribute2,\n    attribute3,\n    attribute4,\n    attribute5,\n    client,\n    EventdateISO8601,\n    Eventdatetimestamp,\n    Eventtime,\n    Eventdate,\n    RecdateISO8601,\n    message,\n    Listener,\n    Program,\n    severity,\n    DataSource,\n    RawDatastructure,\n    Agent,\n    triggeringTA,\n    triggeringTerminal,\n    Terminal,\n    User,\n    UserGroup,\n    UserType,\n    User_Full,\n    UPN,\n    IP,\n    FQDN,\n    AppServerName,\n    PGUID,\n    ReferenceUser,\n    StagingLevel,\n    BContact_Mail,\n    BContact_name,\n    PContact_Mail,\n    PContact_name,\n    guid",
+                    "transformKql": "source\n| extend TimeGenerated = iff(isnull(EventdateISO8601), now(), EventdateISO8601)\n| project\n    TimeGenerated,\n    BusinessEvent,\n    action,\n    attribute1,\n    attribute2,\n    attribute3,\n    attribute4,\n    attribute5,\n    client,\n    EventdateISO8601,\n    Eventdatetimestamp,\n    Eventtime,\n    Eventdate,\n    RecdateISO8601,\n    message,\n    Listener,\n    Program,\n    severity,\n    DataSource,\n    RawDatastructure,\n    Agent,\n    triggeringTA,\n    triggeringTerminal,\n    Terminal,\n    User,\n    UserGroup,\n    UserType,\n    User_Full,\n    UPN,\n    IP,\n    FQDN,\n    AppServerName,\n    PGUID,\n    ReferenceUser,\n    StagingLevel,\n    BContact_Mail,\n    BContact_name,\n    PContact_Mail,\n    PContact_name,\n    guid",
                     "outputStream": "Custom-SecurityBridge_CL"
                   },
                   {
@@ -2436,8 +2517,8 @@
                     "destinations": [
                       "clv2ws1"
                     ],
-                    "transformKql": "source\n| extend TimeGenerated = iff(isnull(TimeGenerated), now(), TimeGenerated)",
-                    "outputStream": "Custom-SBHyperLogSecurityAudit_CL"
+                    "transformKql": "source\n| extend TimeGenerated = iff(isnull(TimeGenerated), now(), TimeGenerated)\n| extend SystemId = Sapsys, ClientId = AlgClient, User = AlgUser, TransactionCode = AlgTransactionCode, AbapProgramName = AlgProgram,\n    AuditClassId = toreal(SubClasId), MessageId = strcat(AlgAreaCode, AlgSubId), MessageClass = AlgAreaCode, MessageText = AlgTextResolved,\n    AlertSeverity = toreal(RsauSeverity), AlertSeverityText = SeverityText, SapProcessType = AlgTaskType, SapWorkProcessName = AlgTaskNumber,\n    TerminalIpV6 = AlgTerminal, SalDateChar8 = AlgDate, SalTimeChar6 = AlgTime,\n    Variable1 = Param1, Variable2 = Param2, Variable3 = Param3, Variable4 = Param4,\n    Instance = AlgInstance, SystemNumber = extract(@\"_(\\d+)$\", 1, AlgInstance), Host = AlgServerName, Computer = AlgServerName,\n    MonitorShortName = MessageSubclass, UpdatedOn = TimeGenerated, SourceSystem = \"SecurityBridge HyperLogging\"\n| project TimeGenerated, UpdatedOn, SystemId, Instance, SystemNumber, ClientId, User, TransactionCode, AbapProgramName, AuditClassId,\n    MessageId, MessageClass, MessageText, AlertSeverity, AlertSeverityText, SapProcessType, SapWorkProcessName, TerminalIpV6,\n    SalDateChar8, SalTimeChar6, Variable1, Variable2, Variable3, Variable4, Host, Computer, MonitorShortName, SourceSystem",
+                    "outputStream": "Microsoft-ABAPAuditLog"
                   },
                   {
                     "streams": [
@@ -2476,7 +2557,7 @@
                     "destinations": [
                       "clv2ws1"
                     ],
-                    "transformKql": "source\n| extend TimeGenerated = iff(isnull(TimeGenerated), now(), TimeGenerated)",
+                    "transformKql": "source\n| extend TimeGenerated = iff(isnull(TimeGenerated), now(), TimeGenerated)\n// SAP sends numeric statistics values as strings: convert them to the long columns of the table\n| extend DialogStep = tolong(DialogStep), StepCount = tolong(StepCount), ResponseTimeMs = tolong(ResponseTimeMs), DatabaseCallCount = tolong(DatabaseCallCount), EndTimeMs = tolong(EndTimeMs), CpuTimeMs = tolong(CpuTimeMs), DispatcherQueueTimeMs = tolong(DispatcherQueueTimeMs), TableLoadTimeMs = tolong(TableLoadTimeMs), InputLength = tolong(InputLength), OutputLength = tolong(OutputLength), MaxRoll = tolong(MaxRoll), MaxPage = tolong(MaxPage), RollInCount = tolong(RollInCount), RollInTimeMs = tolong(RollInTimeMs), RollOutCount = tolong(RollOutCount), RollOutTimeMs = tolong(RollOutTimeMs), RolledOutMs = tolong(RolledOutMs), LockCount = tolong(LockCount), LockTimeMs = tolong(LockTimeMs), DirectReadCount = tolong(DirectReadCount), DirectReadTimeMs = tolong(DirectReadTimeMs), DirectReadRecordCount = tolong(DirectReadRecordCount), DirectReadBufferedCount = tolong(DirectReadBufferedCount), SequentialReadCount = tolong(SequentialReadCount), SequentialReadTimeMs = tolong(SequentialReadTimeMs), SequentialReadRecordCount = tolong(SequentialReadRecordCount), SequentialReadBufferedCount = tolong(SequentialReadBufferedCount), PhysicalReadCount = tolong(PhysicalReadCount), InsertCount = tolong(InsertCount), InsertTimeMs = tolong(InsertTimeMs), InsertRecordCount = tolong(InsertRecordCount), PhysicalInsertCount = tolong(PhysicalInsertCount), UpdateCount = tolong(UpdateCount), UpdateTimeMs = tolong(UpdateTimeMs), UpdateRecordCount = tolong(UpdateRecordCount), PhysicalUpdateCount = tolong(PhysicalUpdateCount), DeleteCount = tolong(DeleteCount), DeleteTimeMs = tolong(DeleteTimeMs), DeleteRecordCount = tolong(DeleteRecordCount), PhysicalDeleteCount = tolong(PhysicalDeleteCount), CommitTimeMs = tolong(CommitTimeMs), GenerateTimeMs = tolong(GenerateTimeMs), ReportLoadTimeMs = tolong(ReportLoadTimeMs), CuaLoadTimeMs = tolong(CuaLoadTimeMs), ScreenLoadTimeMs = tolong(ScreenLoadTimeMs), DynamicSqlCount = tolong(DynamicSqlCount), QueueCount = tolong(QueueCount), QueueTimeMs = tolong(QueueTimeMs), DdicBufferTimeMs = tolong(DdicBufferTimeMs), CpicCallCount = tolong(CpicCallCount), CpicCallTimeMs = tolong(CpicCallTimeMs), DispatcherWaitTimeMs = tolong(DispatcherWaitTimeMs), ReadTimeMs = tolong(ReadTimeMs), ChangeTimeMs = tolong(ChangeTimeMs), DatabaseCallTimeMs = tolong(DatabaseCallTimeMs), RollTimeMsTotal = tolong(RollTimeMsTotal), ProcessingTimeMs = tolong(ProcessingTimeMs), LoadTimeMsTotal = tolong(LoadTimeMsTotal), ChangeCount = tolong(ChangeCount), ReadCount = tolong(ReadCount), PhysicalChangeCount = tolong(PhysicalChangeCount), PhysicalDirectReadCount = tolong(PhysicalDirectReadCount), PhysicalCallCount = tolong(PhysicalCallCount), BufferedCallCount = tolong(BufferedCallCount), RecordCount = tolong(RecordCount), AverageDbTimeMs = tolong(AverageDbTimeMs), AverageDirectReadTimeMs = tolong(AverageDirectReadTimeMs), AverageSequentialReadTimeMs = tolong(AverageSequentialReadTimeMs), AverageUpdateTimeMs = tolong(AverageUpdateTimeMs), AverageInsertTimeMs = tolong(AverageInsertTimeMs), AverageDeleteTimeMs = tolong(AverageDeleteTimeMs), ByteCount = tolong(ByteCount), AverageByteCount = tolong(AverageByteCount), MemorySumBytes = tolong(MemorySumBytes), PrivateMemorySumBytes = tolong(PrivateMemorySumBytes), UsedMemoryBytes = tolong(UsedMemoryBytes), MaxMemoryBytes = tolong(MaxMemoryBytes), MaxMemoryBytesForDialog = tolong(MaxMemoryBytesForDialog), MaxMemorySumBytes = tolong(MaxMemorySumBytes), PrivateModeCount = tolong(PrivateModeCount), RestartCount = tolong(RestartCount), TimeInWorkProcessMs = tolong(TimeInWorkProcessMs), GuiTimeMs = tolong(GuiTimeMs), GuiRoundTripCount = tolong(GuiRoundTripCount), GuiNetTimeMs = tolong(GuiNetTimeMs), DatabaseProcedureTimeMs = tolong(DatabaseProcedureTimeMs), DatabaseProcedureCallCount = tolong(DatabaseProcedureCallCount), SLICount = tolong(SLICount), VmCpuTimeMs = tolong(VmCpuTimeMs), VmElapsedTimeMs = tolong(VmElapsedTimeMs), VmCallCount = tolong(VmCallCount)",
                     "outputStream": "Custom-SBHyperLogStatistics_CL"
                   },
                   {
@@ -3335,173 +3416,6 @@
               }
             },
             {
-              "name": "SBHyperLogSecurityAudit_CL",
-              "apiVersion": "2022-10-01",
-              "type": "Microsoft.OperationalInsights/workspaces/tables",
-              "location": "[parameters('workspace-location')]",
-              "kind": null,
-              "properties": {
-                "schema": {
-                  "name": "SBHyperLogSecurityAudit_CL",
-                  "description": "SecurityBridge HyperLogging - Security Audit Log",
-                  "columns": [
-                    {
-                      "name": "TimeGenerated",
-                      "type": "datetime"
-                    },
-                    {
-                      "name": "Mandt",
-                      "type": "string"
-                    },
-                    {
-                      "name": "Guid",
-                      "type": "string"
-                    },
-                    {
-                      "name": "SessionGuid",
-                      "type": "string"
-                    },
-                    {
-                      "name": "Sapsys",
-                      "type": "string"
-                    },
-                    {
-                      "name": "Aedat",
-                      "type": "string"
-                    },
-                    {
-                      "name": "Aezeit",
-                      "type": "string"
-                    },
-                    {
-                      "name": "Aenam",
-                      "type": "string"
-                    },
-                    {
-                      "name": "AlgServerName",
-                      "type": "string"
-                    },
-                    {
-                      "name": "AlgInstance",
-                      "type": "string"
-                    },
-                    {
-                      "name": "AlgDate",
-                      "type": "string"
-                    },
-                    {
-                      "name": "AlgTime",
-                      "type": "string"
-                    },
-                    {
-                      "name": "AlgClient",
-                      "type": "string"
-                    },
-                    {
-                      "name": "AlgUser",
-                      "type": "string"
-                    },
-                    {
-                      "name": "AlgTerminal",
-                      "type": "string"
-                    },
-                    {
-                      "name": "AlgTransactionCode",
-                      "type": "string"
-                    },
-                    {
-                      "name": "AlgProgram",
-                      "type": "string"
-                    },
-                    {
-                      "name": "AlgAreaCode",
-                      "type": "string"
-                    },
-                    {
-                      "name": "AlgSubId",
-                      "type": "string"
-                    },
-                    {
-                      "name": "MessageSubclass",
-                      "type": "string"
-                    },
-                    {
-                      "name": "SeverityText",
-                      "type": "string"
-                    },
-                    {
-                      "name": "AlgMessageTemplate",
-                      "type": "string"
-                    },
-                    {
-                      "name": "AlgFileNumber",
-                      "type": "string"
-                    },
-                    {
-                      "name": "AlgFileOffset",
-                      "type": "string"
-                    },
-                    {
-                      "name": "AlgTaskType",
-                      "type": "string"
-                    },
-                    {
-                      "name": "AlgTaskNumber",
-                      "type": "string"
-                    },
-                    {
-                      "name": "Param1",
-                      "type": "string"
-                    },
-                    {
-                      "name": "Param2",
-                      "type": "string"
-                    },
-                    {
-                      "name": "Param3",
-                      "type": "string"
-                    },
-                    {
-                      "name": "Param4",
-                      "type": "string"
-                    },
-                    {
-                      "name": "RsauSeverity",
-                      "type": "string"
-                    },
-                    {
-                      "name": "AlgTextResolved",
-                      "type": "string"
-                    },
-                    {
-                      "name": "SubClasId",
-                      "type": "string"
-                    },
-                    {
-                      "name": "Timestamp",
-                      "type": "string"
-                    },
-                    {
-                      "name": "AlgTextImproved",
-                      "type": "string"
-                    },
-                    {
-                      "name": "SbSeverity",
-                      "type": "string"
-                    },
-                    {
-                      "name": "SbRiskDescr",
-                      "type": "string"
-                    },
-                    {
-                      "name": "SessionLink",
-                      "type": "string"
-                    }
-                  ]
-                }
-              }
-            },
-            {
               "name": "SBHyperLogStatistics_CL",
               "apiVersion": "2022-10-01",
               "type": "Microsoft.OperationalInsights/workspaces/tables",
@@ -4341,68 +4255,64 @@
           "graphQueriesTableName": "ABAPAuditLog",
           "graphQueries": [
             {
-              "metricName": "Total events received",
-              "legend": "SAP_SID",
-              "baseQuery": "{{graphQueriesTableName}} | project TimeGenerated, SAP_SID= SystemUniqueId"
+              "metricName": "ABAPAuditLog records received",
+              "legend": "ABAPAuditLog",
+              "baseQuery": "ABAPAuditLog | where SourceSystem != \"SecurityBridge HyperLogging\" | project TimeGenerated = ingestion_time()"
             },
             {
-              "metricName": "Total SecurityBridge events received",
+              "metricName": "ABAPAuditLog (HyperLogging) records received",
+              "legend": "ABAPAuditLog (HyperLogging)",
+              "baseQuery": "ABAPAuditLog | where SourceSystem == \"SecurityBridge HyperLogging\" | project TimeGenerated = ingestion_time()"
+            },
+            {
+              "metricName": "SecurityBridge_CL records received",
               "legend": "SecurityBridge_CL",
-              "baseQuery": "SecurityBridge_CL"
+              "baseQuery": "SecurityBridge_CL | project TimeGenerated = ingestion_time()"
             },
             {
-              "metricName": "Total HyperLogging Security Audit Log records received",
-              "legend": "SBHyperLogSecurityAudit_CL",
-              "baseQuery": "SBHyperLogSecurityAudit_CL"
+              "metricName": "HyperLogging System Log records received",
+              "legend": "HyperLogging System Log",
+              "baseQuery": "SBHyperLogSystemLog_CL | project TimeGenerated = ingestion_time()"
             },
             {
-              "metricName": "Total HyperLogging System Log records received",
-              "legend": "SBHyperLogSystemLog_CL",
-              "baseQuery": "SBHyperLogSystemLog_CL"
+              "metricName": "HyperLogging Table Log records received",
+              "legend": "HyperLogging Table Log",
+              "baseQuery": "SBHyperLogTableLog_CL | project TimeGenerated = ingestion_time()"
             },
             {
-              "metricName": "Total HyperLogging Table Log records received",
-              "legend": "SBHyperLogTableLog_CL",
-              "baseQuery": "SBHyperLogTableLog_CL"
+              "metricName": "HyperLogging Change Documents records received",
+              "legend": "HyperLogging Change Documents",
+              "baseQuery": "SBHyperLogChangeDocs_CL | project TimeGenerated = ingestion_time()"
             },
             {
-              "metricName": "Total HyperLogging Change Documents records received",
-              "legend": "SBHyperLogChangeDocs_CL",
-              "baseQuery": "SBHyperLogChangeDocs_CL"
+              "metricName": "HyperLogging Statistics records received",
+              "legend": "HyperLogging Statistics",
+              "baseQuery": "SBHyperLogStatistics_CL | project TimeGenerated = ingestion_time()"
             },
             {
-              "metricName": "Total HyperLogging Statistics records received",
-              "legend": "SBHyperLogStatistics_CL",
-              "baseQuery": "SBHyperLogStatistics_CL"
+              "metricName": "HyperLogging HANA Audit Log records received",
+              "legend": "HyperLogging HANA Audit Log",
+              "baseQuery": "SBHyperLogHanaAudit_CL | project TimeGenerated = ingestion_time()"
             },
             {
-              "metricName": "Total HyperLogging HANA Audit Log records received",
-              "legend": "SBHyperLogHanaAudit_CL",
-              "baseQuery": "SBHyperLogHanaAudit_CL"
+              "metricName": "HyperLogging Fiori Activity Log records received",
+              "legend": "HyperLogging Fiori Activity Log",
+              "baseQuery": "SBHyperLogFioriActivity_CL | project TimeGenerated = ingestion_time()"
             },
             {
-              "metricName": "Total HyperLogging Fiori Activity Log records received",
-              "legend": "SBHyperLogFioriActivity_CL",
-              "baseQuery": "SBHyperLogFioriActivity_CL"
-            },
-            {
-              "metricName": "Total HyperLogging SecurityBridge Events records received",
-              "legend": "SBHyperLogEvents_CL",
-              "baseQuery": "SBHyperLogEvents_CL"
+              "metricName": "HyperLogging SecurityBridge Events records received",
+              "legend": "HyperLogging SecurityBridge Events",
+              "baseQuery": "SBHyperLogEvents_CL | project TimeGenerated = ingestion_time()"
             }
           ],
           "sampleQueries": [
             {
               "description": "Get Sample Events",
-              "query": "{{graphQueriesTableName}}\n | take 10"
+              "query": "ABAPAuditLog\n | take 10"
             },
             {
               "description": "Get Sample SecurityBridge Events",
               "query": "SecurityBridge_CL\n | take 10"
-            },
-            {
-              "description": "Get Sample HyperLogging Security Audit Log Records",
-              "query": "SBHyperLogSecurityAudit_CL\n | take 10"
             },
             {
               "description": "Get Sample HyperLogging System Log Records",
@@ -4435,44 +4345,44 @@
           ],
           "dataTypes": [
             {
-              "name": "{{graphQueriesTableName}}",
-              "lastDataReceivedQuery": "{{graphQueriesTableName}}\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+              "name": "ABAPAuditLog",
+              "lastDataReceivedQuery": "ABAPAuditLog | where SourceSystem != \"SecurityBridge HyperLogging\"\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
+            },
+            {
+              "name": "ABAPAuditLog (HyperLogging Security Audit Log)",
+              "lastDataReceivedQuery": "ABAPAuditLog | where SourceSystem == \"SecurityBridge HyperLogging\"\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
             },
             {
               "name": "SecurityBridge_CL",
-              "lastDataReceivedQuery": "SecurityBridge_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
-            },
-            {
-              "name": "SBHyperLogSecurityAudit_CL",
-              "lastDataReceivedQuery": "SBHyperLogSecurityAudit_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+              "lastDataReceivedQuery": "SecurityBridge_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
             },
             {
               "name": "SBHyperLogSystemLog_CL",
-              "lastDataReceivedQuery": "SBHyperLogSystemLog_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+              "lastDataReceivedQuery": "SBHyperLogSystemLog_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
             },
             {
               "name": "SBHyperLogTableLog_CL",
-              "lastDataReceivedQuery": "SBHyperLogTableLog_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+              "lastDataReceivedQuery": "SBHyperLogTableLog_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
             },
             {
               "name": "SBHyperLogChangeDocs_CL",
-              "lastDataReceivedQuery": "SBHyperLogChangeDocs_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+              "lastDataReceivedQuery": "SBHyperLogChangeDocs_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
             },
             {
               "name": "SBHyperLogStatistics_CL",
-              "lastDataReceivedQuery": "SBHyperLogStatistics_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+              "lastDataReceivedQuery": "SBHyperLogStatistics_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
             },
             {
               "name": "SBHyperLogHanaAudit_CL",
-              "lastDataReceivedQuery": "SBHyperLogHanaAudit_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+              "lastDataReceivedQuery": "SBHyperLogHanaAudit_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
             },
             {
               "name": "SBHyperLogFioriActivity_CL",
-              "lastDataReceivedQuery": "SBHyperLogFioriActivity_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+              "lastDataReceivedQuery": "SBHyperLogFioriActivity_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
             },
             {
               "name": "SBHyperLogEvents_CL",
-              "lastDataReceivedQuery": "SBHyperLogEvents_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+              "lastDataReceivedQuery": "SBHyperLogEvents_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
             }
           ],
           "connectivityCriteria": [
@@ -4494,15 +4404,6 @@
                   "write": true,
                   "read": true,
                   "delete": true
-                }
-              },
-              {
-                "provider": "Microsoft.OperationalInsights/workspaces/sharedKeys",
-                "permissionsDisplayText": "Read permissions to shared keys for the workspace are required. [See the documentation to learn more about workspace keys](https://docs.microsoft.com/azure/azure-monitor/platform/agent-windows#obtain-workspace-id-and-key)",
-                "providerDisplayName": "Keys",
-                "scope": "Workspace",
-                "requiredPermissions": {
-                  "action": true
                 }
               }
             ],
@@ -4538,127 +4439,209 @@
               ]
             },
             {
-              "title": "2. Maintain the data collection endpoint details and authentication info in SecurityBridge",
-              "description": "Share the data collection endpoint URL and authentication info with the SecurityBridge administrator to configure the Securitybridge to send data to the data collection endpoint.\n\nLearn more from our KB Page https://abap-experts.atlassian.net/wiki/spaces/SB/pages/4099309579/REST+Push+Interface",
+              "title": "2. Configure the authentication in SecurityBridge",
+              "description": "Use the same authentication settings for the SIEM-REST channel (events) and for the HyperLogging output channel. Copy each value into the field of the same name in the SecurityBridge REST Push configuration.\n\nLearn more: [SecurityBridge REST Push Interface](https://abap-experts.atlassian.net/wiki/spaces/SB/pages/4099309579/REST+Push+Interface)",
               "instructions": [
                 {
+                  "type": "Markdown",
                   "parameters": {
-                    "label": "Use this value to configure as Tenant ID in the LogIngestionAPI credential.",
-                    "fillWith": [
-                      "TenantId"
-                    ]
-                  },
-                  "type": "CopyableLabel"
+                    "content": "#### Request\n| Field | Value |\n|---|---|\n| Method | `POST` |\n| URL | see steps 3 and 4 |\n\n#### Authentication\n| Field | Value |\n|---|---|\n| Auth Type | `Bearer Token` |\n| Response JSON token field | `access_token` |\n| Token request Body Type | `x-www-form-urlencoded` |\n\nToken request Headers: none. Main request Headers: `Content-Type` = `application/json`."
+                  }
                 },
                 {
+                  "type": "CopyableLabel",
                   "parameters": {
-                    "label": "Entra Application ID",
+                    "label": "Authorization URL",
+                    "fillWith": [
+                      "TenantId"
+                    ],
+                    "value": "[concat(environment().authentication.loginEndpoint, '{0}/oauth2/v2.0/token')]"
+                  }
+                },
+                {
+                  "type": "Markdown",
+                  "parameters": {
+                    "content": "#### Token request Body"
+                  }
+                },
+                {
+                  "type": "CopyableLabel",
+                  "parameters": {
+                    "label": "grant_type",
+                    "value": "client_credentials"
+                  }
+                },
+                {
+                  "type": "CopyableLabel",
+                  "parameters": {
+                    "label": "client_id",
                     "fillWith": [
                       "ApplicationId"
                     ],
-                    "placeholder": "Deploy push connector to get the Application ID"
-                  },
-                  "type": "CopyableLabel"
+                    "placeholder": "Deploy push connector resources (step 1) to get the Application ID"
+                  }
                 },
                 {
+                  "type": "CopyableLabel",
                   "parameters": {
-                    "label": "Entra Application Secret",
+                    "label": "client_secret",
                     "fillWith": [
                       "ApplicationSecret"
                     ],
-                    "placeholder": "Deploy push connector to get the Application Secret"
-                  },
-                  "type": "CopyableLabel"
+                    "placeholder": "Deploy push connector resources (step 1) to get the Application Secret"
+                  }
                 },
                 {
+                  "type": "CopyableLabel",
                   "parameters": {
-                    "label": "Use this value to configure the LogsIngestionURL parameter when deploying the IFlow.",
-                    "fillWith": [
-                      "DataCollectionEndpoint"
-                    ],
-                    "placeholder": "Deploy push connector to get the DCE URI"
-                  },
-                  "type": "CopyableLabel"
+                    "label": "scope",
+                    "value": "https://monitor.azure.com/.default"
+                  }
                 },
                 {
+                  "type": "Markdown",
                   "parameters": {
-                    "label": "DCR Immutable ID",
+                    "content": "#### Main request Headers"
+                  }
+                },
+                {
+                  "type": "CopyableLabel",
+                  "parameters": {
+                    "label": "Content-Type",
+                    "value": "application/json"
+                  }
+                }
+              ]
+            },
+            {
+              "title": "3. Configure the SIEM-REST channel for SecurityBridge events",
+              "description": "Copy the URL that matches the target table into the **URL** field of the channel.",
+              "instructions": [
+                {
+                  "type": "CopyableLabel",
+                  "parameters": {
+                    "label": "URL for Microsoft Sentinel for SAP (ABAPAuditLog)",
                     "fillWith": [
+                      "DataCollectionEndpoint",
                       "DataCollectionRuleId"
                     ],
-                    "placeholder": "Deploy push connector to get the DCR ID"
-                  },
-                  "type": "CopyableLabel"
+                    "value": "{0}/dataCollectionRules/{1}/streams/SAP_ABAPAUDITLOG?api-version=2023-01-01",
+                    "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                  }
                 },
                 {
+                  "type": "CopyableLabel",
                   "parameters": {
-                    "label": "Sentinel for SAP Stream ID",
-                    "value": "SAP_ABAPAUDITLOG"
-                  },
-                  "type": "CopyableLabel"
+                    "label": "URL for SecurityBridge events (SecurityBridge_CL)",
+                    "fillWith": [
+                      "DataCollectionEndpoint",
+                      "DataCollectionRuleId"
+                    ],
+                    "value": "{0}/dataCollectionRules/{1}/streams/Custom-SecurityBridge_CL?api-version=2023-01-01",
+                    "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                  }
+                }
+              ]
+            },
+            {
+              "title": "4. Configure the HyperLogging output channel",
+              "description": "In the HyperLogging output channel (REST PUSH > Data Sources), copy each URL into the **API URL** of the data source with the same name.",
+              "instructions": [
+                {
+                  "type": "CopyableLabel",
+                  "parameters": {
+                    "label": "Security Audit Log (stored in ABAPAuditLog)",
+                    "fillWith": [
+                      "DataCollectionEndpoint",
+                      "DataCollectionRuleId"
+                    ],
+                    "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogSecurityAudit_CL?api-version=2023-01-01",
+                    "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                  }
                 },
                 {
+                  "type": "CopyableLabel",
                   "parameters": {
-                    "label": "SecurityBridge_CL Stream ID",
-                    "value": "Custom-SecurityBridge_CL"
-                  },
-                  "type": "CopyableLabel"
+                    "label": "System Log",
+                    "fillWith": [
+                      "DataCollectionEndpoint",
+                      "DataCollectionRuleId"
+                    ],
+                    "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogSystemLog_CL?api-version=2023-01-01",
+                    "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                  }
                 },
                 {
+                  "type": "CopyableLabel",
                   "parameters": {
-                    "label": "HyperLogging Security Audit Log Stream ID",
-                    "value": "Custom-SBHyperLogSecurityAudit_CL"
-                  },
-                  "type": "CopyableLabel"
+                    "label": "Table Log",
+                    "fillWith": [
+                      "DataCollectionEndpoint",
+                      "DataCollectionRuleId"
+                    ],
+                    "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogTableLog_CL?api-version=2023-01-01",
+                    "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                  }
                 },
                 {
+                  "type": "CopyableLabel",
                   "parameters": {
-                    "label": "HyperLogging System Log Stream ID",
-                    "value": "Custom-SBHyperLogSystemLog_CL"
-                  },
-                  "type": "CopyableLabel"
+                    "label": "Change Documents",
+                    "fillWith": [
+                      "DataCollectionEndpoint",
+                      "DataCollectionRuleId"
+                    ],
+                    "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogChangeDocs_CL?api-version=2023-01-01",
+                    "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                  }
                 },
                 {
+                  "type": "CopyableLabel",
                   "parameters": {
-                    "label": "HyperLogging Table Log Stream ID",
-                    "value": "Custom-SBHyperLogTableLog_CL"
-                  },
-                  "type": "CopyableLabel"
+                    "label": "Statistics",
+                    "fillWith": [
+                      "DataCollectionEndpoint",
+                      "DataCollectionRuleId"
+                    ],
+                    "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogStatistics_CL?api-version=2023-01-01",
+                    "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                  }
                 },
                 {
+                  "type": "CopyableLabel",
                   "parameters": {
-                    "label": "HyperLogging Change Documents Stream ID",
-                    "value": "Custom-SBHyperLogChangeDocs_CL"
-                  },
-                  "type": "CopyableLabel"
+                    "label": "HANA Audit Log",
+                    "fillWith": [
+                      "DataCollectionEndpoint",
+                      "DataCollectionRuleId"
+                    ],
+                    "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogHanaAudit_CL?api-version=2023-01-01",
+                    "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                  }
                 },
                 {
+                  "type": "CopyableLabel",
                   "parameters": {
-                    "label": "HyperLogging Statistics Stream ID",
-                    "value": "Custom-SBHyperLogStatistics_CL"
-                  },
-                  "type": "CopyableLabel"
+                    "label": "SecurityBridge Events",
+                    "fillWith": [
+                      "DataCollectionEndpoint",
+                      "DataCollectionRuleId"
+                    ],
+                    "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogEvents_CL?api-version=2023-01-01",
+                    "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                  }
                 },
                 {
+                  "type": "CopyableLabel",
                   "parameters": {
-                    "label": "HyperLogging HANA Audit Log Stream ID",
-                    "value": "Custom-SBHyperLogHanaAudit_CL"
-                  },
-                  "type": "CopyableLabel"
-                },
-                {
-                  "parameters": {
-                    "label": "HyperLogging Fiori Activity Log Stream ID",
-                    "value": "Custom-SBHyperLogFioriActivity_CL"
-                  },
-                  "type": "CopyableLabel"
-                },
-                {
-                  "parameters": {
-                    "label": "HyperLogging SecurityBridge Events Stream ID",
-                    "value": "Custom-SBHyperLogEvents_CL"
-                  },
-                  "type": "CopyableLabel"
+                    "label": "Fiori Activity Log",
+                    "fillWith": [
+                      "DataCollectionEndpoint",
+                      "DataCollectionRuleId"
+                    ],
+                    "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogFioriActivity_CL?api-version=2023-01-01",
+                    "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                  }
                 }
               ]
             }
@@ -4829,7 +4812,7 @@
         "contentSchemaVersion": "3.0.0",
         "displayName": "SecurityBridge App",
         "publisherDisplayName": "SecurityBridge",
-        "descriptionHtml": "<p><strong>Note:</strong> Please refer to the following before installing the solution:</p>\n<p>• Review the solution <a href=\"https://github.com/Azure/Azure-Sentinel/tree/master/Solutions/SecurityBridge%20App/ReleaseNotes.md\">Release Notes</a></p>\n<p>• There may be <a href=\"https://aka.ms/sentinelsolutionsknownissues\">known issues</a> pertaining to this Solution, please refer to them before installing.</p>\n<p>The <a href=\"https://securitybridge.com/\">SecurityBridge App</a> solution provides the capability to ingest SecurityBridge Threat Detection events from all on-premise and cloud based SAP instances into Microsoft Sentinel.</p>\n<p>This solution is dependent on the Custom logs via AMA connector to collect the logs. The Custom logs solution will be installed as part of this solution installation.</p>\n<p><strong>NOTE</strong>: Microsoft recommends installation of Custom logs via AMA Connector. Legacy connector uses the Log Analytics agent which were deprecated on <strong>Aug 31, 2024.</strong> Using MMA and AMA on same machine can cause log duplication and extra ingestion cost <a href=\"https://learn.microsoft.com/azure/sentinel/ama-migrate?WT.mc_id=Portal-fx\">more details</a>.</p>\n<p><strong>Data Connectors:</strong> 1, <strong>Workbooks:</strong> 1, <strong>Analytic Rules:</strong> 1</p>\n<p><a href=\"https://aka.ms/azuresentinel\">Learn more about Microsoft Sentinel</a> | <a href=\"https://aka.ms/azuresentinelsolutionsdoc\">Learn more about Solutions</a></p>\n",
+        "descriptionHtml": "<p><strong>Note:</strong> Please refer to the following before installing the solution:</p>\n<p>• Review the solution <a href=\"https://github.com/Azure/Azure-Sentinel/tree/master/Solutions/SecurityBridge%20App/ReleaseNotes.md\">Release Notes</a></p>\n<p>• There may be <a href=\"https://aka.ms/sentinelsolutionsknownissues\">known issues</a> pertaining to this Solution, please refer to them before installing.</p>\n<p>The <a href=\"https://securitybridge.com/\">SecurityBridge App</a> solution ingests SecurityBridge Threat Detection events and HyperLogging session data from all on-premise and cloud based SAP instances into Microsoft Sentinel.</p>\n<p>Data is pushed by SecurityBridge through the Azure Monitor Logs Ingestion API into the SecurityBridge_CL table, the ABAPAuditLog table of Microsoft Sentinel for SAP and one SBHyperLog*_CL table per HyperLogging data source. The solution includes the push data connector, an analytic rule for critical events and a workbook.</p>\n<p><strong>Data Connectors:</strong> 1, <strong>Workbooks:</strong> 1, <strong>Analytic Rules:</strong> 1</p>\n<p><a href=\"https://aka.ms/azuresentinel\">Learn more about Microsoft Sentinel</a> | <a href=\"https://aka.ms/azuresentinelsolutionsdoc\">Learn more about Solutions</a></p>\n",
         "contentKind": "Solution",
         "contentProductId": "[variables('_solutioncontentProductId')]",
         "id": "[variables('_solutioncontentProductId')]",
@@ -4877,7 +4860,7 @@
         ],
         "categories": {
           "domains": [
-            "Security - Network"
+            "Security - Threat Protection"
           ],
           "verticals": [
             "Finance"

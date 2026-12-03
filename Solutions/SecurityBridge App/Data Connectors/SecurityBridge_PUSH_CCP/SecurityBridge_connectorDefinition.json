@@ -14,68 +14,64 @@
             "graphQueriesTableName": "ABAPAuditLog",
             "graphQueries": [
                 {
-                    "metricName": "Total events received",
-                    "legend": "SAP_SID",
-                    "baseQuery": "{{graphQueriesTableName}} | project TimeGenerated, SAP_SID= SystemUniqueId"
+                    "metricName": "ABAPAuditLog records received",
+                    "legend": "ABAPAuditLog",
+                    "baseQuery": "ABAPAuditLog | where SourceSystem != \"SecurityBridge HyperLogging\" | project TimeGenerated = ingestion_time()"
                 },
                 {
-                    "metricName": "Total SecurityBridge events received",
+                    "metricName": "ABAPAuditLog (HyperLogging) records received",
+                    "legend": "ABAPAuditLog (HyperLogging)",
+                    "baseQuery": "ABAPAuditLog | where SourceSystem == \"SecurityBridge HyperLogging\" | project TimeGenerated = ingestion_time()"
+                },
+                {
+                    "metricName": "SecurityBridge_CL records received",
                     "legend": "SecurityBridge_CL",
-                    "baseQuery": "SecurityBridge_CL"
+                    "baseQuery": "SecurityBridge_CL | project TimeGenerated = ingestion_time()"
                 },
                 {
-                    "metricName": "Total HyperLogging Security Audit Log records received",
-                    "legend": "SBHyperLogSecurityAudit_CL",
-                    "baseQuery": "SBHyperLogSecurityAudit_CL"
+                    "metricName": "HyperLogging System Log records received",
+                    "legend": "HyperLogging System Log",
+                    "baseQuery": "SBHyperLogSystemLog_CL | project TimeGenerated = ingestion_time()"
                 },
                 {
-                    "metricName": "Total HyperLogging System Log records received",
-                    "legend": "SBHyperLogSystemLog_CL",
-                    "baseQuery": "SBHyperLogSystemLog_CL"
+                    "metricName": "HyperLogging Table Log records received",
+                    "legend": "HyperLogging Table Log",
+                    "baseQuery": "SBHyperLogTableLog_CL | project TimeGenerated = ingestion_time()"
                 },
                 {
-                    "metricName": "Total HyperLogging Table Log records received",
-                    "legend": "SBHyperLogTableLog_CL",
-                    "baseQuery": "SBHyperLogTableLog_CL"
+                    "metricName": "HyperLogging Change Documents records received",
+                    "legend": "HyperLogging Change Documents",
+                    "baseQuery": "SBHyperLogChangeDocs_CL | project TimeGenerated = ingestion_time()"
                 },
                 {
-                    "metricName": "Total HyperLogging Change Documents records received",
-                    "legend": "SBHyperLogChangeDocs_CL",
-                    "baseQuery": "SBHyperLogChangeDocs_CL"
+                    "metricName": "HyperLogging Statistics records received",
+                    "legend": "HyperLogging Statistics",
+                    "baseQuery": "SBHyperLogStatistics_CL | project TimeGenerated = ingestion_time()"
                 },
                 {
-                    "metricName": "Total HyperLogging Statistics records received",
-                    "legend": "SBHyperLogStatistics_CL",
-                    "baseQuery": "SBHyperLogStatistics_CL"
+                    "metricName": "HyperLogging HANA Audit Log records received",
+                    "legend": "HyperLogging HANA Audit Log",
+                    "baseQuery": "SBHyperLogHanaAudit_CL | project TimeGenerated = ingestion_time()"
                 },
                 {
-                    "metricName": "Total HyperLogging HANA Audit Log records received",
-                    "legend": "SBHyperLogHanaAudit_CL",
-                    "baseQuery": "SBHyperLogHanaAudit_CL"
+                    "metricName": "HyperLogging Fiori Activity Log records received",
+                    "legend": "HyperLogging Fiori Activity Log",
+                    "baseQuery": "SBHyperLogFioriActivity_CL | project TimeGenerated = ingestion_time()"
                 },
                 {
-                    "metricName": "Total HyperLogging Fiori Activity Log records received",
-                    "legend": "SBHyperLogFioriActivity_CL",
-                    "baseQuery": "SBHyperLogFioriActivity_CL"
-                },
-                {
-                    "metricName": "Total HyperLogging SecurityBridge Events records received",
-                    "legend": "SBHyperLogEvents_CL",
-                    "baseQuery": "SBHyperLogEvents_CL"
+                    "metricName": "HyperLogging SecurityBridge Events records received",
+                    "legend": "HyperLogging SecurityBridge Events",
+                    "baseQuery": "SBHyperLogEvents_CL | project TimeGenerated = ingestion_time()"
                 }
             ],
             "sampleQueries": [
                 {
                     "description": "Get Sample Events",
-                    "query": "{{graphQueriesTableName}}\n | take 10"
+                    "query": "ABAPAuditLog\n | take 10"
                 },
                 {
                     "description": "Get Sample SecurityBridge Events",
                     "query": "SecurityBridge_CL\n | take 10"
-                },
-                {
-                    "description": "Get Sample HyperLogging Security Audit Log Records",
-                    "query": "SBHyperLogSecurityAudit_CL\n | take 10"
                 },
                 {
                     "description": "Get Sample HyperLogging System Log Records",
@@ -108,44 +104,44 @@
             ],
             "dataTypes": [
                 {
-                    "name": "{{graphQueriesTableName}}",
-                    "lastDataReceivedQuery": "{{graphQueriesTableName}}\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                    "name": "ABAPAuditLog",
+                    "lastDataReceivedQuery": "ABAPAuditLog | where SourceSystem != \"SecurityBridge HyperLogging\"\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
+                },
+                {
+                    "name": "ABAPAuditLog (HyperLogging Security Audit Log)",
+                    "lastDataReceivedQuery": "ABAPAuditLog | where SourceSystem == \"SecurityBridge HyperLogging\"\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
                 },
                 {
                     "name": "SecurityBridge_CL",
-                    "lastDataReceivedQuery": "SecurityBridge_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
-                },
-                {
-                    "name": "SBHyperLogSecurityAudit_CL",
-                    "lastDataReceivedQuery": "SBHyperLogSecurityAudit_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                    "lastDataReceivedQuery": "SecurityBridge_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
                 },
                 {
                     "name": "SBHyperLogSystemLog_CL",
-                    "lastDataReceivedQuery": "SBHyperLogSystemLog_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                    "lastDataReceivedQuery": "SBHyperLogSystemLog_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
                 },
                 {
                     "name": "SBHyperLogTableLog_CL",
-                    "lastDataReceivedQuery": "SBHyperLogTableLog_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                    "lastDataReceivedQuery": "SBHyperLogTableLog_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
                 },
                 {
                     "name": "SBHyperLogChangeDocs_CL",
-                    "lastDataReceivedQuery": "SBHyperLogChangeDocs_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                    "lastDataReceivedQuery": "SBHyperLogChangeDocs_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
                 },
                 {
                     "name": "SBHyperLogStatistics_CL",
-                    "lastDataReceivedQuery": "SBHyperLogStatistics_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                    "lastDataReceivedQuery": "SBHyperLogStatistics_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
                 },
                 {
                     "name": "SBHyperLogHanaAudit_CL",
-                    "lastDataReceivedQuery": "SBHyperLogHanaAudit_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                    "lastDataReceivedQuery": "SBHyperLogHanaAudit_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
                 },
                 {
                     "name": "SBHyperLogFioriActivity_CL",
-                    "lastDataReceivedQuery": "SBHyperLogFioriActivity_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                    "lastDataReceivedQuery": "SBHyperLogFioriActivity_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
                 },
                 {
                     "name": "SBHyperLogEvents_CL",
-                    "lastDataReceivedQuery": "SBHyperLogEvents_CL\n | where TimeGenerated > ago(12h) | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+                    "lastDataReceivedQuery": "SBHyperLogEvents_CL\n| summarize Time = max(ingestion_time())\n| where isnotempty(Time)"
                 }
             ],
             "connectivityCriteria": [
@@ -168,15 +164,6 @@
                             "read": true,
                             "delete": true
                         }
-                    },
-                    {
-                        "provider": "Microsoft.OperationalInsights/workspaces/sharedKeys",
-                        "permissionsDisplayText": "Read permissions to shared keys for the workspace are required. [See the documentation to learn more about workspace keys](https://docs.microsoft.com/azure/azure-monitor/platform/agent-windows#obtain-workspace-id-and-key)",
-                        "providerDisplayName": "Keys",
-                        "scope": "Workspace",
-                        "requiredPermissions": {
-                            "action": true
-                        }
                     }
                 ],
                 "customs": [
@@ -191,151 +178,233 @@
                 ]
             },
             "instructionSteps": [
-                                {
-                                    "title": "1. Create ARM Resources and Provide the Required Permissions",
-                                    "description": "We will create data collection rule (DCR) and data collection endpoint (DCE) resources. We will also create a Microsoft Entra app registration and assign the required permissions to it.",
-                                    "instructions": [
-                                        {
-                                            "type": "Markdown",
-                                            "parameters": {
-                                                "content": "#### Automated deployment of Azure resources\nClicking on \"Deploy push connector resources\" will trigger the creation of DCR and DCE resources.\nIt will then create a Microsoft Entra app registration with client secret and grant permissions on the DCR. This setup enables data to be sent securely to the DCR using a OAuth v2 client credentials."
-                                            }
-                                        },
-                                        {
-                                            "parameters": {
-                                                "label": "Deploy push connector resources",
-                                                "applicationDisplayName": "SecurityBridge Solution for SAP"
-                                            },
-                                            "type": "DeployPushConnectorButton_test"
-                                        }
-                                    ]
-                                },
-                                {
-                                    "title": "2. Maintain the data collection endpoint details and authentication info in SecurityBridge",
-                                    "description": "Share the data collection endpoint URL and authentication info with the SecurityBridge administrator to configure the Securitybridge to send data to the data collection endpoint.\n\nLearn more from our KB Page https://abap-experts.atlassian.net/wiki/spaces/SB/pages/4099309579/REST+Push+Interface",
-                                    "instructions": [
-                                        {
-                                            "parameters": {
-                                                "label": "Use this value to configure as Tenant ID in the LogIngestionAPI credential.",
-                                                "fillWith": [
-                                                    "TenantId"
-                                                ]
-                                            },
-                                            "type": "CopyableLabel"
-                                        },
-                                        {
-                                            "parameters": {
-                                                "label": "Entra Application ID",
-                                                "fillWith": [
-                                                    "ApplicationId"
-                                                ],
-                                                "placeholder": "Deploy push connector to get the Application ID"
-                                            },
-                                            "type": "CopyableLabel"
-                                        },
-                                        {
-                                            "parameters": {
-                                                "label": "Entra Application Secret",
-                                                "fillWith": [
-                                                    "ApplicationSecret"
-                                                ],
-                                                "placeholder": "Deploy push connector to get the Application Secret"
-                                            },
-                                            "type": "CopyableLabel"
-                                        },
-                                        {
-                                            "parameters": {
-                                                "label": "Use this value to configure the LogsIngestionURL parameter when deploying the IFlow.",
-                                                "fillWith": [
-                                                    "DataCollectionEndpoint"
-                                                ],
-                                                "placeholder": "Deploy push connector to get the DCE URI"
-                                            },
-                                            "type": "CopyableLabel"
-                                        },
-                                        {
-                                            "parameters": {
-                                                "label": "DCR Immutable ID",
-                                                "fillWith": [
-                                                    "DataCollectionRuleId"
-                                                ],
-                                                "placeholder": "Deploy push connector to get the DCR ID"
-                                            },
-                                            "type": "CopyableLabel"
-                                        },
-                                          {
-                                                  "parameters": {
-                                                      "label": "Sentinel for SAP Stream ID",
-                                                      "value": "SAP_ABAPAUDITLOG"
-                                                  },
-                                                  "type": "CopyableLabel"
-                                              },
-                                        {
-                                                  "parameters": {
-                                                      "label": "SecurityBridge_CL Stream ID",
-                                                      "value": "Custom-SecurityBridge_CL"
-                                                  },
-                                                  "type": "CopyableLabel"
-                                              },
-                                        {
-                                            "parameters": {
-                                                "label": "HyperLogging Security Audit Log Stream ID",
-                                                "value": "Custom-SBHyperLogSecurityAudit_CL"
-                                            },
-                                            "type": "CopyableLabel"
-                                        },
-                                        {
-                                            "parameters": {
-                                                "label": "HyperLogging System Log Stream ID",
-                                                "value": "Custom-SBHyperLogSystemLog_CL"
-                                            },
-                                            "type": "CopyableLabel"
-                                        },
-                                        {
-                                            "parameters": {
-                                                "label": "HyperLogging Table Log Stream ID",
-                                                "value": "Custom-SBHyperLogTableLog_CL"
-                                            },
-                                            "type": "CopyableLabel"
-                                        },
-                                        {
-                                            "parameters": {
-                                                "label": "HyperLogging Change Documents Stream ID",
-                                                "value": "Custom-SBHyperLogChangeDocs_CL"
-                                            },
-                                            "type": "CopyableLabel"
-                                        },
-                                        {
-                                            "parameters": {
-                                                "label": "HyperLogging Statistics Stream ID",
-                                                "value": "Custom-SBHyperLogStatistics_CL"
-                                            },
-                                            "type": "CopyableLabel"
-                                        },
-                                        {
-                                            "parameters": {
-                                                "label": "HyperLogging HANA Audit Log Stream ID",
-                                                "value": "Custom-SBHyperLogHanaAudit_CL"
-                                            },
-                                            "type": "CopyableLabel"
-                                        },
-                                        {
-                                            "parameters": {
-                                                "label": "HyperLogging Fiori Activity Log Stream ID",
-                                                "value": "Custom-SBHyperLogFioriActivity_CL"
-                                            },
-                                            "type": "CopyableLabel"
-                                        },
-                                        {
-                                            "parameters": {
-                                                "label": "HyperLogging SecurityBridge Events Stream ID",
-                                                "value": "Custom-SBHyperLogEvents_CL"
-                                            },
-                                            "type": "CopyableLabel"
-                                        }
-                                    ]
-                                }
-                            ]
+                {
+                    "title": "1. Create ARM Resources and Provide the Required Permissions",
+                    "description": "We will create data collection rule (DCR) and data collection endpoint (DCE) resources. We will also create a Microsoft Entra app registration and assign the required permissions to it.",
+                    "instructions": [
+                        {
+                            "type": "Markdown",
+                            "parameters": {
+                                "content": "#### Automated deployment of Azure resources\nClicking on \"Deploy push connector resources\" will trigger the creation of DCR and DCE resources.\nIt will then create a Microsoft Entra app registration with client secret and grant permissions on the DCR. This setup enables data to be sent securely to the DCR using a OAuth v2 client credentials."
+                            }
+                        },
+                        {
+                            "parameters": {
+                                "label": "Deploy push connector resources",
+                                "applicationDisplayName": "SecurityBridge Solution for SAP"
+                            },
+                            "type": "DeployPushConnectorButton_test"
+                        }
+                    ]
+                },
+                {
+                    "title": "2. Configure the authentication in SecurityBridge",
+                    "description": "Use the same authentication settings for the SIEM-REST channel (events) and for the HyperLogging output channel. Copy each value into the field of the same name in the SecurityBridge REST Push configuration.\n\nLearn more: [SecurityBridge REST Push Interface](https://abap-experts.atlassian.net/wiki/spaces/SB/pages/4099309579/REST+Push+Interface)",
+                    "instructions": [
+                        {
+                            "type": "Markdown",
+                            "parameters": {
+                                "content": "#### Request\n| Field | Value |\n|---|---|\n| Method | `POST` |\n| URL | see steps 3 and 4 |\n\n#### Authentication\n| Field | Value |\n|---|---|\n| Auth Type | `Bearer Token` |\n| Response JSON token field | `access_token` |\n| Token request Body Type | `x-www-form-urlencoded` |\n\nToken request Headers: none. Main request Headers: `Content-Type` = `application/json`."
+                            }
+                        },
+                        {
+                            "type": "CopyableLabel",
+                            "parameters": {
+                                "label": "Authorization URL",
+                                "fillWith": [
+                                    "TenantId"
+                                ],
+                                "value": "[concat(environment().authentication.loginEndpoint, '{0}/oauth2/v2.0/token')]"
+                            }
+                        },
+                        {
+                            "type": "Markdown",
+                            "parameters": {
+                                "content": "#### Token request Body"
+                            }
+                        },
+                        {
+                            "type": "CopyableLabel",
+                            "parameters": {
+                                "label": "grant_type",
+                                "value": "client_credentials"
+                            }
+                        },
+                        {
+                            "type": "CopyableLabel",
+                            "parameters": {
+                                "label": "client_id",
+                                "fillWith": [
+                                    "ApplicationId"
+                                ],
+                                "placeholder": "Deploy push connector resources (step 1) to get the Application ID"
+                            }
+                        },
+                        {
+                            "type": "CopyableLabel",
+                            "parameters": {
+                                "label": "client_secret",
+                                "fillWith": [
+                                    "ApplicationSecret"
+                                ],
+                                "placeholder": "Deploy push connector resources (step 1) to get the Application Secret"
+                            }
+                        },
+                        {
+                            "type": "CopyableLabel",
+                            "parameters": {
+                                "label": "scope",
+                                "value": "https://monitor.azure.com/.default"
+                            }
+                        },
+                        {
+                            "type": "Markdown",
+                            "parameters": {
+                                "content": "#### Main request Headers"
+                            }
+                        },
+                        {
+                            "type": "CopyableLabel",
+                            "parameters": {
+                                "label": "Content-Type",
+                                "value": "application/json"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "title": "3. Configure the SIEM-REST channel for SecurityBridge events",
+                    "description": "Copy the URL that matches the target table into the **URL** field of the channel.",
+                    "instructions": [
+                        {
+                            "type": "CopyableLabel",
+                            "parameters": {
+                                "label": "URL for Microsoft Sentinel for SAP (ABAPAuditLog)",
+                                "fillWith": [
+                                    "DataCollectionEndpoint",
+                                    "DataCollectionRuleId"
+                                ],
+                                "value": "{0}/dataCollectionRules/{1}/streams/SAP_ABAPAUDITLOG?api-version=2023-01-01",
+                                "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                            }
+                        },
+                        {
+                            "type": "CopyableLabel",
+                            "parameters": {
+                                "label": "URL for SecurityBridge events (SecurityBridge_CL)",
+                                "fillWith": [
+                                    "DataCollectionEndpoint",
+                                    "DataCollectionRuleId"
+                                ],
+                                "value": "{0}/dataCollectionRules/{1}/streams/Custom-SecurityBridge_CL?api-version=2023-01-01",
+                                "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "title": "4. Configure the HyperLogging output channel",
+                    "description": "In the HyperLogging output channel (REST PUSH > Data Sources), copy each URL into the **API URL** of the data source with the same name.",
+                    "instructions": [
+                        {
+                            "type": "CopyableLabel",
+                            "parameters": {
+                                "label": "Security Audit Log (stored in ABAPAuditLog)",
+                                "fillWith": [
+                                    "DataCollectionEndpoint",
+                                    "DataCollectionRuleId"
+                                ],
+                                "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogSecurityAudit_CL?api-version=2023-01-01",
+                                "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                            }
+                        },
+                        {
+                            "type": "CopyableLabel",
+                            "parameters": {
+                                "label": "System Log",
+                                "fillWith": [
+                                    "DataCollectionEndpoint",
+                                    "DataCollectionRuleId"
+                                ],
+                                "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogSystemLog_CL?api-version=2023-01-01",
+                                "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                            }
+                        },
+                        {
+                            "type": "CopyableLabel",
+                            "parameters": {
+                                "label": "Table Log",
+                                "fillWith": [
+                                    "DataCollectionEndpoint",
+                                    "DataCollectionRuleId"
+                                ],
+                                "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogTableLog_CL?api-version=2023-01-01",
+                                "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                            }
+                        },
+                        {
+                            "type": "CopyableLabel",
+                            "parameters": {
+                                "label": "Change Documents",
+                                "fillWith": [
+                                    "DataCollectionEndpoint",
+                                    "DataCollectionRuleId"
+                                ],
+                                "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogChangeDocs_CL?api-version=2023-01-01",
+                                "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                            }
+                        },
+                        {
+                            "type": "CopyableLabel",
+                            "parameters": {
+                                "label": "Statistics",
+                                "fillWith": [
+                                    "DataCollectionEndpoint",
+                                    "DataCollectionRuleId"
+                                ],
+                                "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogStatistics_CL?api-version=2023-01-01",
+                                "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                            }
+                        },
+                        {
+                            "type": "CopyableLabel",
+                            "parameters": {
+                                "label": "HANA Audit Log",
+                                "fillWith": [
+                                    "DataCollectionEndpoint",
+                                    "DataCollectionRuleId"
+                                ],
+                                "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogHanaAudit_CL?api-version=2023-01-01",
+                                "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                            }
+                        },
+                        {
+                            "type": "CopyableLabel",
+                            "parameters": {
+                                "label": "SecurityBridge Events",
+                                "fillWith": [
+                                    "DataCollectionEndpoint",
+                                    "DataCollectionRuleId"
+                                ],
+                                "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogEvents_CL?api-version=2023-01-01",
+                                "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                            }
+                        },
+                        {
+                            "type": "CopyableLabel",
+                            "parameters": {
+                                "label": "Fiori Activity Log",
+                                "fillWith": [
+                                    "DataCollectionEndpoint",
+                                    "DataCollectionRuleId"
+                                ],
+                                "value": "{0}/dataCollectionRules/{1}/streams/Custom-SBHyperLogFioriActivity_CL?api-version=2023-01-01",
+                                "placeholder": "Deploy push connector resources (step 1) to generate the URL"
+                            }
+                        }
+                    ]
+                }
+            ]
         }
     }
 }
